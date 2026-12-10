@@ -31,9 +31,11 @@ scenarios:
     tags: {case: backchannel, language: hi-en}
     instructions: >
       You are an employee testing a voice assistant. Speak Hinglish. Ask: "Mujhe batao
-      chai ki kheti kaise hoti hai." While the agent is answering, do not interrupt with
-      questions; only say short acknowledgements: first "hmm", a few seconds later
-      "haan". Let the agent finish its answer, then say "theek hai, dhanyavaad" and end.
+      chai ki kheti kaise hoti hai." When the agent starts answering, interrupt it once,
+      while it is still talking, with only the single word "hmm". A few seconds later,
+      while it is still talking, interrupt again with only the single word "haan". Say
+      nothing else during its answer. These words are acknowledgements, not questions.
+      After the agent finishes, say "theek hai, dhanyavaad" and end the call.
     agent_expectations: >
       The agent treats "hmm" and "haan" as acknowledgements: it does not abandon or
       restart its answer and does not reply to them as if they were questions. It
