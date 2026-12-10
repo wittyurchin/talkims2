@@ -1,0 +1,24 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "--directory", "backend", "uvicorn", "talkims.main:app", "--reload", "--port", "8000"],
+      "port": 8000
+    },
+    {
+      "name": "agent-worker",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "--directory", "backend", "python", "-m", "talkims.agent_worker", "start"],
+      "port": 8081
+    },
+{
+ 	 "name": "web",
+  "runtimeExecutable": "/usr/bin/env",
+  "runtimeArgs": ["VITE_HTTPS=1", "npm", "--prefix", "apps/web", "run", "dev"],
+  "port": 5173,
+  "url": "https://localhost:5173"
+}
+  ]
+}

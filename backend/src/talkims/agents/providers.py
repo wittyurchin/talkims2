@@ -1,0 +1,72 @@
+"""Speech and reasoning providers, built from configuration.
+
+Providers are LiveKit plugin instances, so swapping them never touches agent code.
+Model IDs are always passed explicitly: the LiveKit plugin defaults lag the vendors'
+current models (e.g. Sarvam realtime STT defaults to saaras:v3-realtime).
+"""
+
+from __future__ import annotations
+
+from livekit.agents import llm, stt, tts
+from livekit.plugins import anthropic, google, sarvam
+
+from talkims.platform.config import WorkerSettings
+
+
+def build_stt(settings: WorkerSettings) -> stt.STT:
+    if settings.talkims_speech_provider == "sarvam":
+        assert settings.sarvam_api_key is not None
+        # Realtime WebSocket STT with server-side VAD endpointing (Sarvam's recommended
+        # LiveKit setup is to let STT end the turn).
+        return sarvam.STTRealtime(
+            model=settings.talkims_stt_model,
+            language=settings.talkims_stt_language,
+            mode=settings.talkims_stt_mode,
+            endpointing="vad",
+            sample_rate=16000,
+            api_key=settings.sarvam_api_key.get_secret_value(),
+        )
+    raise ValueError(f"unsupported speech provider: {settings.talkims_speech_provider}")
+
+
+def build_tts(settings: WorkerSettings) -> tts.TTS:
+    if settings.talkims_speech_provider == "sarvam":
+        assert settings.sarvam_api_key is not None
+        kwargs: dict = {}
+        if settings.talkims_tts_speaker:
+            kwargs["speaker"] = settings.talkims_tts_speaker
+        return sarvam.TTS(
+            model=settings.talkims_tts_model,
+            target_language_code=settings.talkims_tts_language,
+            speech_sample_rate=24000,
+            api_key=settings.sarvam_api_key.get_secret_value(),
+            **kwargs,
+        )
+    raise ValueError(f"unsupported speech provider: {settings.talkims_speech_provider}")
+
+
+def build_llm(settings: WorkerSettings) -> llm.LLM:
+    if settings.talkims_llm_provider == "google":
+        assert settings.google_api_key is not None
+        return google.LLM(
+            model=settings.talkims_llm_model,
+            api_key=settings.google_api_key.get_secret_value(),
+        )
+    if settings.talkims_llm_provider == "anthropic":
+        assert settings.anthropic_api_key is not None
+        return anthropic.LLM(
+            model=settings.talkims_llm_model,
+            api_key=settings.anthropic_api_key.get_secret_value(),
+        )
+    raise ValueError(f"unsupported LLM provider: {settings.talkims_llm_provider}")
+
+
+def describe(settings: WorkerSettings) -> str:
+    """Non-secret one-line summary for logs."""
+    return (
+        f"stt={settings.talkims_speech_provider}:{settings.talkims_stt_model}"
+        f"({settings.talkims_stt_language},{settings.talkims_stt_mode}) "
+        f"tts={settings.talkims_speech_provider}:{settings.talkims_tts_model}"
+        f"({settings.talkims_tts_language}) "
+        f"llm={settings.talkims_llm_provider}:{settings.talkims_llm_model}"
+    )

@@ -1,0 +1,177 @@
+import { useEffect, useRef, useState } from 'react'
+import {
+  type AgentState,
+  type Phase,
+  SessionError,
+  type TranscriptItem,
+  VoiceSession,
+} from './voiceSession'
+
+const PHASE_LABEL: Record<Phase, string> = {
+  idle: 'Not connected',
+  'requesting-mic': 'Asking for microphone…',
+  'requesting-token': 'Starting session…',
+  connecting: 'Connecting to LiveKit…',
+  'waiting-for-agent': 'Waiting for TalkIMS agent…',
+  live: 'Connected',
+  reconnecting: 'Reconnecting…',
+  ended: 'Conversation ended',
+  error: 'Error',
+}
+
+const AGENT_LABEL: Record<AgentState, string> = {
+  initializing: 'Agent starting…',
+  idle: 'Agent ready',
+  listening: 'Listening',
+  thinking: 'Thinking…',
+  speaking: 'Speaking',
+}
+
+export default function App() {
+  const [phase, setPhase] = useState<Phase>('idle')
+  const [error, setError] = useState<string | null>(null)
+  const [agentState, setAgentState] = useState<AgentState | null>(null)
+  const [userSpeaking, setUserSpeaking] = useState(false)
+  const [micOn, setMicOn] = useState(false)
+  const [audioBlocked, setAudioBlocked] = useState(false)
+  const [items, setItems] = useState<TranscriptItem[]>([])
+  const [needsCode, setNeedsCode] = useState(false)
+  const [accessCode, setAccessCode] = useState(() => sessionStorage.getItem('talkims.code') ?? '')
+  const sessionRef = useRef<VoiceSession | null>(null)
+  const listEndRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    listEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+  }, [items])
+
+  useEffect(() => () => void sessionRef.current?.end(), [])
+
+  const busy = ['requesting-mic', 'requesting-token', 'connecting', 'waiting-for-agent'].includes(
+    phase,
+  )
+  const active = phase === 'live' || phase === 'reconnecting'
+
+  async function start() {
+    setError(null)
+    setItems([])
+    const session = new VoiceSession({
+      onPhase: (p, detail) => {
+        setPhase(p)
+        if (detail) setError(detail)
+      },
+      onAgentState: setAgentState,
+      onUserSpeaking: setUserSpeaking,
+      onMicEnabled: setMicOn,
+      onAudioBlocked: setAudioBlocked,
+      onTranscript: (item) =>
+        setItems((prev) => {
+          const i = prev.findIndex((x) => x.id === item.id)
+          if (i === -1) return [...prev, item]
+          const next = prev.slice()
+          next[i] = item
+          return next
+        }),
+    })
+    sessionRef.current = session
+    try {
+      if (accessCode) sessionStorage.setItem('talkims.code', accessCode)
+      await session.start(accessCode || null)
+    } catch (e) {
+      sessionRef.current = null
+      setPhase('error')
+      if (e instanceof SessionError && e.code === 'access-code') setNeedsCode(true)
+      setError(e instanceof Error ? e.message : String(e))
+    }
+  }
+
+  async function end() {
+    await sessionRef.current?.end()
+    sessionRef.current = null
+  }
+
+  const listening = active && micOn && agentState === 'listening'
+
+  return (
+    <main className="app">
+      <header>
+        <h1>TalkIMS</h1>
+        <span className={`status status-${phase}`}>{PHASE_LABEL[phase]}</span>
+      </header>
+
+      <p className="notice">Guest session, not signed in. Business features arrive in later phases.</p>
+
+      {error && (
+        <div className="error" role="alert">
+          {error}
+        </div>
+      )}
+
+      {audioBlocked && active && (
+        <button className="btn warn" onClick={() => void sessionRef.current?.enableAudio()}>
+          Tap to enable sound
+        </button>
+      )}
+
+      {active && (
+        <section className="indicators" aria-live="polite">
+          <div className={`pill ${listening ? 'on' : ''}`}>
+            <span className={`dot ${userSpeaking ? 'pulse' : ''}`} />
+            {micOn ? (userSpeaking ? 'You are speaking' : 'Mic on') : 'Mic muted'}
+          </div>
+          <div className={`pill agent-${agentState ?? 'none'}`}>
+            {agentState ? AGENT_LABEL[agentState] : 'Agent not present'}
+          </div>
+        </section>
+      )}
+
+      <section className="transcript" aria-label="Conversation transcript">
+        {items.length === 0 && (
+          <p className="empty">
+            {active ? 'Say something…' : 'Press Start and allow the microphone.'}
+          </p>
+        )}
+        {items.map((it) => (
+          <div key={it.id} className={`msg ${it.speaker} ${it.final ? '' : 'interim'}`}>
+            <span className="who">{it.speaker === 'you' ? 'You' : 'TalkIMS'}</span>
+            <span>{it.text}</span>
+          </div>
+        ))}
+        <div ref={listEndRef} />
+      </section>
+
+      <footer className="controls">
+        {needsCode && !active && (
+          <input
+            className="code"
+            type="password"
+            inputMode="text"
+            placeholder="Access code"
+            value={accessCode}
+            onChange={(e) => setAccessCode(e.target.value)}
+          />
+        )}
+        {!active ? (
+          <button className="btn primary" disabled={busy} onClick={() => void start()}>
+            {busy ? PHASE_LABEL[phase] : 'Start conversation'}
+          </button>
+        ) : (
+          <div className="row">
+            <button
+              className="btn"
+              disabled={agentState !== 'speaking' && agentState !== 'thinking'}
+              onClick={() => void sessionRef.current?.interrupt()}
+            >
+              Stop agent
+            </button>
+            <button className="btn" onClick={() => void sessionRef.current?.setMicEnabled(!micOn)}>
+              {micOn ? 'Mute' : 'Unmute'}
+            </button>
+            <button className="btn danger" onClick={() => void end()}>
+              End
+            </button>
+          </div>
+        )}
+      </footer>
+    </main>
+  )
+}

@@ -1,0 +1,37 @@
+# Local application containers. Realtime infrastructure is LiveKit Cloud (not run here).
+# PostgreSQL is not needed in P1 and is added in P2.
+#
+#   docker compose -f deploy/docker-compose.yml --env-file .env up --build
+#
+name: talkims
+
+services:
+  api:
+    build: ../backend
+    env_file: ../.env
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  agent-worker:
+    build: ../backend
+    env_file: ../.env
+    command: ["python", "-m", "talkims.agent_worker", "start"]
+    restart: unless-stopped
+    # Outbound only: connects to LiveKit Cloud and the speech/LLM providers.
+
+  web:
+    build: ../apps/web
+    environment:
+      TALKIMS_API_URL: http://api:8000
+      VITE_HTTPS: "${VITE_HTTPS:-1}"
+    ports:
+      - "5173:5173"
+    depends_on:
+      api:
+        condition: service_healthy
