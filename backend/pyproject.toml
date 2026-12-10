@@ -4,10 +4,14 @@ version = "0.1.0"
 description = "TalkIMS backend: API process and LiveKit Agents worker process"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "alembic>=1.18",
+    "argon2-cffi>=25.1",
     "fastapi>=0.166.0",
     "livekit-agents[anthropic,google,sarvam,silero]~=1.9",
     "livekit-api>=2.0.1",
+    "psycopg[binary]>=3.3",
     "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2.1",
     "uvicorn[standard]>=0.56.0",
 ]
 

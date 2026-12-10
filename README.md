@@ -22,6 +22,11 @@ What P1 does **not** include: sign-in, voice identification, specialists, busine
 | `backend/src/talkims/agent_worker.py` | agent-worker | LiveKit Agents worker: explicit dispatch, one `AgentSession` per room |
 | `backend/src/talkims/agents/` | agent-worker | Primary agent, provider factory (STT/TTS/LLM from config) |
 | `backend/src/talkims/identity/room_tokens.py` | api | Room-scoped token with embedded agent dispatch |
+| `backend/src/talkims/identity/` | api | Organisations, sites, employees, roles, PINs, devices, sessions ([Identity](#identity-employee-sign-in)) |
+| `backend/src/talkims/policy/` | api | Permission catalogue, role → permission mappings, `authorize` / `enforce` |
+| `backend/src/talkims/audit/` | api | Append-only audit log |
+| `backend/migrations/` | — | Alembic migrations (PostgreSQL) |
+| `apps/web/src/auth/` | web | Device registration, employee picker, PIN keypad, identity bar |
 | `backend/src/talkims/platform/config.py` | both | Environment settings and validation |
 | `apps/web/` | web | React + Vite mobile-first client (`livekit-client`) |
 | `deploy/docker-compose.yml` | — | api, agent-worker and web containers (LiveKit is Cloud) |
@@ -61,12 +66,58 @@ cd apps/web && npm install && VITE_HTTPS=1 npm run dev
 ## Tests
 
 ```bash
-cd backend && uv run pytest -q && uv run ruff check src tests
+cd backend && uv run pytest -q && uv run ruff check src tests migrations
+```
+
+Identity integration tests need a PostgreSQL server where the user may `CREATE DATABASE`. Each run creates and drops a throwaway `talkims_test_*` database. Without a reachable server those tests are skipped. Set the server with:
+
+```bash
+export TALKIMS_TEST_DATABASE_URL=postgresql+psycopg://talkims:talkims@localhost:5432/postgres
 ```
 
 ```bash
 cd apps/web && npm run build && npm run lint
 ```
+
+## Identity: employee sign-in
+
+Employees pick their name on a **registered device** and enter a **6-digit PIN** on an on-screen keypad. Voice sessions are **not linked** to the sign-in yet: they still run as guests. The contract for that next step is in [docs/architecture/identity-session-contract.md](docs/architecture/identity-session-contract.md).
+
+**Setup (PostgreSQL 16+).** Docker Compose starts `postgres` and runs migrations automatically. Without Docker, create a database, then:
+
+```bash
+cd backend && TALKIMS_DATABASE_URL=postgresql+psycopg://localhost/talkims uv run alembic upgrade head
+```
+
+```bash
+cd backend && TALKIMS_DATABASE_URL=postgresql+psycopg://localhost/talkims uv run python -m talkims.identity.seed
+```
+
+The seed creates the fictional **Acme Infra Pvt Ltd** (3 sites, 5 roles, 7 employees; one is inactive). It prints a **device registration code** and a one-time **PIN setup code** per employee. In the web app, tap **Register** and enter the device code. Then pick an employee, enter their setup code, and choose a PIN. Re-running the seed issues fresh codes and keeps existing data.
+
+| Employee | Role | Can |
+|---|---|---|
+| Priya Nair (ACM-001) | admin, HR manager | all identity administration |
+| Ravi Kumar (ACM-002) | site supervisor, Pune | reset PINs, list staff, register devices at Pune |
+| Arjun Mehta (ACM-004) | site supervisor, Chakan | same, at Chakan |
+| Meera Iyer, Deepak Singh, Sanjay Patel | engineers, accounts | sign in only |
+
+**API.**
+- Browser: `/api/identity/{devices/register, device, employees, login, pin/setup, session, session/refresh, session/activity, logout}`.
+- Administration, permission-checked: `/api/identity/admin/{employees, employees/{id}/pin-reset, employees/{id}/status, employees/{id}/sessions/revoke, device-codes}`.
+- Worker only: `/internal/identity/*`. The web proxy does not forward it.
+
+**Security model.**
+- **PINs:** Argon2id (RFC 9106 parameters), plus an optional server-side pepper (`TALKIMS_PIN_PEPPER`, strongly recommended). Plaintext PINs are never stored, logged or audited. Weak PINs (`111111`, `123456`) are rejected.
+- **Lockout:** 5 wrong PINs lock the employee for 15 minutes, and each consecutive lockout doubles that (24 h cap). 10 failures from one device lock the device. Both counters are persisted and row-locked, so they hold across restarts and concurrent requests.
+- **Sessions:**
+  - A session is bound to one employee and one device. Signing in on a device ends that device's previous session (switch user).
+  - The access token (5 min) is kept in memory by the page. The refresh token and device credential are `HttpOnly`, `Secure`, `SameSite=Strict` cookies. Only token digests are stored.
+  - The refresh token rotates on every use. Replaying an old one ends the session.
+  - Shared devices: 3-minute idle timeout, 30-minute absolute limit. Personal devices: 30 minutes and 12 hours.
+  - All session state is in PostgreSQL, so an api restart signs nobody out.
+- **Permissions** are checked in backend code (`talkims.policy`) against roles loaded from the database on every request, with `self` / `site` / `all` scopes. Denials are audited.
+- **Audit:** `audit_events` is append-only (a database trigger rejects `UPDATE` and `DELETE`).
 
 ## Barge-in testing
 

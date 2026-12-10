@@ -19,6 +19,9 @@ RUN uv sync --frozen --no-dev --no-install-project
 
 COPY src ./src
 RUN uv sync --frozen --no-dev
+# Database migrations (run by the compose `migrate` service: alembic upgrade head).
+COPY alembic.ini ./
+COPY migrations ./migrations
 
 # Pre-download plugin model files (Silero VAD) so jobs start without network fetches.
 RUN python -m livekit.agents download-files
