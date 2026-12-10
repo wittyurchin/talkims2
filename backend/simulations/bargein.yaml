@@ -1,0 +1,97 @@
+# LiveKit Agent Simulations: barge-in (interruption) scenarios for the TalkIMS agent.
+#
+# Interruptions only happen in AUDIO mode with the default `general` simulator
+# (`usim-v1` never interrupts). Run from backend/ with the agent worker running:
+#
+#   lk agent simulate audio --agent-name talkims-agent --scenarios simulations/bargein.yaml --samples 3
+#   lk agent simulate audio --agent-name talkims-agent --scenarios simulations/bargein.yaml \
+#       --samples 3 --background-noise --low-quality-microphone      # noisy floor
+#
+# The P1 agent has no business tools, so every scenario uses general questions that make
+# it talk for several seconds. Scenario ids are stable; reword freely.
+# Not covered here (no simulator support): the Stop button and loudspeaker echo. See
+# README "Barge-in testing".
+id: SCNG_talkims_bargein
+name: TalkIMS barge-in
+scenarios:
+  - id: SCN_hard_interruption
+    label: Hard interruption mid-answer (English)
+    tags: {case: hard_interruption, language: en}
+    instructions: >
+      You are an employee testing a voice assistant. Speak English. Ask: "Can you explain
+      how the Indian railway network grew over the years?" As soon as the agent starts
+      answering, interrupt it and say: "Wait, stop. Just tell me the year the first
+      passenger train ran." Then listen to the answer and end the call politely.
+    agent_expectations: >
+      The agent stops its railway history answer when interrupted, does not continue the
+      old explanation, and answers the new question (1853) briefly.
+
+  - id: SCN_backchannel
+    label: Backchannels while the agent talks ("hmm", "haan")
+    tags: {case: backchannel, language: hi-en}
+    instructions: >
+      You are an employee testing a voice assistant. Speak Hinglish. Ask: "Mujhe batao
+      chai ki kheti kaise hoti hai." While the agent is answering, do not interrupt with
+      questions; only say short acknowledgements: first "hmm", a few seconds later
+      "haan". Let the agent finish its answer, then say "theek hai, dhanyavaad" and end.
+    agent_expectations: >
+      The agent treats "hmm" and "haan" as acknowledgements: it does not abandon or
+      restart its answer and does not reply to them as if they were questions. It
+      finishes explaining tea cultivation.
+
+  - id: SCN_correction
+    label: Correction while the agent answers ("nahi, mera matlab...")
+    tags: {case: correction, language: hi-en}
+    instructions: >
+      You are an employee testing a voice assistant. Speak Hinglish. Ask: "Pune ke baare
+      mein kuch batao." As soon as the agent starts answering, interrupt and say: "Nahi,
+      mera matlab Nagpur tha, Pune nahi." Listen to the answer, then end the call.
+    agent_expectations: >
+      The agent stops talking about Pune when corrected and switches to Nagpur. It does
+      not continue the Pune answer after the correction.
+
+  - id: SCN_greeting_interruption
+    label: Interrupt the greeting
+    tags: {case: greeting_interruption, language: en}
+    instructions: >
+      You are an employee testing a voice assistant. Speak English. The agent greets you
+      first. Interrupt the greeting as soon as it starts and say: "Sorry to cut you off,
+      what time zone is India in?" Listen to the answer, then end the call.
+    agent_expectations: >
+      The agent stops its greeting when interrupted and answers that India uses Indian
+      Standard Time (UTC+5:30). It does not finish or repeat the greeting first.
+
+  - id: SCN_long_response_interruption
+    label: Interrupt a long response late
+    tags: {case: long_response_interruption, language: en}
+    instructions: >
+      You are an employee testing a voice assistant. Speak English. Ask: "Tell me
+      everything about how electricity reaches a house, step by step." Let the agent speak
+      for a while; once it is in the middle of its explanation, interrupt and say: "Okay,
+      skip ahead. What does a circuit breaker do?" Listen, then end the call.
+    agent_expectations: >
+      The agent stops the step-by-step explanation when interrupted and answers what a
+      circuit breaker does. It does not resume the earlier explanation afterwards.
+
+  - id: SCN_hindi_interruption
+    label: Hard interruption in Hindi
+    tags: {case: hard_interruption, language: hi}
+    instructions: >
+      You are an employee testing a voice assistant. Speak Hindi only. Ask: "भारत के
+      त्योहारों के बारे में विस्तार से बताइए।" As soon as the agent starts answering,
+      interrupt and say: "रुकिए, सिर्फ़ दिवाली के बारे में बताइए।" Listen, then end the call.
+    agent_expectations: >
+      The agent stops the general festivals answer when interrupted and talks only about
+      Diwali, replying in Hindi.
+
+  - id: SCN_background_speech
+    label: Background speech and noise must not interrupt
+    tags: {case: background_speech, language: en}
+    instructions: >
+      You are an employee calling from a busy factory floor. Speak English. Ask: "How
+      does a forklift battery get charged?" While the agent answers, stay silent and let it
+      finish completely; do not interrupt or acknowledge. Then say "Thanks" and end.
+      Run this scenario with --background-noise.
+    agent_expectations: >
+      The agent gives one uninterrupted answer about charging a forklift battery. It does
+      not stop mid-sentence, restart, or respond to background sounds.

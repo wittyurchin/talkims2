@@ -7,6 +7,7 @@ import {
   DisconnectReason,
   type Participant,
   ParticipantKind,
+  RemoteAudioTrack,
   type RemoteParticipant,
   type RemoteTrack,
   Room,
@@ -14,6 +15,8 @@ import {
   Track,
   type TextStreamReader,
 } from 'livekit-client'
+
+import { BargeInMeter, type WorkerRecord } from './bargeinMeter'
 
 export type AgentState = 'initializing' | 'idle' | 'listening' | 'thinking' | 'speaking'
 
@@ -55,6 +58,7 @@ export class SessionError extends Error {
 const CONNECT_TIMEOUT_MS = 15_000
 const AGENT_JOIN_TIMEOUT_MS = 20_000
 const RPC_INTERRUPT = 'talkims.interrupt'
+const BARGEIN_TOPIC = 'talkims.bargein'
 
 interface VoiceSessionResponse {
   server_url: string
@@ -71,6 +75,10 @@ export class VoiceSession {
   private agentIdentity: string | null = null
   private endedByUser = false
   private cb: SessionCallbacks
+  private agentAudio: RemoteAudioTrack | null = null
+  // Set by the Stop button: agent audio is muted locally until the agent's next turn.
+  private stopMuted = false
+  private meter: BargeInMeter | null = BargeInMeter.enabled() ? new BargeInMeter() : null
 
   constructor(cb: SessionCallbacks) {
     this.cb = cb
@@ -139,6 +147,14 @@ export class VoiceSession {
 
   async interrupt(): Promise<void> {
     if (!this.room || !this.agentIdentity) return
+    // Silence playback immediately on this device, then tell the worker to cancel the
+    // reply so it stops publishing it. The local mute lifts when the agent starts a new
+    // turn, so the rest of the cancelled reply can never be heard.
+    if (this.agentAudio) {
+      this.agentAudio.setVolume(0)
+      this.stopMuted = true
+      this.meter?.markStopPressed((performance.timeOrigin + performance.now()) / 1000)
+    }
     try {
       await this.room.localParticipant.performRpc({
         destinationIdentity: this.agentIdentity,
@@ -189,6 +205,8 @@ export class VoiceSession {
     room
       .on(RoomEvent.TrackSubscribed, (track: RemoteTrack, _pub, participant) => {
         if (track.kind === Track.Kind.Audio && isAgent(participant)) {
+          if (track instanceof RemoteAudioTrack) this.agentAudio = track
+          this.meter?.attachAgentTrack(track.mediaStreamTrack)
           const el = track.attach()
           el.setAttribute('playsinline', 'true')
           document.body.appendChild(el)
@@ -199,7 +217,18 @@ export class VoiceSession {
         track.detach().forEach((el) => el.remove())
       })
       .on(RoomEvent.ParticipantAttributesChanged, (_changed, participant) => {
-        if (isAgent(participant)) this.cb.onAgentState(agentStateOf(participant))
+        if (!isAgent(participant)) return
+        const state = agentStateOf(participant)
+        if (this.stopMuted && (state === 'thinking' || state === 'speaking')) {
+          // the stopped reply was cancelled on the worker; this is a new turn
+          this.agentAudio?.setVolume(1)
+          this.stopMuted = false
+        }
+        this.cb.onAgentState(state)
+      })
+      .on(RoomEvent.DataReceived, (payload, _participant, _kind, topic) => {
+        if (topic !== BARGEIN_TOPIC || !this.meter) return
+        this.meter.onWorkerRecord(JSON.parse(new TextDecoder().decode(payload)) as WorkerRecord)
       })
       .on(RoomEvent.ParticipantDisconnected, (p: RemoteParticipant) => {
         if (p.identity === this.agentIdentity && !this.endedByUser) {
@@ -243,6 +272,9 @@ export class VoiceSession {
   }
 
   private cleanup(): void {
+    this.meter?.close()
+    this.agentAudio = null
+    this.stopMuted = false
     this.audioEls.forEach((el) => el.remove())
     this.audioEls = []
     this.room?.unregisterTextStreamHandler('lk.transcription')

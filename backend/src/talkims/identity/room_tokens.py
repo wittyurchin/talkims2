@@ -89,3 +89,25 @@ def issue_anonymous_room_grant(settings: ApiSettings) -> RoomGrant:
         participant_token=token,
         expires_in_seconds=settings.talkims_room_token_ttl_seconds,
     )
+
+
+SESSION_KIND_SIMULATION = "livekit_simulation"
+
+
+def accepted_session_kind(job_metadata: str | None, *, is_simulation: bool) -> str | None:
+    """Which agent jobs the worker serves; None means reject.
+
+    - anonymous_p1: dispatched through a room token issued by our API.
+    - livekit_simulation: a LiveKit Agent Simulation run. LiveKit Cloud marks these with a
+      server-side dispatch attribute (only someone holding this project's credentials can
+      start one) and sends no job metadata. They get the same anonymous agent.
+    """
+    if is_simulation:
+        return SESSION_KIND_SIMULATION
+    try:
+        meta = json.loads(job_metadata or "{}")
+    except json.JSONDecodeError:
+        return None
+    if isinstance(meta, dict) and meta.get("session_kind") == SESSION_KIND_ANONYMOUS:
+        return SESSION_KIND_ANONYMOUS
+    return None

@@ -68,6 +68,45 @@ cd backend && uv run pytest -q && uv run ruff check src tests
 cd apps/web && npm run build && npm run lint
 ```
 
+## Barge-in testing
+
+Interruption is tested with LiveKit's own tooling. The only custom code is the timing
+probe described below.
+
+| Case | Tool |
+|---|---|
+| Hard interruption, Hindi interruption, correction ("nahi, mera matlab..."), greeting interruption, long-response interruption, backchannels ("hmm", "haan"), background speech | **LiveKit audio simulations**, [backend/simulations/bargein.yaml](backend/simulations/bargein.yaml) |
+| Stop button, loudspeaker echo, phones | Manual, in the web app with `?bargein=1`, or in the Agent Console in the LiveKit Cloud dashboard |
+| Job acceptance, Stop handler, probe logic | `pytest` ([backend/tests/test_bargein.py](backend/tests/test_bargein.py)) |
+
+**Simulations**
+
+Simulations need the LiveKit CLI v2.20.2 or later (signed in to the project) and Agent observability turned on in the LiveKit Cloud project. Runs are billed per audio turn. Keep the worker running, then from `backend/`:
+
+```bash
+lk agent simulate audio --agent-name talkims-agent --scenarios simulations/bargein.yaml --samples 3
+```
+
+```bash
+lk agent simulate audio --agent-name talkims-agent --scenarios simulations/bargein.yaml --samples 3 --background-noise --low-quality-microphone
+```
+
+Use the default `general` simulator. `usim-v1` never interrupts. Results, including false interruptions and the turn-taking score, are in the dashboard under Simulations, or via `lk agent simulate view <run-id>`.
+
+**Latency (T0–T5)**
+
+Set `TALKIMS_BARGEIN_DIAGNOSTICS=true` for the worker and open the web app with `?bargein=1`. Every interruption then prints one row to the browser console, and `window.__talkimsBargeIn` holds them all. The timings come from public LiveKit session events (`user_state_changed`, `agent_state_changed`, `overlapping_speech`, `agent_false_interruption`, and the audio output's `playback_finished`):
+
+| Mark | Meaning | Source |
+|---|---|---|
+| T0 | User speech onset (backdated by the VAD) | `user_state_changed.speech_timestamp` |
+| T1 | VAD detects user speech while the agent speaks | `user_state_changed.created_at` |
+| T2 | Interruption accepted | Pause (VAD mode), `overlapping_speech` (adaptive mode), or Stop RPC received |
+| T3 / T4 | Speech paused or cancelled; audio stops being fed to the track | `agent_state_changed` → listening, `playback_finished(interrupted)` |
+| T5 | Audible silence in the browser | Loudness of the decoded agent track (`bargeinMeter.ts`) |
+
+Worker and browser times are joined on the system clock, so run both on one machine or on NTP-synced devices. Tune the behaviour with `TALKIMS_INTERRUPT_MODE` (`vad` or `adaptive`), `TALKIMS_INTERRUPT_MIN_SPEECH_SECONDS`, `TALKIMS_INTERRUPT_MIN_WORDS`, `TALKIMS_FALSE_INTERRUPTION_TIMEOUT_SECONDS` and `TALKIMS_AEC_WARMUP_SECONDS`.
+
 ## Security notes (P1)
 
 - **Secrets stay on the server.** LiveKit, Sarvam and LLM keys are read only by the api and worker processes. The browser receives only a room token.

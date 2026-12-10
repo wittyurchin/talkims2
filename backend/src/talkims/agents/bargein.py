@@ -67,6 +67,25 @@ def aec_warmup(settings: WorkerSettings) -> float | None:
     return settings.talkims_aec_warmup_seconds or None
 
 
+def stop_speech(session: AgentSession, probe: BargeInProbe | None = None) -> str:
+    """Stop button: cancel the agent's current reply.
+
+    session.interrupt() interrupts the speech handle, which clears the audio output's
+    queue, so the cancelled reply stops being published and cannot resume. It cancels
+    speech only. P1 has no tools; once business tools exist, a confirmed write already
+    running in the gateway must finish and report its outcome, never be abandoned
+    half-way, and an unconfirmed write must stay unexecuted.
+    """
+    if probe is not None:
+        probe.stop_requested()
+    try:
+        session.interrupt()
+    except RuntimeError as e:  # the current speech is marked uninterruptible
+        logger.warning("stop ignored: %s", e)
+        return "uninterruptible"
+    return "ok"
+
+
 @dataclass
 class Episode:
     room: str

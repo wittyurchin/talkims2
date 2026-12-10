@@ -10,11 +10,11 @@ Run:
 
 from __future__ import annotations
 
-import json
 import logging
 
 from livekit import rtc
 from livekit.agents import (
+    NOT_GIVEN,
     AgentServer,
     AgentSession,
     JobContext,
@@ -30,10 +30,10 @@ from livekit.agents.voice.events import (
 )
 from livekit.plugins import silero
 
-from talkims.agents.bargein import BargeInProbe, aec_warmup, interruption_options
+from talkims.agents.bargein import BargeInProbe, aec_warmup, interruption_options, stop_speech
 from talkims.agents.primary import PrimaryAgent
 from talkims.agents.providers import build_llm, build_stt, build_tts, describe
-from talkims.identity.room_tokens import SESSION_KIND_ANONYMOUS
+from talkims.identity.room_tokens import accepted_session_kind
 from talkims.platform.config import get_worker_settings
 
 logger = logging.getLogger("talkims.worker")
@@ -59,21 +59,13 @@ server = AgentServer(
 )
 
 
-def _parse_dispatch_metadata(raw: str | None) -> dict:
-    try:
-        data = json.loads(raw or "{}")
-    except json.JSONDecodeError:
-        return {}
-    return data if isinstance(data, dict) else {}
-
-
 @server.rtc_session(agent_name=settings.talkims_agent_name)
 async def entrypoint(ctx: JobContext) -> None:
-    meta = _parse_dispatch_metadata(ctx.job.metadata)
-    session_kind = meta.get("session_kind")
-    if session_kind != SESSION_KIND_ANONYMOUS:
+    is_simulation = ctx.simulation_context() is not None
+    session_kind = accepted_session_kind(ctx.job.metadata, is_simulation=is_simulation)
+    if session_kind is None:
         # P1 only issues anonymous sessions. Anything else was not dispatched by our API.
-        logger.warning("rejecting job %s: unexpected session_kind=%r", ctx.job.id, session_kind)
+        logger.warning("rejecting job %s: unexpected dispatch metadata", ctx.job.id)
         return
 
     ctx.log_context_fields = {"room": ctx.room.name, "session_kind": session_kind}
@@ -114,24 +106,18 @@ async def entrypoint(ctx: JobContext) -> None:
 
     async def _handle_interrupt(data: rtc.RpcInvocationData) -> str:
         # Stop-button control from the browser. Only participants of this room can call it.
-        # Interrupting cancels speech generation and playback only. P1 has no tools; when
-        # business tools arrive, a confirmed write already running in the gateway must be
-        # allowed to finish and its outcome reported, never silently abandoned.
         logger.info("interrupt requested by %s", data.caller_identity)
-        probe.stop_requested()
-        try:
-            session.interrupt()
-        except RuntimeError as e:  # current speech is marked uninterruptible
-            logger.warning("stop ignored: %s", e)
-            return "uninterruptible"
-        return "ok"
+        return stop_speech(session, probe)
 
     await session.start(
         agent=PrimaryAgent(),
         room=ctx.room,
         room_options=room_io.RoomOptions(
-            # Only standard (browser) participants are listened to.
-            participant_kinds=[rtc.ParticipantKind.PARTICIPANT_KIND_STANDARD],
+            # Only standard (browser) participants are listened to. A simulation's caller
+            # joins as LiveKit's simulator, so it keeps the SDK's default kinds.
+            participant_kinds=NOT_GIVEN
+            if is_simulation
+            else [rtc.ParticipantKind.PARTICIPANT_KIND_STANDARD],
             close_on_disconnect=True,
             delete_room_on_close=True,
         ),
