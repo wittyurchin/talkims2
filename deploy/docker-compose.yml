@@ -12,7 +12,11 @@ x-api-env: &api-env
     - path: ../.env.api
       required: false
   environment:
-    TALKIMS_DATABASE_URL: postgresql+psycopg://talkims:talkims@postgres:5432/talkims
+    # Server and login for libpq (api and migrate only; never the worker).
+    PGHOST: postgres
+    PGUSER: talkims
+    PGPASSWORD: talkims # local development only
+    TALKIMS_DATABASE_NAME: talkims
 
 services:
   postgres:

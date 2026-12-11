@@ -13,11 +13,9 @@ target_metadata = Base.metadata
 
 
 def _url() -> str:
-    # An explicit URL (tests, `alembic -x url=...`) wins over the environment.
-    return (
-        context.get_x_argument(as_dictionary=True).get("url")
-        or config.attributes.get("url")
-        or get_database_settings().talkims_database_url.get_secret_value()
+    # An explicit URL (tests, dbsetup) wins; otherwise TALKIMS_DATABASE_NAME.
+    return config.attributes.get("url") or get_database_settings().url().render_as_string(
+        hide_password=False
     )
 
 

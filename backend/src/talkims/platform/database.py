@@ -1,8 +1,8 @@
 """PostgreSQL access for the api process (SQLAlchemy 2, psycopg 3).
 
 Only the api process uses this module. The agent worker never receives database
-credentials (blueprint section 6.1), which is why the URL is not part of the shared
-LiveKit settings and is passed to the api container alone.
+credentials (blueprint section 6.1), which is why the connection settings are not part of
+the shared LiveKit settings and are passed to the api container alone.
 
 The engine is created lazily on first use, so importing the app (or running the P1 tests)
 does not require a reachable database.
@@ -18,9 +18,9 @@ from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, SecretStr
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from sqlalchemy import DateTime, Engine, MetaData, create_engine
+from sqlalchemy import URL, DateTime, Engine, MetaData, create_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 from sqlalchemy.types import TypeDecorator
 
@@ -82,21 +82,35 @@ def checkout_database_name(root: Path | None = None) -> str:
     return f"talkims_{slug}_{digest}"
 
 
-def _default_database_url() -> SecretStr:
-    # Local PostgreSQL as the current OS user (Homebrew/Postgres.app default). Docker
-    # Compose and deployments set TALKIMS_DATABASE_URL explicitly.
-    return SecretStr(f"postgresql+psycopg://localhost:5432/{checkout_database_name()}")
-
-
 class DatabaseSettings(BaseSettings):
+    """Which database to use. Only the name is TalkIMS configuration.
+
+    Server, port, user and password come from libpq's standard environment variables
+    (PGHOST, PGPORT, PGUSER, PGPASSWORD) or its defaults: the local server as the current
+    OS user. Docker Compose sets them for the api container only.
+    """
+
     model_config = SettingsConfigDict(env_file=config._ENV_FILES, extra="ignore")
 
-    talkims_database_url: SecretStr = Field(
-        default_factory=_default_database_url,
-        description="SQLAlchemy URL (postgresql+psycopg://). Default: a database named "
-        "after this checkout on local PostgreSQL, so each git worktree has its own.",
+    talkims_database_name: str = Field(
+        default_factory=checkout_database_name,
+        description="Database name. Default: named after this checkout, so each git "
+        "worktree has its own.",
     )
     talkims_database_echo: bool = False
+
+    @field_validator("talkims_database_name")
+    @classmethod
+    def _plain_identifier(cls, v: str) -> str:
+        v = v.strip()
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,62}", v):
+            raise ValueError(
+                "TALKIMS_DATABASE_NAME must be a plain identifier (letters, digits, _)"
+            )
+        return v
+
+    def url(self, database: str | None = None) -> URL:
+        return URL.create("postgresql+psycopg", database=database or self.talkims_database_name)
 
 
 @lru_cache
@@ -108,7 +122,7 @@ def get_database_settings() -> DatabaseSettings:
 def get_engine() -> Engine:
     s = get_database_settings()
     return create_engine(
-        s.talkims_database_url.get_secret_value(),
+        s.url(),
         echo=s.talkims_database_echo,
         pool_pre_ping=True,
     )

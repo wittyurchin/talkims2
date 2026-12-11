@@ -6,12 +6,12 @@ import os
 import secrets
 from dataclasses import dataclass
 
-from sqlalchemy import create_engine, make_url, text
+from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
 
-ADMIN_URL = os.environ.get(
-    "TALKIMS_TEST_DATABASE_URL", "postgresql+psycopg://localhost:5432/postgres"
-)
+# Maintenance database on the test server. The server comes from PGHOST/PGPORT/PGUSER/
+# PGPASSWORD or libpq defaults, exactly as for the app.
+ADMIN_URL = URL.create("postgresql+psycopg", database="postgres")
 WORKER_TOKEN = "worker-service-token-for-tests-0123456789abcdef"
 
 # Fast Argon2 parameters for tests (production defaults are much heavier).
@@ -25,7 +25,7 @@ IDENTITY_TEST_ENV = {
 
 
 def create_scratch_database(prefix: str = "talkims_test") -> URL:
-    admin = make_url(ADMIN_URL)
+    admin = ADMIN_URL
     name = f"{prefix}_{secrets.token_hex(4)}"
     engine = create_engine(admin, isolation_level="AUTOCOMMIT")
     try:
@@ -37,7 +37,7 @@ def create_scratch_database(prefix: str = "talkims_test") -> URL:
 
 
 def drop_database(url: URL) -> None:
-    engine = create_engine(make_url(ADMIN_URL), isolation_level="AUTOCOMMIT")
+    engine = create_engine(ADMIN_URL, isolation_level="AUTOCOMMIT")
     try:
         with engine.connect() as c:
             c.execute(text(f'DROP DATABASE IF EXISTS "{url.database}" WITH (FORCE)'))

@@ -2,10 +2,8 @@
 
 Integration tests run against a real PostgreSQL server. Each test run creates a
 throwaway database (talkims_test_<random>), migrates it with Alembic, and drops it at the
-end. Point TALKIMS_TEST_DATABASE_URL at any database on a server where the user may
-CREATE DATABASE; the default suits a local Homebrew/Postgres.app install:
-
-    TALKIMS_TEST_DATABASE_URL=postgresql+psycopg://talkims:talkims@localhost:5432/postgres
+end. The server is the same one the app uses: libpq defaults (local server, current OS
+user) or PGHOST/PGPORT/PGUSER/PGPASSWORD. The user must be allowed to CREATE DATABASE.
 
 If the server is unreachable, the DB-backed tests are skipped (unit tests still run).
 """
@@ -63,7 +61,7 @@ def database_url() -> Iterator[URL]:
         url = create_scratch_database()
     except Exception as e:  # noqa: BLE001
         pytest.skip(
-            f"PostgreSQL not reachable at TALKIMS_TEST_DATABASE_URL ({e.__class__.__name__})"
+            f"PostgreSQL not reachable (PGHOST/PGUSER or libpq defaults): {e.__class__.__name__}"
         )
     try:
         migrate(url)
@@ -77,7 +75,7 @@ def db_env(database_url, monkeypatch) -> Iterator[URL]:
     """Point the app at the test database; empty every table afterwards."""
     from talkims.platform import database
 
-    monkeypatch.setenv("TALKIMS_DATABASE_URL", database_url.render_as_string(hide_password=False))
+    monkeypatch.setenv("TALKIMS_DATABASE_NAME", database_url.database)
     database.reset_database_state()
     yield database_url
     database.reset_database_state()

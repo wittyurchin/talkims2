@@ -69,11 +69,7 @@ cd apps/web && npm install && VITE_HTTPS=1 npm run dev
 cd backend && uv run pytest -q && uv run ruff check src tests migrations
 ```
 
-Identity integration tests need a PostgreSQL server where the user may `CREATE DATABASE`. Each run creates and drops a throwaway `talkims_test_*` database. Without a reachable server those tests are skipped. Set the server with:
-
-```bash
-export TALKIMS_TEST_DATABASE_URL=postgresql+psycopg://talkims:talkims@localhost:5432/postgres
-```
+Identity integration tests need a PostgreSQL server where the user may `CREATE DATABASE`: the local server by default, or whatever `PGHOST`/`PGUSER`/`PGPASSWORD` name. Each run creates and drops a throwaway `talkims_test_*` database. Without a reachable server those tests are skipped.
 
 ```bash
 cd apps/web && npm run build && npm run lint
@@ -83,7 +79,7 @@ cd apps/web && npm run build && npm run lint
 
 Employees pick their name on a **registered device** and enter a **6-digit PIN** on an on-screen keypad. Voice sessions are **not linked** to the sign-in yet: they still run as guests. The contract for that next step is in [docs/architecture/identity-session-contract.md](docs/architecture/identity-session-contract.md).
 
-**One database per checkout.** Without `TALKIMS_DATABASE_URL`, the api uses a database on local PostgreSQL (16+) named after the checkout, e.g. `talkims_talkims_identity_auth_739cf8_d7c2a5`. Every git worktree therefore has its own data. `talkims.platform.dbsetup` creates that database if it is missing and migrates it; `talkims.identity.seed` fills it. Docker Compose runs its own `postgres` and migrates automatically; use a separate project (`-p`) per worktree.
+**One database per checkout.** `TALKIMS_DATABASE_NAME` names the database (just a name, not a URL). It defaults to a name derived from the checkout, e.g. `talkims_talkims_identity_auth_739cf8_d7c2a5`, on the local PostgreSQL (16+). The server and login come from the standard `PGHOST`/`PGPORT`/`PGUSER`/`PGPASSWORD` variables. Every git worktree therefore has its own data. `talkims.platform.dbsetup` creates that database if it is missing and migrates it; `talkims.identity.seed` fills it. Docker Compose runs its own `postgres` and migrates automatically; use a separate project (`-p`) per worktree.
 
 ```bash
 cd backend && uv run python -m talkims.platform.dbsetup && uv run python -m talkims.identity.seed

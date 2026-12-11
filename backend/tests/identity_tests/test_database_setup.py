@@ -4,7 +4,7 @@ import re
 import secrets
 from pathlib import Path
 
-from sqlalchemy import create_engine, inspect, make_url
+from sqlalchemy import create_engine, inspect
 
 from identity_tests.support import ADMIN_URL, drop_database
 from talkims.platform.database import DatabaseSettings, checkout_database_name, checkout_root
@@ -27,15 +27,30 @@ def test_long_directory_names_stay_valid_identifiers():
     assert len(name) <= 63 and re.fullmatch(r"[a-z0-9_]+", name)
 
 
-def test_default_url_points_at_this_checkouts_database(monkeypatch):
-    monkeypatch.delenv("TALKIMS_DATABASE_URL", raising=False)
-    url = make_url(DatabaseSettings().talkims_database_url.get_secret_value())
-    assert url.database == checkout_database_name(checkout_root())
+def test_default_database_is_this_checkouts(monkeypatch):
+    monkeypatch.delenv("TALKIMS_DATABASE_NAME", raising=False)
+    s = DatabaseSettings()
+    assert s.talkims_database_name == checkout_database_name(checkout_root())
+    url = s.url()
+    assert url.database == s.talkims_database_name
     assert url.drivername == "postgresql+psycopg"
+    assert url.host is None and url.password is None  # server/login come from libpq
+
+
+def test_database_name_is_a_name_not_a_url(monkeypatch):
+    import pytest
+    from pydantic import ValidationError
+
+    monkeypatch.setenv("TALKIMS_DATABASE_NAME", "talkims_feature_x")
+    assert DatabaseSettings().url().database == "talkims_feature_x"
+    for bad in ("postgresql://h/db", "db; DROP", "a-b", "1abc"):
+        monkeypatch.setenv("TALKIMS_DATABASE_NAME", bad)
+        with pytest.raises(ValidationError):
+            DatabaseSettings()
 
 
 def test_setup_creates_missing_database_once_and_migrates(database_url):
-    url = make_url(ADMIN_URL).set(database=f"talkims_setup_{secrets.token_hex(4)}")
+    url = ADMIN_URL.set(database=f"talkims_setup_{secrets.token_hex(4)}")
     try:
         assert ensure_database(url) is True
         assert ensure_database(url) is False  # idempotent

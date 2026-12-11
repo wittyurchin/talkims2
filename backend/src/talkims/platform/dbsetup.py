@@ -2,8 +2,9 @@
 
     uv run python -m talkims.platform.dbsetup
 
-Uses TALKIMS_DATABASE_URL, or by default a database named after this checkout (see
-`checkout_database_name`), so every git worktree gets its own database.
+Uses TALKIMS_DATABASE_NAME, by default a name derived from this checkout (see
+`checkout_database_name`), so every git worktree gets its own database. The server comes
+from PGHOST/PGPORT/PGUSER/PGPASSWORD or libpq defaults.
 """
 
 from __future__ import annotations
@@ -11,7 +12,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from sqlalchemy import create_engine, make_url, text
+from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
 
 from talkims.platform.database import get_database_settings
@@ -44,7 +45,7 @@ def migrate(url: URL) -> None:
 
 
 def main() -> int:
-    url = make_url(get_database_settings().talkims_database_url.get_secret_value())
+    url = get_database_settings().url()
     created = ensure_database(url)
     migrate(url)
     where = url.render_as_string(hide_password=True)
