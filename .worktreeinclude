@@ -1,0 +1,3 @@
+# Gitignored files copied into every new git worktree (Claude Code reads this).
+# .env holds the LiveKit and provider keys every worktree needs.
+.env

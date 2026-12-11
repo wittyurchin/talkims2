@@ -18,5 +18,6 @@ TalkIMS is a **hackathon project**. The goal is a demo that proves the idea work
 
 - Run commands yourself (installs, migrations, seeds, tests, servers) and report what happened. Don't hand the user commands to run.
 - Each git worktree has its own database. `TALKIMS_DATABASE_NAME` defaults to a name derived from the checkout; `uv run python -m talkims.identity.seed` creates, migrates and seeds it.
+- Worktrees can run their servers at the same time: `.claude/launch.json` takes free ports from the launcher (`PORT`), the web proxy follows the API's port (`.run/api-port`), and the agent name is per worktree. `.worktreeinclude` copies `.env` into new worktrees.
 - Work in parallel worktrees stays separate: don't edit files another worktree's task owns.
 - Report briefly: what works now, how to see it, and what's missing.
