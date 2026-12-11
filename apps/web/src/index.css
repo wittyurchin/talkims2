@@ -37,7 +37,8 @@ h1 { font-size: 1.3rem; margin: 0; }
 .dot.pulse { animation: pulse 0.8s ease-in-out infinite alternate; background: #1a9e44; }
 @keyframes pulse { from { transform: scale(0.8); } to { transform: scale(1.4); } }
 
-.transcript { flex: 1; overflow-y: auto; background: #fff; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 200px; }
+.transcript { flex: 1; overflow-y: auto; overscroll-behavior: contain; background: #fff; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 200px; }
+.jump { position: sticky; bottom: 0; align-self: center; flex-shrink: 0; padding: 8px 14px; border-radius: 999px; border: 1px solid #c9ccd3; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); font-size: 0.9rem; }
 .empty { color: #8a8f9c; text-align: center; margin: auto; }
 .msg { display: flex; flex-direction: column; max-width: 88%; padding: 8px 12px; border-radius: 12px; line-height: 1.35; }
 .msg .who { font-size: 0.72rem; font-weight: 600; opacity: 0.7; margin-bottom: 2px; }
