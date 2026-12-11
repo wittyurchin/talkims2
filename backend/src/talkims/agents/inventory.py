@@ -59,7 +59,7 @@ async def call_api(method: str, path: str, **kwargs) -> dict | list:
                 raise ToolError(detail if isinstance(detail, str) else "The request was invalid.")
     except (aiohttp.ClientError, TimeoutError, ValueError) as e:
         logger.warning("api unreachable at %s: %s", url, type(e).__name__)
-        raise ToolError("The inventory system is not reachable right now.") from e
+        raise ToolError("The TalkIMS server is not reachable right now.") from e
 
 
 class InventoryAgent(VoiceAgent):

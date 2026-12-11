@@ -19,12 +19,12 @@ What P1 does **not** include: sign-in, voice identification, specialists, busine
 | Path | Process | Purpose |
 |---|---|---|
 | `backend/src/talkims/main.py` | api | FastAPI app: middleware, and every router from `routes/` |
-| `backend/src/talkims/routes/` | api | HTTP endpoints, one file per feature (health, voice session, identity, voices, conversations, inventory) |
+| `backend/src/talkims/routes/` | api | HTTP endpoints, one file per feature (health, voice session, identity, voices, conversations, inventory, hr) |
 | `backend/src/talkims/models/` | api | Database tables, one file per feature |
 | `backend/src/talkims/agent_worker.py` | agent-worker | LiveKit Agents worker: explicit dispatch, one `AgentSession` per room |
-| `backend/src/talkims/agents/` | agent-worker | Primary agent, inventory specialist, provider factory (STT/TTS/LLM from config) |
+| `backend/src/talkims/agents/` | agent-worker | Primary agent, inventory and HR specialists, provider factory (STT/TTS/LLM from config) |
 | `backend/src/talkims/identity/` | api | PIN login and sessions (`service.py`), room tokens, seed data ([Identity](#identity-employee-sign-in)) |
-| `backend/src/talkims/voiceid.py`, `inventory.py` | api | Voice matching; finding inventory items by name, demo stock |
+| `backend/src/talkims/voiceid.py`, `inventory.py`, `hr.py` | api | Voice matching; finding inventory items by name, demo stock; leave types, demo leave data |
 | `backend/migrations/` | — | Alembic migrations (PostgreSQL) |
 | `apps/web/src/auth/` | web | Employee picker, PIN keypad, signed-in bar |
 | `backend/src/talkims/platform/config.py` | both | Environment settings and validation |
@@ -105,6 +105,14 @@ Ask about stock or materials and the primary agent hands the call to the invento
 - Demo data (seeded with the database): 7 materials with stock at Pune Site, Chakan Warehouse and Nashik Site, some below their minimum (16 mm steel and cable at Pune). See `SEED` in `inventory.py`.
 - Requests are saved in `material_requests` with a reference (MR-1001, …), status `Submitted`, the recognised caller (context only, not verified) and the call's room. No approval step.
 - Tests: `tests/test_inventory.py` (api, plus a real-LLM conversation against a real api server). Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/inventory.yaml`.
+
+## HR: leave balance and leave requests
+
+Ask about leave and the primary agent hands the call to the HR specialist (`backend/src/talkims/agents/hr.py`), which uses the api's `/api/hr/leave/*` endpoints (`backend/src/talkims/routes/hr.py`). Try: "How many leaves do I have left?", then "I need leave from Monday to Wednesday" (it asks the type and reason, reads the request back and waits for "yes"), then "What's the status of my last leave request?". The employee is whoever the voice was recognised as; without a match the agent asks their name. Familiarity, not verification.
+
+- Demo data: every active employee gets casual, sick and earned leave balances and a few past requests (Approved, Rejected, Submitted) from `PROFILES` in `hr.py`. Re-run the seed command after adding people in the Voices tab to give them leave data too.
+- Requests are saved in `leave_requests` with a reference (LR-2001, …), working days (Monday to Friday), status `Submitted`, and the call's room. No approval step. A request longer than the days left is refused.
+- Tests: `tests/test_hr.py` (api, plus a real-LLM conversation: balance, apply, confirm, status, then an inventory question in the same call). Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/hr.yaml`.
 
 ## Barge-in testing
 

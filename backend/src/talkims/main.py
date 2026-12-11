@@ -17,6 +17,7 @@ from talkims.platform.config import get_api_settings
 from talkims.routes import (
     conversations,
     health,
+    hr,
     identity,
     inventory,
     voice_session,
@@ -54,7 +55,7 @@ def create_app() -> FastAPI:
             "X-TalkIMS-Client",
         ],
     )
-    for routes in (health, voice_session, identity, voices, conversations, inventory):
+    for routes in (health, voice_session, identity, voices, conversations, inventory, hr):
         app.include_router(routes.router)
 
     @app.exception_handler(AuthError)
