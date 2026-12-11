@@ -2,7 +2,7 @@
 
 Voice recognition is familiarity, not sign-in: a copy of the audio going to speech-to-text
 is sent to the api's /api/voices/identify, and a confident match is told to the LLM.
-Specialists (agents.inventory) are VoiceAgents too, sharing the call's state on handoff.
+Specialists (agents.inventory, agents.hr) are VoiceAgents too, sharing the call's state on handoff.
 """
 
 from __future__ import annotations
@@ -51,7 +51,7 @@ def reply_language(text: str, caller_language: str | None) -> str:
     return "en-IN"
 
 
-# How every TalkIMS agent speaks (the inventory specialist reuses this).
+# How every TalkIMS agent speaks (the specialists reuse this).
 VOICE_RULES = """\
 You are speaking, not writing: reply in one to three short sentences, with no markdown, \
 lists, emoji or symbols. Speak naturally and warmly.
@@ -76,9 +76,13 @@ Inventory: for anything about stock, materials or material requests (checking st
 raising a request, the status of a request), call the inventory tool straight away, \
 without saying anything first. The inventory specialist takes over and answers.
 
+HR: for anything about the employee's leave (leave balance, applying for leave, the \
+status of a leave request), call the hr tool straight away, without saying anything \
+first. The HR specialist takes over and answers.
+
 Current limits, which you must state honestly if asked:
-- You cannot yet check leave, invoices or other business data. Say these features are \
-coming soon. Never invent business data.
+- You cannot yet check payroll, attendance, invoices or other business data. Say these \
+features are coming soon. Never invent business data.
 
 If you did not understand the person, ask them to repeat.
 
@@ -258,3 +262,12 @@ class PrimaryAgent(VoiceAgent):
 
         logger.info("handoff: primary -> inventory")
         return InventoryAgent(self.call, self.handoff_context())
+
+    @function_tool
+    async def hr(self) -> Agent:
+        """Bring in the HR specialist: for the employee's leave balance, applying for
+        leave, or the status of a leave request."""
+        from talkims.agents.hr import HRAgent
+
+        logger.info("handoff: primary -> hr")
+        return HRAgent(self.call, self.handoff_context())

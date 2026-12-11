@@ -2,13 +2,15 @@
 
     uv run python -m talkims.identity.seed
 
-Safe to re-run: it seeds only an empty database (and inventory only once). Demo PINs
-are test values for fictional employees; they are stored only as Argon2id hashes.
+Safe to re-run: it seeds only an empty database (and inventory only once). HR leave data
+goes to every active employee who has none yet, including people added in the Voices tab.
+Demo PINs are test values for fictional employees; they are stored only as Argon2id hashes.
 """
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from talkims.hr import seed_hr
 from talkims.identity.service import hash_pin
 from talkims.inventory import seed_inventory
 from talkims.models.identity import Employee, Organisation, Role, Site
@@ -55,6 +57,7 @@ def seed(db: Session) -> bool:
         )
     db.commit()
     seed_inventory(db)
+    seed_hr(db)
     return True
 
 
@@ -63,6 +66,9 @@ if __name__ == "__main__":
     with _sessionmaker()() as db:
         created = seed(db)
         stocked = seed_inventory(db)  # databases seeded before inventory existed
+        leave = seed_hr(db)  # employees without leave data yet
     print(f"Database {database_name()}: {'seeded' if created else 'already seeded'}.")
     if stocked:
         print("Inventory seeded.")
+    if leave:
+        print("HR leave data seeded.")
