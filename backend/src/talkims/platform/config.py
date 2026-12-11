@@ -84,8 +84,10 @@ class WorkerSettings(LiveKitSettings):
     talkims_speech_provider: SpeechProvider = "sarvam"
     sarvam_api_key: SecretStr | None = None
     talkims_stt_model: str = "saaras:v4"
-    # "auto" = Sarvam detects the language of each utterance. Set a BCP-47 code to pin one.
-    talkims_stt_language: str = "auto"
+    # hi-IN with codemix mode transcribes Hindi in Devanagari and English words in Latin, so
+    # English, Hindi and Hinglish all work without switching. ("auto" detection mislabels
+    # short Hindi as English.) For a regional language, set its code (gu-IN, ta-IN, …).
+    talkims_stt_language: str = "hi-IN"
     talkims_stt_mode: str = "codemix"
     talkims_tts_model: str = "bulbul:v4-flash"
     # Voice language for the greeting; after that each reply switches automatically to the
