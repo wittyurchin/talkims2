@@ -12,6 +12,8 @@ from livekit.plugins import anthropic, google, sarvam
 
 from talkims.platform.config import WorkerSettings
 
+GEMINI_THINKING_LEVEL = "low"  # thinking delays the first spoken word
+
 
 def build_stt(settings: WorkerSettings) -> stt.STT:
     if settings.talkims_speech_provider == "sarvam":
@@ -51,6 +53,9 @@ def build_llm(settings: WorkerSettings) -> llm.LLM:
         return google.LLM(
             model=settings.talkims_llm_model,
             api_key=settings.google_api_key.get_secret_value(),
+            # Gemini 4's server default thinks like "high" (~9 s on a small question);
+            # "low" answers in about half the time. gemini-4-hydrogen rejects "minimal".
+            thinking_config={"thinking_level": GEMINI_THINKING_LEVEL},
         )
     if settings.talkims_llm_provider == "anthropic":
         assert settings.anthropic_api_key is not None
@@ -69,4 +74,9 @@ def describe(settings: WorkerSettings) -> str:
         f"tts={settings.talkims_speech_provider}:{settings.talkims_tts_model}"
         f"({settings.talkims_tts_language}) "
         f"llm={settings.talkims_llm_provider}:{settings.talkims_llm_model}"
+        + (
+            f"(thinking {GEMINI_THINKING_LEVEL})"
+            if settings.talkims_llm_provider == "google"
+            else ""
+        )
     )

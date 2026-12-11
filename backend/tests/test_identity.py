@@ -84,7 +84,7 @@ def test_picker_hides_inactive_employees_and_they_cannot_sign_in(client):
     with database._sessionmaker()() as db:
         from sqlalchemy import select
 
-        from talkims.identity.models import Employee
+        from talkims.models.identity import Employee
 
         kavita = db.scalar(select(Employee.id).where(Employee.code == "ACM-005"))
     assert login(client, str(kavita), "264019").status_code == 403

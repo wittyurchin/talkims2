@@ -10,8 +10,9 @@ from livekit import api
 @pytest.fixture
 def client():
     from talkims import main
+    from talkims.routes import voice_session
 
-    main._token_limiter = main._RateLimiter(max_requests=10, window_seconds=60)
+    voice_session._token_limiter = voice_session._RateLimiter(max_requests=10, window_seconds=60)
     app = main.create_app()
     with TestClient(app) as c:
         yield c

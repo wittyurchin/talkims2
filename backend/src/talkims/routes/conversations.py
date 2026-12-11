@@ -1,32 +1,17 @@
-"""Transcript of every call: one row per line said, by the caller or the agent.
-
-The agent worker posts each line here as it happens (it never touches the database).
-"""
+"""Call transcripts: the agent worker posts each line as it is said (it never touches
+the database); the Talk tab reads the latest calls back."""
 
 import uuid
 from datetime import datetime
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
-from sqlalchemy import ForeignKey, String, Text, func, select
-from sqlalchemy.orm import Mapped, Session, mapped_column
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
-from talkims.identity.models import Employee
-from talkims.platform.database import Base, get_db
-
-
-class ConversationLine(Base):
-    __tablename__ = "conversation_lines"
-    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
-    room: Mapped[str] = mapped_column(String(128), index=True)  # one LiveKit room per call
-    role: Mapped[str] = mapped_column(String(16))  # "user" or "assistant"
-    text: Mapped[str] = mapped_column(Text)
-    # Who the caller was recognised as when they said it (None: not recognised).
-    employee_id: Mapped[uuid.UUID | None] = mapped_column(
-        ForeignKey("employees.id", ondelete="SET NULL")
-    )
-    interrupted: Mapped[bool] = mapped_column(default=False)
-    spoken_at: Mapped[datetime] = mapped_column(index=True)
+from talkims.models.conversations import ConversationLine
+from talkims.models.identity import Employee
+from talkims.platform.database import get_db
 
 
 class LineIn(BaseModel):

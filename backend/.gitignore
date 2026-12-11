@@ -13,4 +13,4 @@ wheels/
 .cache/
 
 # Downloaded speaker-recognition model (see talkims/voiceid.py)
-models/
+/models/

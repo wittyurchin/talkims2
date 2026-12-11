@@ -2,15 +2,16 @@
 
     uv run python -m talkims.identity.seed
 
-Safe to re-run: it seeds only an empty database. Demo PINs are test values for
-fictional employees; they are stored only as Argon2id hashes.
+Safe to re-run: it seeds only an empty database (and inventory only once). Demo PINs
+are test values for fictional employees; they are stored only as Argon2id hashes.
 """
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from talkims.identity.models import Employee, Organisation, Role, Site
 from talkims.identity.service import hash_pin
+from talkims.inventory import seed_inventory
+from talkims.models.identity import Employee, Organisation, Role, Site
 from talkims.platform.database import _sessionmaker, create_and_migrate, database_name
 
 ROLES = {
@@ -53,6 +54,7 @@ def seed(db: Session) -> bool:
             )
         )
     db.commit()
+    seed_inventory(db)
     return True
 
 
@@ -60,4 +62,7 @@ if __name__ == "__main__":
     create_and_migrate()
     with _sessionmaker()() as db:
         created = seed(db)
+        stocked = seed_inventory(db)  # databases seeded before inventory existed
     print(f"Database {database_name()}: {'seeded' if created else 'already seeded'}.")
+    if stocked:
+        print("Inventory seeded.")

@@ -38,7 +38,7 @@ def test_agent_saves_caller_and_agent_lines(monkeypatch):
     from talkims.agents import primary
 
     agent = primary.PrimaryAgent()
-    agent._speaker = {"employee_id": "e-1", "name": "Ravi Kumar"}
+    agent.call.speaker = {"employee_id": "e-1", "name": "Ravi Kumar"}
     posted = []
 
     async def fake_post(path, **kwargs):
@@ -49,7 +49,7 @@ def test_agent_saves_caller_and_agent_lines(monkeypatch):
     async def run():
         agent._save_line("room-a", llm.ChatMessage(role="user", content=["Namaste"]))
         agent._save_line("room-a", llm.ChatMessage(role="system", content=["note"]))  # skipped
-        await asyncio.gather(*agent._saving)
+        await asyncio.gather(*agent.call.saving)
 
     asyncio.run(run())
     assert [(p, j["role"], j["text"], j["employee_id"]) for p, j in posted] == [

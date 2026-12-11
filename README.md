@@ -18,11 +18,13 @@ What P1 does **not** include: sign-in, voice identification, specialists, busine
 
 | Path | Process | Purpose |
 |---|---|---|
-| `backend/src/talkims/main.py` | api | FastAPI: `GET /api/health`, `POST /api/voice/session` |
+| `backend/src/talkims/main.py` | api | FastAPI app: middleware, and every router from `routes/` |
+| `backend/src/talkims/routes/` | api | HTTP endpoints, one file per feature (health, voice session, identity, voices, conversations, inventory) |
+| `backend/src/talkims/models/` | api | Database tables, one file per feature |
 | `backend/src/talkims/agent_worker.py` | agent-worker | LiveKit Agents worker: explicit dispatch, one `AgentSession` per room |
-| `backend/src/talkims/agents/` | agent-worker | Primary agent, provider factory (STT/TTS/LLM from config) |
-| `backend/src/talkims/identity/room_tokens.py` | api | Room-scoped token with embedded agent dispatch |
-| `backend/src/talkims/identity/` | api | Employees, roles, PIN login, sessions ([Identity](#identity-employee-sign-in)) |
+| `backend/src/talkims/agents/` | agent-worker | Primary agent, inventory specialist, provider factory (STT/TTS/LLM from config) |
+| `backend/src/talkims/identity/` | api | PIN login and sessions (`service.py`), room tokens, seed data ([Identity](#identity-employee-sign-in)) |
+| `backend/src/talkims/voiceid.py`, `inventory.py` | api | Voice matching; finding inventory items by name, demo stock |
 | `backend/migrations/` | — | Alembic migrations (PostgreSQL) |
 | `apps/web/src/auth/` | web | Employee picker, PIN keypad, signed-in bar |
 | `backend/src/talkims/platform/config.py` | both | Environment settings and validation |
@@ -95,6 +97,14 @@ The **Voices** tab enrols voice samples per employee (record, play back, delete,
 - Samples (audio + voiceprint) live in this worktree's database; the agent asks the api (`/api/voices/identify`) and never touches the database.
 - Every call is stored line by line in `conversation_lines` (caller and agent, with the recognised employee); `GET /api/conversations` returns the latest calls.
 - Tested on macOS synthetic voices, including English to Hinglish and Hindi to English (about 0.8 for the right person, at most 0.32 for others). Real voices need testing in the Voices tab.
+
+## Inventory: stock and material requests
+
+Ask about stock or materials and the primary agent hands the call to the inventory specialist (`backend/src/talkims/agents/inventory.py`), which uses the api's `/api/inventory/*` endpoints (`backend/src/talkims/routes/inventory.py`). Try: "How much cement do we have at Pune site?" (420 bags), then "I need 50 bags of cement for my site", confirm with "yes", and ask "What's the status of that request?". A recognised caller's own site is the default; otherwise the agent asks.
+
+- Demo data (seeded with the database): 7 materials with stock at Pune Site, Chakan Warehouse and Nashik Site, some below their minimum (16 mm steel and cable at Pune). See `SEED` in `inventory.py`.
+- Requests are saved in `material_requests` with a reference (MR-1001, …), status `Submitted`, the recognised caller (context only, not verified) and the call's room. No approval step.
+- Tests: `tests/test_inventory.py` (api, plus a real-LLM conversation against a real api server). Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/inventory.yaml`.
 
 ## Barge-in testing
 

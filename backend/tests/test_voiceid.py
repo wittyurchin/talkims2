@@ -125,7 +125,7 @@ def test_agent_greets_a_recognised_voice_by_name(monkeypatch):
     room.local_participant.set_attributes = mock.AsyncMock()
     monkeypatch.setattr(primary, "get_job_context", lambda: mock.MagicMock(room=room))
     agent = primary.PrimaryAgent()
-    agent._audio = bytearray(primary.RATE * 2 * 3)
+    agent.call.audio = bytearray(primary.RATE * 2 * 3)
     match = {
         "name": "Ravi Kumar",
         "role": "Site supervisor",
