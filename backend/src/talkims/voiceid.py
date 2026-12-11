@@ -3,10 +3,15 @@
 Familiarity, not authentication: a match lets the agent greet someone by name; it
 never grants access. Model: WeSpeaker ResNet34 (256-number voiceprints) run on the CPU
 by sherpa-onnx. Audio everywhere is 16 kHz mono 16-bit PCM. HTTP: routes/voices.py.
+Voiceprints are only comparable when one model made them, so each records model_id().
 """
 
+import hashlib
+import logging
+import statistics
 import urllib.request
 import uuid
+from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
@@ -19,8 +24,10 @@ from sqlalchemy.orm import Session
 from talkims.models.identity import Employee
 from talkims.models.voices import VoiceSample
 
+logger = logging.getLogger("talkims.voiceid")
+
 RATE = 16000
-MIN_SPEECH_S = 1.0  # less speech than this says too little about a voice
+MIN_SPEECH_S = 1.5  # less speech than this says too little about a voice
 MAX_AUDIO_S = 90  # a reading passage is about a minute
 MAX_SAMPLES = 5  # per person
 THRESHOLD = 0.5  # a match needs at least this similarity…
@@ -45,6 +52,14 @@ def _extractor():
     return sherpa_onnx.SpeakerEmbeddingExtractor(
         sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=str(MODEL), num_threads=2)
     )
+
+
+@lru_cache
+def model_id() -> str:
+    """Which model makes the voiceprints: its name and a digest of the file itself."""
+    _extractor()  # downloads it if needed
+    digest = hashlib.sha256(MODEL.read_bytes()).hexdigest()[:12]
+    return f"{Path(MODEL_URL).stem}@{digest}"
 
 
 def speech_only(samples: np.ndarray, frame: int = RATE * 30 // 1000) -> np.ndarray:
@@ -82,8 +97,8 @@ class Score(BaseModel):
     role: str | None
     site: str | None
     organisation: str
-    score: float  # cosine similarity with this person's closest sample
-    sample_language: str  # language of that closest sample
+    score: float  # median cosine similarity over this person's samples
+    sample_language: str  # language of their closest sample
 
 
 class Identified(BaseModel):
@@ -92,14 +107,32 @@ class Identified(BaseModel):
     match: Score | None  # None: nobody clearly matches, so don't use a name
 
 
+def reembed_stale(db: Session) -> None:
+    """Voiceprints made by another model can't be compared: remake them from the kept audio.
+    Only happens after the model changes."""
+    stale = db.scalars(select(VoiceSample).where(VoiceSample.model != model_id())).all()
+    for s in stale:
+        s.embedding, s.model = embed(s.audio)[0].tolist(), model_id()
+    if stale:
+        db.commit()
+        logger.info("re-embedded %d voice samples with %s", len(stale), model_id())
+
+
 def rank(db: Session, vector: np.ndarray) -> list[Score]:
-    best: dict[uuid.UUID, tuple[float, str]] = {}
+    """Everyone with samples, closest voice first. A person's score is the median over
+    all their samples, so having more samples doesn't make anyone match more easily."""
+    reembed_stale(db)
+    scores: dict[uuid.UUID, list[tuple[float, str]]] = defaultdict(list)
     for emp_id, language, emb in db.execute(
-        select(VoiceSample.employee_id, VoiceSample.language, VoiceSample.embedding)
+        select(VoiceSample.employee_id, VoiceSample.language, VoiceSample.embedding).where(
+            VoiceSample.model == model_id()
+        )
     ):
-        score = float(np.dot(vector, np.asarray(emb, dtype=np.float32)))
-        if emp_id not in best or score > best[emp_id][0]:
-            best[emp_id] = (score, language)
+        scores[emp_id].append((float(np.dot(vector, np.asarray(emb, dtype=np.float32))), language))
+    best = {
+        emp_id: (statistics.median(s for s, _ in found), max(found)[1])
+        for emp_id, found in scores.items()
+    }
     people = {e.id: e for e in db.scalars(select(Employee).where(Employee.id.in_(list(best))))}
     scores = [
         Score(
@@ -117,9 +150,16 @@ def rank(db: Session, vector: np.ndarray) -> list[Score]:
     return sorted(scores, key=lambda s: s.score, reverse=True)
 
 
-def decide(ranking: list[Score], threshold: float = THRESHOLD, gap: float = GAP) -> Score | None:
-    if not ranking or ranking[0].score < threshold:
-        return None
-    if len(ranking) > 1 and ranking[0].score - ranking[1].score < gap:
-        return None
-    return ranking[0]
+def decide(
+    ranking: list[Score],
+    threshold: float = THRESHOLD,
+    gap: float = GAP,
+    current: uuid.UUID | None = None,
+) -> Score | None:
+    """A clear winner (above the threshold, ahead of the next by the gap). Without one,
+    whoever was speaking (current) stays, as long as their voice still passes the threshold;
+    otherwise nobody: don't use a name."""
+    if ranking and ranking[0].score >= threshold:
+        if len(ranking) == 1 or ranking[0].score - ranking[1].score >= gap:
+            return ranking[0]
+    return next((s for s in ranking if s.employee_id == current and s.score >= threshold), None)

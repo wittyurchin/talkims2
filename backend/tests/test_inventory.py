@@ -106,6 +106,7 @@ def test_agent_checks_stock_and_raises_a_request(api_url, client, monkeypatch): 
     get_worker_settings.cache_clear()
     room = mock.MagicMock()
     room.name = "test-room"
+    room.local_participant.send_text = mock.AsyncMock()  # the latency shown
     monkeypatch.setattr(primary, "get_job_context", lambda: mock.MagicMock(room=room))
 
     # Ravi's voice was recognised: his site (Pune) is the default.
@@ -114,7 +115,7 @@ def test_agent_checks_stock_and_raises_a_request(api_url, client, monkeypatch): 
     call = primary.Call(
         speaker=speaker,
         note="Voice recognition: the person speaking sounds like Ravi Kumar, Site "
-        "supervisor at Pune Site, Acme Infra Pvt Ltd.",
+        "supervisor, Acme Infra Pvt Ltd. Their site is Pune Site.",
     )
 
     async def conversation():

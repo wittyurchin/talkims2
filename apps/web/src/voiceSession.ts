@@ -36,6 +36,21 @@ export interface TranscriptItem {
   speaker: 'you' | 'agent'
   text: string
   final: boolean
+  latency?: Latency // agent replies, once the worker reports it
+}
+
+/** One reply's latency as the agent measured it, in seconds; missing = not measured.
+ *  Agent side: response_start ends when the reply's first audio leaves the agent, before
+ *  the network and this device's playback. */
+export interface Latency {
+  response_start?: number | null
+  end_of_turn?: number | null
+  stt?: number | null
+  recognition?: number | null
+  llm_ttft?: number | null
+  llm_tps?: number | null
+  tts_ttfb?: number | null
+  tools?: { name: string; seconds: number }[]
 }
 
 export interface SessionCallbacks {
@@ -43,9 +58,10 @@ export interface SessionCallbacks {
   onAgentState(state: AgentState | null): void
   onUserSpeaking(speaking: boolean): void
   onTranscript(item: TranscriptItem): void
+  onLatency?(latency: Latency): void // for the latest agent reply
   onAudioBlocked(blocked: boolean): void
   /** Who the agent recognised from the caller's voice (familiarity, not sign-in). */
-  onSpeaker?(speaker: { name: string; score: number }): void
+  onSpeaker?(speaker: { name: string; score: number } | null): void // null: voice not recognised
   onMicEnabled(enabled: boolean): void
 }
 
@@ -220,11 +236,14 @@ export class VoiceSession {
       .on(RoomEvent.TrackUnsubscribed, (track: RemoteTrack) => {
         track.detach().forEach((el) => el.remove())
       })
-      .on(RoomEvent.ParticipantAttributesChanged, (_changed, participant) => {
+      .on(RoomEvent.ParticipantAttributesChanged, (changed, participant) => {
         if (!isAgent(participant)) return
         if (participant.attributes['talkims.call_ended']) this.endedByAgent = true
-        const speaker = participant.attributes['talkims.speaker']
-        if (speaker) this.cb.onSpeaker?.(JSON.parse(speaker))
+        if ('talkims.speaker' in changed) {
+          // the person speaking changed; '' means nobody is recognised now
+          const speaker = changed['talkims.speaker']
+          this.cb.onSpeaker?.(speaker ? JSON.parse(speaker) : null)
+        }
         const state = agentStateOf(participant)
         if (this.stopMuted && (state === 'thinking' || state === 'speaking')) {
           // the stopped reply was cancelled on the worker; this is a new turn
@@ -266,6 +285,9 @@ export class VoiceSession {
     room.registerTextStreamHandler('lk.transcription', (reader, participantInfo) => {
       void this.readTranscription(reader, participantInfo.identity, room)
     })
+    room.registerTextStreamHandler('talkims.latency', async (reader) => {
+      this.cb.onLatency?.(JSON.parse(await reader.readAll()))
+    })
   }
 
   private async readTranscription(reader: TextStreamReader, identity: string, room: Room) {
@@ -288,6 +310,7 @@ export class VoiceSession {
     this.audioEls.forEach((el) => el.remove())
     this.audioEls = []
     this.room?.unregisterTextStreamHandler('lk.transcription')
+    this.room?.unregisterTextStreamHandler('talkims.latency')
     this.room?.removeAllListeners()
     this.room = null
     this.agentIdentity = null

@@ -126,6 +126,7 @@ def add_sample(
         audio=audio,
         seconds=round(seconds, 1),
         embedding=vector.tolist(),
+        model=voiceid.model_id(),
     )
     db.add(s)
     db.commit()
@@ -159,10 +160,10 @@ def identify(
     audio: bytes = PCM,
     threshold: float = voiceid.THRESHOLD,
     gap: float = voiceid.GAP,
+    current: uuid.UUID | None = None,  # who the call last recognised: stays while still likely
     db: Session = Depends(get_db),
 ) -> voiceid.Identified:
     vector, seconds = voiceid.embed(audio)
     ranking = voiceid.rank(db, vector)
-    return voiceid.Identified(
-        seconds=round(seconds, 1), ranking=ranking, match=voiceid.decide(ranking, threshold, gap)
-    )
+    match = voiceid.decide(ranking, threshold, gap, current)
+    return voiceid.Identified(seconds=round(seconds, 1), ranking=ranking, match=match)
