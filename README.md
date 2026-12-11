@@ -75,8 +75,8 @@ probe described below.
 
 | Case | Tool |
 |---|---|
-| Hard interruption, Hindi interruption, correction ("nahi, mera matlab..."), greeting interruption, long-response interruption, backchannels ("hmm", "haan"), background speech | **LiveKit audio simulations**, [backend/simulations/bargein.yaml](backend/simulations/bargein.yaml) |
-| Stop button, loudspeaker echo, phones | Manual, in the web app with `?bargein=1`, or in the Agent Console in the LiveKit Cloud dashboard |
+| Hard interruption, Hindi interruption, correction ("nahi, mera matlab..."), long-response interruption, backchannels ("hmm", "haan"), background speech | **LiveKit audio simulations**, [backend/simulations/bargein.yaml](backend/simulations/bargein.yaml) |
+| Greeting interruption (the simulator waits for the greeting to end), Stop button, loudspeaker echo, phones | Manual, in the web app with `?bargein=1`, or in the Agent Console in the LiveKit Cloud dashboard |
 | Job acceptance, Stop handler, probe logic | `pytest` ([backend/tests/test_bargein.py](backend/tests/test_bargein.py)) |
 
 **Simulations**
@@ -106,6 +106,17 @@ Set `TALKIMS_BARGEIN_DIAGNOSTICS=true` for the worker and open the web app with 
 | T5 | Audible silence in the browser | Loudness of the decoded agent track (`bargeinMeter.ts`) |
 
 Worker and browser times are joined on the system clock, so run both on one machine or on NTP-synced devices. Tune the behaviour with `TALKIMS_INTERRUPT_MODE` (`vad` or `adaptive`), `TALKIMS_INTERRUPT_MIN_SPEECH_SECONDS`, `TALKIMS_INTERRUPT_MIN_WORDS`, `TALKIMS_FALSE_INTERRUPTION_TIMEOUT_SECONDS` and `TALKIMS_AEC_WARMUP_SECONDS`.
+
+**Interruption mode**
+
+The default is `TALKIMS_INTERRUPT_MODE=adaptive`, LiveKit's adaptive interruption model. It ignores backchannels ("hmm", "haan") and accepts clear interruptions about 50 ms sooner than VAD mode. It runs on LiveKit Cloud:
+
+- An agent deployed to LiveKit Cloud uses it for free.
+- A local or self-hosted worker draws on the project's allowance. On the free Build plan that allowance is a hard cap, about 45 checks a minute, and the agent makes one check every 100 ms while the caller talks over it.
+
+When the model is unavailable or over quota, the SDK logs `falling back to VAD-based interruption` and the session continues in VAD mode. VAD mode cannot tell "hmm" from a real interruption, so the agent instructions tell it to continue its answer, not restart it, after an acknowledgement.
+
+Agent audio after an interruption: the worker discards its queued audio within one frame of pausing. Any audio the caller still hears after that is network and client buffering, not worker queueing.
 
 ## Security notes (P1)
 

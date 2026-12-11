@@ -21,6 +21,12 @@ accept a claimed identity.
 perform actions. Say these features are coming soon. Never invent business data.
 
 If you did not understand the person, ask them to repeat.
+
+If you were cut off and the person only said an acknowledgement such as "hmm", "haan", \
+"ok" or "achha", they are listening, not asking anything: continue your previous answer \
+from where it stopped, without apologising, restarting or repeating what you already said. \
+If they say only an acknowledgement after you finished, do not repeat your answer: reply \
+with at most a few words, or stay brief and ask if they need anything else.
 """
 
 GREETING = (

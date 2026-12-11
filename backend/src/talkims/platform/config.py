@@ -103,7 +103,7 @@ class WorkerSettings(LiveKitSettings):
     # Barge-in tuning. Seconds of user speech before the agent stops talking
     # (SDK default 0.5), and seconds at the start of the first agent reply during
     # which interruptions are ignored while echo cancellation settles (SDK default 3.0).
-    talkims_interrupt_mode: Literal["vad", "adaptive"] = "vad"
+    talkims_interrupt_mode: Literal["vad", "adaptive"] = "adaptive"
     talkims_interrupt_min_speech_seconds: float = Field(default=0.3, ge=0.1, le=2.0)
     talkims_interrupt_min_words: int = Field(default=0, ge=0, le=5)
     talkims_false_interruption_timeout_seconds: float = Field(default=2.0, ge=0.5, le=5.0)
