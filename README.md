@@ -22,11 +22,9 @@ What P1 does **not** include: sign-in, voice identification, specialists, busine
 | `backend/src/talkims/agent_worker.py` | agent-worker | LiveKit Agents worker: explicit dispatch, one `AgentSession` per room |
 | `backend/src/talkims/agents/` | agent-worker | Primary agent, provider factory (STT/TTS/LLM from config) |
 | `backend/src/talkims/identity/room_tokens.py` | api | Room-scoped token with embedded agent dispatch |
-| `backend/src/talkims/identity/` | api | Organisations, sites, employees, roles, PINs, devices, sessions ([Identity](#identity-employee-sign-in)) |
-| `backend/src/talkims/policy/` | api | Permission catalogue, role → permission mappings, `authorize` / `enforce` |
-| `backend/src/talkims/audit/` | api | Append-only audit log |
+| `backend/src/talkims/identity/` | api | Employees, roles, PIN login, sessions ([Identity](#identity-employee-sign-in)) |
 | `backend/migrations/` | — | Alembic migrations (PostgreSQL) |
-| `apps/web/src/auth/` | web | Device registration, employee picker, PIN keypad, identity bar |
+| `apps/web/src/auth/` | web | Employee picker, PIN keypad, signed-in bar |
 | `backend/src/talkims/platform/config.py` | both | Environment settings and validation |
 | `apps/web/` | web | React + Vite mobile-first client (`livekit-client`) |
 | `deploy/docker-compose.yml` | — | api, agent-worker and web containers (LiveKit is Cloud) |
@@ -69,7 +67,7 @@ cd apps/web && npm install && VITE_HTTPS=1 npm run dev
 cd backend && uv run pytest -q && uv run ruff check src tests migrations
 ```
 
-Identity integration tests need a PostgreSQL server where the user may `CREATE DATABASE`: the local server by default, or whatever `PGHOST`/`PGUSER`/`PGPASSWORD` name. Each run creates and drops a throwaway `talkims_test_*` database. Without a reachable server those tests are skipped.
+Identity tests use a throwaway database on local PostgreSQL and are skipped if it isn't reachable.
 
 ```bash
 cd apps/web && npm run build && npm run lint
@@ -77,39 +75,17 @@ cd apps/web && npm run build && npm run lint
 
 ## Identity: employee sign-in
 
-Employees pick their name on a **registered device** and enter a **6-digit PIN** on an on-screen keypad. Voice sessions are **not linked** to the sign-in yet: they still run as guests. The contract for that next step is in [docs/architecture/identity-session-contract.md](docs/architecture/identity-session-contract.md).
-
-**One database per checkout.** `TALKIMS_DATABASE_NAME` names the database (just a name, not a URL). It defaults to a name derived from the checkout, e.g. `talkims_talkims_identity_auth_739cf8_d7c2a5`, on the local PostgreSQL (16+). The server and login come from the standard `PGHOST`/`PGPORT`/`PGUSER`/`PGPASSWORD` variables. Every git worktree therefore has its own data. `talkims.platform.dbsetup` creates that database if it is missing and migrates it; `talkims.identity.seed` fills it. Docker Compose runs its own `postgres` and migrates automatically; use a separate project (`-p`) per worktree.
+Pick your name, enter a 6-digit PIN on the keypad. Voice sessions still run as guests; linking them to sign-in is the next step.
 
 ```bash
-cd backend && uv run python -m talkims.platform.dbsetup && uv run python -m talkims.identity.seed
+cd backend && uv run python -m talkims.identity.seed
 ```
 
-The seed creates the fictional **Acme Infra Pvt Ltd** (3 sites, 5 roles, 7 employees; one is inactive). It prints a **device registration code** and a one-time **PIN setup code** per employee. In the web app, tap **Register** and enter the device code. Then pick an employee, enter their setup code, and choose a PIN. Re-running the seed issues fresh codes and keeps existing data.
+This creates this worktree's own database (`TALKIMS_DATABASE_NAME`, default named after the checkout, on local PostgreSQL), migrates it, and seeds the fictional **Acme Infra Pvt Ltd**. Demo PINs: Priya Nair (admin) `481537`, Ravi Kumar `602948`, Meera Iyer `735160`, Sanjay Patel `518273`. Kavita Rao is inactive.
 
-| Employee | Role | Can |
-|---|---|---|
-| Priya Nair (ACM-001) | admin, HR manager | all identity administration |
-| Ravi Kumar (ACM-002) | site supervisor, Pune | reset PINs, list staff, register devices at Pune |
-| Arjun Mehta (ACM-004) | site supervisor, Chakan | same, at Chakan |
-| Meera Iyer, Deepak Singh, Sanjay Patel | engineers, accounts | sign in only |
-
-**API.**
-- Browser: `/api/identity/{devices/register, device, employees, login, pin/setup, session, session/refresh, session/activity, logout}`.
-- Administration, permission-checked: `/api/identity/admin/{employees, employees/{id}/pin-reset, employees/{id}/status, employees/{id}/sessions/revoke, device-codes}`.
-- Worker only: `/internal/identity/*`. The web proxy does not forward it.
-
-**Security model.**
-- **PINs:** Argon2id (RFC 9106 parameters), plus an optional server-side pepper (`TALKIMS_PIN_PEPPER`, strongly recommended). Plaintext PINs are never stored, logged or audited. Weak PINs (`111111`, `123456`) are rejected.
-- **Lockout:** 5 wrong PINs lock the employee for 15 minutes, and each consecutive lockout doubles that (24 h cap). 10 failures from one device lock the device. Both counters are persisted and row-locked, so they hold across restarts and concurrent requests.
-- **Sessions:**
-  - A session is bound to one employee and one device. Signing in on a device ends that device's previous session (switch user).
-  - The access token (5 min) is kept in memory by the page. The refresh token and device credential are `HttpOnly`, `Secure`, `SameSite=Strict` cookies. Only token digests are stored.
-  - The refresh token rotates on every use. Replaying an old one ends the session.
-  - Shared devices: 3-minute idle timeout, 30-minute absolute limit. Personal devices: 30 minutes and 12 hours.
-  - All session state is in PostgreSQL, so an api restart signs nobody out.
-- **Permissions** are checked in backend code (`talkims.policy`) against roles loaded from the database on every request, with `self` / `site` / `all` scopes. Denials are audited.
-- **Audit:** `audit_events` is append-only (a database trigger rejects `UPDATE` and `DELETE`).
+- **API** (`/api/identity`): `GET /employees`, `POST /login`, `POST /refresh`, `GET /me`, `POST /logout`, `POST /employees/{id}/pin` (needs `identity.pin.reset`).
+- **Security basics:** PINs hashed with Argon2id; 5 wrong PINs lock the employee for 15 minutes; tokens stored only as SHA-256 hashes; access token 15 min, session 12 h; signing in on a device signs out the previous employee there. Permissions per role live in `identity/service.py` and are checked in backend code.
+- **For the voice worker (next step):** `/api/voice/session` will pass the session's access token in the agent dispatch metadata; the worker calls `GET /api/identity/me` with it to get the employee, organisation, site, roles and permissions.
 
 ## Barge-in testing
 

@@ -3,20 +3,16 @@
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-import talkims.audit.models  # noqa: F401  (register tables on Base.metadata)
-import talkims.identity.models  # noqa: F401
-import talkims.policy.models  # noqa: F401
-from talkims.platform.database import Base, get_database_settings
+import talkims.identity.models  # noqa: F401  (registers tables on Base.metadata)
+from talkims.platform.database import Base, database_url
 
 config = context.config
 target_metadata = Base.metadata
 
 
 def _url() -> str:
-    # An explicit URL (tests, dbsetup) wins; otherwise TALKIMS_DATABASE_NAME.
-    return config.attributes.get("url") or get_database_settings().url().render_as_string(
-        hide_password=False
-    )
+    # An explicit URL (create_and_migrate) wins; otherwise TALKIMS_DATABASE_NAME.
+    return config.attributes.get("url") or database_url().render_as_string(hide_password=False)
 
 
 def run_migrations_offline() -> None:

@@ -19,7 +19,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from talkims import identity
+from talkims.identity.api import install as install_identity
 from talkims.identity.room_tokens import issue_anonymous_room_grant
 from talkims.platform.config import ApiSettings, get_api_settings
 
@@ -92,7 +92,7 @@ def create_app() -> FastAPI:
             "X-TalkIMS-Client",
         ],
     )
-    identity.install(app)  # /api/identity/*, /internal/identity/*
+    install_identity(app)  # /api/identity/*
 
     @app.get("/api/health", response_model=HealthResponse)
     def health(settings: ApiSettings = Depends(get_api_settings)) -> HealthResponse:

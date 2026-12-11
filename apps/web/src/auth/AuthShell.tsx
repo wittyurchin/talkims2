@@ -1,124 +1,134 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import './auth.css'
-import type { AuthContext } from './identityApi'
-import { DeviceRegistration, SignInFlow } from './SignInFlow'
-import { useIdentity } from './useIdentity'
+import { ApiError, current, type Employee, employees, type Identity, login, logout } from './identityApi'
+import { PinKeypad } from './PinKeypad'
 
-function roleSummary(ctx: AuthContext): string {
-  const role = ctx.roles[0]
-  if (!role) return ''
-  const site = role.site?.name ?? ctx.home_site?.name
-  return site ? `${role.name}, ${site}` : role.name
-}
-
-// Wraps the voice app with employee identity. The voice app stays mounted (hidden while
-// the sign-in screen is open) so an ongoing conversation is never cut off by it.
-// Voice sessions are still anonymous: linking them to this sign-in is the next step.
+// Employee sign-in around the voice app. The voice app stays mounted (just hidden while the
+// login screen shows) and still runs as a guest: linking voice to sign-in comes next.
 export function AuthShell({ children }: { children: ReactNode }) {
-  const { state, signIn, signOut, registered } = useIdentity()
-  const [view, setView] = useState<'auto' | 'sign-in' | 'register' | 'app' | 'guest'>('auto')
+  const [me, setMe] = useState<Identity | null | undefined>(undefined) // undefined: loading
+  const [showLogin, setShowLogin] = useState(true)
 
-  // A session that ended on its own (idle, revoked…) brings back the sign-in screen with
-  // the reason; "Sign out" and "Continue as guest" leave the voice app in view.
-  const showSignIn =
-    state.status === 'signed-out' &&
-    (view === 'sign-in' || view === 'auto' || (view === 'app' && state.notice !== null))
-  const showRegister = state.status === 'unregistered' && view === 'register'
-  const overlay = showSignIn || showRegister
+  useEffect(() => {
+    current().then(setMe, () => setMe(null))
+  }, [])
+
+  const signOut = async (thenLogin: boolean) => {
+    await logout()
+    setMe(null)
+    setShowLogin(thenLogin)
+  }
+  const loginOpen = me === null && showLogin
 
   return (
     <div className="auth-shell">
-      <div className="auth-bar" role="region" aria-label="Signed-in employee">
-        {state.status === 'loading' && <span className="auth-muted">Checking sign-in…</span>}
-        {state.status === 'unavailable' && <span className="auth-muted">{state.message}</span>}
-        {state.status === 'unregistered' && (
+      <div className="auth-bar">
+        {me ? (
           <>
-            <span className="auth-muted">Device not registered for sign-in</span>
-            {!showRegister && (
-              <button type="button" className="auth-bar-btn" onClick={() => setView('register')}>
-                Register
+            <span>
+              <strong>Signed in as {me.name}</strong>
+              <span className="auth-muted auth-sub">
+                {[me.roles.join(', '), me.site, me.organisation].filter(Boolean).join(' · ')}
+              </span>
+            </span>
+            <span className="auth-actions">
+              <button className="auth-bar-btn" onClick={() => void signOut(true)}>
+                Switch user
               </button>
-            )}
+              <button className="auth-bar-btn danger" onClick={() => void signOut(false)}>
+                Sign out
+              </button>
+            </span>
           </>
-        )}
-        {state.status === 'signed-out' && (
+        ) : (
           <>
-            <span className="auth-muted">Not signed in</span>
-            {!showSignIn && (
-              <button type="button" className="auth-bar-btn" onClick={() => setView('sign-in')}>
+            <span className="auth-muted">{me === undefined ? 'Checking sign-in…' : 'Not signed in'}</span>
+            {me === null && !showLogin && (
+              <button className="auth-bar-btn" onClick={() => setShowLogin(true)}>
                 Sign in
               </button>
             )}
           </>
         )}
-        {state.status === 'signed-in' && (
-          <>
-            <span className="auth-identity">
-              <span className="auth-avatar" aria-hidden>
-                {state.ctx.employee.display_name.slice(0, 1)}
-              </span>
-              <span>
-                <span className="auth-name">Signed in as {state.ctx.employee.display_name}</span>
-                <span className="auth-muted auth-sub">
-                  {roleSummary(state.ctx)} · {state.ctx.organisation.name}
-                </span>
-              </span>
-            </span>
-            <span className="auth-actions">
-              <button
-                type="button"
-                className="auth-bar-btn"
-                onClick={() => {
-                  setView('sign-in')
-                  void signOut()
-                }}
-              >
-                Switch user
-              </button>
-              <button
-                type="button"
-                className="auth-bar-btn danger"
-                onClick={() => {
-                  setView('guest')
-                  void signOut()
-                }}
-              >
-                Sign out
-              </button>
-            </span>
-          </>
-        )}
       </div>
-
-      {showSignIn && state.status === 'signed-out' && (
-        <SignInFlow
-          device={state.device}
-          notice={state.notice}
-          onSignedIn={(ctx) => {
-            signIn(ctx)
-            setView('app')
-          }}
-          onCancel={() => setView('guest')}
-        />
-      )}
-      {showRegister && (
-        <DeviceRegistration
-          onRegistered={(d) => {
-            registered(d)
-            setView('sign-in')
-          }}
-          onCancel={() => setView('app')}
-        />
-      )}
-
-      {state.status === 'signed-in' && (
-        <p className="auth-voice-note">
-          Voice conversations are not linked to your sign-in yet and still run as a guest.
-        </p>
-      )}
-      <div className="auth-app" hidden={overlay}>
+      {loginOpen && <LoginScreen onSignedIn={setMe} onGuest={() => setShowLogin(false)} />}
+      <div className="auth-app" hidden={loginOpen}>
         {children}
       </div>
     </div>
+  )
+}
+
+function LoginScreen({ onSignedIn, onGuest }: { onSignedIn(i: Identity): void; onGuest(): void }) {
+  const [people, setPeople] = useState<Employee[]>([])
+  const [who, setWho] = useState<Employee | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [locked, setLocked] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [attempt, setAttempt] = useState(0) // remounts the keypad after each try
+
+  useEffect(() => {
+    employees().then(setPeople, () => setError('Cannot reach the TalkIMS server.'))
+  }, [])
+
+  async function submit(pin: string) {
+    if (!who) return
+    setBusy(true)
+    try {
+      onSignedIn(await login(who.id, pin))
+    } catch (e) {
+      const d = e instanceof ApiError ? e.detail : {}
+      if (e instanceof ApiError && e.code === 'wrong_pin') {
+        setError(`Wrong PIN. ${d.attempts_left} attempt${d.attempts_left === 1 ? '' : 's'} left.`)
+      } else if (e instanceof ApiError && e.code === 'locked') {
+        const until = new Date(String(d.locked_until)).toLocaleTimeString([], { timeStyle: 'short' })
+        setError(`Too many wrong PINs. Try again after ${until}, or ask an admin to reset your PIN.`)
+        setLocked(true)
+      } else {
+        setError(e instanceof Error ? e.message : 'Sign-in failed.')
+      }
+      setAttempt((n) => n + 1)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="auth-panel">
+      <div className="auth-panel-head">
+        <h2>{who ? who.name : 'Who are you?'}</h2>
+        <button
+          className="auth-link"
+          onClick={() => (who ? (setWho(null), setError(null), setLocked(false)) : onGuest())}
+        >
+          {who ? 'Not you?' : 'Continue as guest'}
+        </button>
+      </div>
+      {error && (
+        <div className="auth-error" role="alert">
+          {error}
+        </div>
+      )}
+      {who ? (
+        <PinKeypad
+          key={attempt}
+          title="Enter your 6-digit PIN"
+          disabled={locked}
+          busy={busy}
+          onComplete={(pin) => void submit(pin)}
+        />
+      ) : (
+        <ul className="auth-people">
+          {people.map((p) => (
+            <li key={p.id}>
+              <button className="auth-person" onClick={() => setWho(p)}>
+                <span className="auth-person-name">{p.name}</span>
+                <span className="auth-muted">{[p.code, p.site].filter(Boolean).join(' · ')}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }

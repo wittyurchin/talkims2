@@ -2,15 +2,11 @@
 #
 #   docker compose -f deploy/docker-compose.yml --env-file .env up --build
 #
-# Only the api (and the one-shot migrate job) can reach PostgreSQL. The agent worker gets
-# no database URL and no PIN pepper: keep those in .env.api, which the worker never loads.
+# Only the api (and the one-shot migrate job) get database settings; the agent worker never does.
 name: talkims
 
 x-api-env: &api-env
-  env_file:
-    - path: ../.env
-    - path: ../.env.api
-      required: false
+  env_file: ../.env
   environment:
     # Server and login for libpq (api and migrate only; never the worker).
     PGHOST: postgres
@@ -41,7 +37,7 @@ services:
   migrate:
     build: ../backend
     <<: *api-env
-    command: ["alembic", "upgrade", "head"]
+    command: ["python", "-m", "talkims.identity.seed"] # migrate, then seed if empty
     depends_on:
       postgres:
         condition: service_healthy
