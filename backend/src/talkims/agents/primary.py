@@ -15,6 +15,7 @@ import aiohttp
 from livekit import rtc
 from livekit.agents import Agent, get_job_context, llm, stt
 
+from talkims.agents.ending import end_call_tool
 from talkims.platform.config import get_worker_settings
 
 logger = logging.getLogger("talkims.voice")
@@ -82,7 +83,7 @@ GREETING = "Hello, this is TalkIMS. How can I help?"
 
 class PrimaryAgent(Agent):
     def __init__(self) -> None:
-        super().__init__(instructions=PRIMARY_INSTRUCTIONS)
+        super().__init__(instructions=PRIMARY_INSTRUCTIONS, tools=[end_call_tool()])
         self._audio = bytearray()  # the caller's last few seconds, 16 kHz PCM16
         self._speaker: dict | None = None
         self._saving: set[asyncio.Task] = set()  # transcript posts in flight

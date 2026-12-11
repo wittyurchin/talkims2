@@ -11,6 +11,7 @@ Run:
 from __future__ import annotations
 
 import logging
+import os
 
 from livekit import rtc
 from livekit.agents import (
@@ -28,9 +29,10 @@ from livekit.agents.voice.events import (
     ErrorEvent,
     UserInputTranscribedEvent,
 )
-from livekit.plugins import silero
+from livekit.plugins import noise_cancellation, silero
 
 from talkims.agents.bargein import BargeInProbe, aec_warmup, interruption_options, stop_speech
+from talkims.agents.ending import SILENCE_SECONDS, SilenceWatch
 from talkims.agents.primary import PrimaryAgent
 from talkims.agents.providers import build_llm, build_stt, build_tts, describe
 from talkims.identity.room_tokens import accepted_session_kind
@@ -56,6 +58,9 @@ server = AgentServer(
     initialize_process_timeout=30.0,
     shutdown_process_timeout=15.0,
     num_idle_processes=1,
+    # Health-check port: the one the dev launcher assigns (PORT), so it can see the worker
+    # is up; LiveKit's usual 8081 otherwise (Docker, production).
+    port=int(os.environ.get("PORT", "8081")),
 )
 
 
@@ -83,7 +88,10 @@ async def entrypoint(ctx: JobContext) -> None:
             "interruption": interruption_options(settings),
         },
         aec_warmup_duration=aec_warmup(settings),
+        # After this much silence the caller is "away": check in, then hang up (ending.py).
+        user_away_timeout=SILENCE_SECONDS,
     )
+    SilenceWatch(session)
     probe = BargeInProbe(session, ctx.room, publish=settings.talkims_bargein_diagnostics)
 
     @session.on("user_input_transcribed")
@@ -120,6 +128,9 @@ async def entrypoint(ctx: JobContext) -> None:
             else [rtc.ParticipantKind.PARTICIPANT_KIND_STANDARD],
             close_on_disconnect=True,
             delete_room_on_close=True,
+            # LiveKit Cloud background voice cancellation: removes other people's voices
+            # and room noise before VAD and STT hear the caller (no phantom transcripts).
+            audio_input=room_io.AudioInputOptions(noise_cancellation=noise_cancellation.BVC()),
         ),
         # LiveKit Cloud observability (audio, transcript, traces, logs). Full recording
         # in development; TALKIMS_SESSION_RECORDING=false turns it all off.
