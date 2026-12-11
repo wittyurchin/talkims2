@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   type AgentState,
+  type Latency,
   type Phase,
   SessionError,
   type TranscriptItem,
@@ -89,7 +90,15 @@ export default function App() {
           const i = prev.findIndex((x) => x.id === item.id)
           if (i === -1) return [...prev, item]
           const next = prev.slice()
-          next[i] = item
+          next[i] = { ...prev[i], ...item }
+          return next
+        }),
+      onLatency: (latency) =>
+        setItems((prev) => {
+          const i = prev.findLastIndex((x) => x.speaker === 'agent')
+          if (i === -1 || prev[i].latency) return prev
+          const next = prev.slice()
+          next[i] = { ...prev[i], latency }
           return next
         }),
     })
@@ -165,6 +174,7 @@ export default function App() {
           <div key={it.id} className={`msg ${it.speaker} ${it.final ? '' : 'interim'}`}>
             <span className="who">{it.speaker === 'you' ? 'You' : 'TalkIMS'}</span>
             <span>{it.text}</span>
+            {it.latency && <Timings latency={it.latency} />}
           </div>
         ))}
         {!atBottom && (
@@ -208,5 +218,47 @@ export default function App() {
         )}
       </footer>
     </main>
+  )
+}
+
+const ms = (s?: number | null) => (s == null ? '—' : `${Math.round(s * 1000)} ms`)
+
+// One reply's latency: the response start, and a breakdown the button opens and closes.
+// The stages overlap and are measured separately, so they don't add up to the total.
+function Timings({ latency: l }: { latency: Latency }) {
+  const [open, setOpen] = useState(false)
+  const start = l.response_start == null ? '—' : `${l.response_start.toFixed(2)} s`
+  return (
+    <div className="timings">
+      <button className="timings-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+        Response start: <strong>{start}</strong> <span aria-hidden>{open ? '▾' : '▸'}</span>
+      </button>
+      {open && (
+        <dl>
+          <dt>End of turn</dt>
+          <dd>{ms(l.end_of_turn)}</dd>
+          <dt>Speech-to-text</dt>
+          <dd>{ms(l.stt)}</dd>
+          <dt>Speaker recognition</dt>
+          <dd>{ms(l.recognition)}</dd>
+          {l.tools?.map((t, i) => (
+            <div key={i}>
+              <dt>Tool {t.name}</dt>
+              <dd>{ms(t.seconds)}</dd>
+            </div>
+          ))}
+          <dt>LLM first token</dt>
+          <dd>{ms(l.llm_ttft)}</dd>
+          <dt>Voice first audio</dt>
+          <dd>{ms(l.tts_ttfb)}</dd>
+          <dt>LLM speed</dt>
+          <dd>{l.llm_tps == null ? '—' : `${Math.round(l.llm_tps)} tokens/s`}</dd>
+          <dd className="timings-note">
+            Measured by the agent, up to its first audio. Network and playback on this
+            device come on top.
+          </dd>
+        </dl>
+      )}
+    </div>
   )
 }

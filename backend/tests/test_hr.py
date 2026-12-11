@@ -80,6 +80,7 @@ def test_agent_handles_leave_then_inventory(api_url, client, monkeypatch):  # no
     get_worker_settings.cache_clear()
     room = mock.MagicMock()
     room.name = "test-room"
+    room.local_participant.send_text = mock.AsyncMock()  # the latency shown
     monkeypatch.setattr(primary, "get_job_context", lambda: mock.MagicMock(room=room))
 
     ravi = client.ids["ACM-002"]

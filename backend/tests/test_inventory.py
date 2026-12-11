@@ -106,6 +106,7 @@ def test_agent_checks_stock_and_raises_a_request(api_url, client, monkeypatch): 
     get_worker_settings.cache_clear()
     room = mock.MagicMock()
     room.name = "test-room"
+    room.local_participant.send_text = mock.AsyncMock()  # the latency shown
     monkeypatch.setattr(primary, "get_job_context", lambda: mock.MagicMock(room=room))
 
     # Ravi's voice was recognised: his site (Pune) is the default.

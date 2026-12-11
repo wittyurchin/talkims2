@@ -19,7 +19,7 @@ from datetime import UTC, datetime
 import aiohttp
 from livekit import rtc
 from livekit.agents import NOT_GIVEN, Agent, function_tool, get_job_context, llm, stt
-from livekit.agents.voice.events import UserStateChangedEvent
+from livekit.agents.voice.events import FunctionToolsExecutedEvent, UserStateChangedEvent
 
 from talkims.agents.ending import end_call_tool
 from talkims.platform.config import get_worker_settings
@@ -117,6 +117,8 @@ class Call:
     voice_language: str | None = None
     room: str | None = None
     saving: set[asyncio.Task] = field(default_factory=set)  # transcript posts in flight
+    recognition: float | None = None  # seconds the last voice recognition took
+    turn: dict = field(default_factory=dict)  # the latency of the turn being answered (shown)
 
     def mark_speech(self, ev: UserStateChangedEvent) -> None:
         """The session's VAD says the caller started or stopped speaking: note where."""
@@ -213,7 +215,9 @@ class VoiceAgent(Agent):
             return
         before = self.call.speaker
         current = (before or {}).get("employee_id")
+        started = time.perf_counter()
         result = await self._identify(pcm, current)
+        self.call.recognition = time.perf_counter() - started
         if result is None:  # api unreachable, or too little speech once pauses are dropped
             return
         now = self.call.speaker = result.get("match")
@@ -243,6 +247,55 @@ class VoiceAgent(Agent):
         shown = json.dumps({"name": now["name"], "score": now["score"]}) if now else ""
         room = get_job_context().room
         await room.local_participant.set_attributes({"talkims.speaker": shown})
+
+    def _show_latency(self, item: llm.ChatItem) -> None:
+        """Send each reply's latency to the web app (topic talkims.latency), from LiveKit's
+        own per-turn metrics plus our recognition and tool timings. Seconds; None if unknown.
+        Agent side: the reply starts when its first audio leaves the agent, not on the phone."""
+        if item.type != "message":
+            return
+        call, m = self.call, item.metrics
+        if item.role == "user":
+            call.turn = {
+                "stopped_at": m.get("stopped_speaking_at"),
+                "end_of_turn": m.get("end_of_turn_delay"),
+                "stt": m.get("transcription_delay"),
+                "recognition": call.recognition,
+            }
+            call.recognition = None
+            return
+        if item.role != "assistant":
+            return
+        # LiveKit's e2e_latency: the reply's first audio minus the end of the user's speech.
+        # A specialist's reply that follows its own tool call lacks it (LiveKit hands the turn
+        # to on_enter's first, tool-only, generation), so it's the same difference from the
+        # same two timestamps.
+        e2e, stopped = m.get("e2e_latency"), call.turn.pop("stopped_at", None)
+        if e2e is None and stopped and m.get("started_speaking_at"):
+            e2e = m["started_speaking_at"] - stopped
+        shown = call.turn | {
+            "id": item.id,
+            "response_start": e2e,
+            "llm_ttft": m.get("llm_node_ttft"),
+            "llm_tps": m.get("llm_node_tps"),
+            "tts_ttfb": m.get("tts_node_ttfb"),
+        }
+        call.turn = {}  # a further reply without a new user turn has no user stages
+        task = asyncio.create_task(self._send_latency(json.dumps(shown)))
+        call.saving.add(task)
+        task.add_done_callback(call.saving.discard)
+
+    async def _send_latency(self, shown: str) -> None:
+        try:
+            await get_job_context().room.local_participant.send_text(shown, topic="talkims.latency")
+        except Exception:  # only a display: never let it disturb the call
+            logger.warning("could not send the reply's latency", exc_info=True)
+
+    def _time_tools(self, ev: FunctionToolsExecutedEvent) -> None:
+        """How long each tool ran: from the LLM asking for it to its result."""
+        tools = self.call.turn.setdefault("tools", [])
+        for fnc, out in zip(ev.function_calls, ev.function_call_outputs, strict=False):
+            tools.append({"name": fnc.name, "seconds": out.created_at - fnc.created_at})
 
     def _save_line(self, room: str, item: llm.ChatItem) -> None:
         """Store each line of the call (api: /api/conversations). Never blocks the call."""
@@ -296,6 +349,8 @@ class PrimaryAgent(VoiceAgent):
             return
         room = self.call.room = get_job_context().room.name
         self.session.on("conversation_item_added", lambda ev: self._save_line(room, ev.item))
+        self.session.on("conversation_item_added", lambda ev: self._show_latency(ev.item))
+        self.session.on("function_tools_executed", self._time_tools)
         self.session.on("user_state_changed", self.call.mark_speech)
         # A fixed greeting (no LLM call) proves the TTS path immediately on join.
         self.session.say(GREETING, allow_interruptions=True)

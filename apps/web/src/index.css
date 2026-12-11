@@ -45,6 +45,12 @@ h1 { font-size: 1.3rem; margin: 0; }
 .msg.you { align-self: flex-end; background: #dbe8ff; }
 .msg.agent { align-self: flex-start; background: #eef0f3; }
 .msg.interim { opacity: 0.6; }
+.timings { margin-top: 6px; font-size: 0.75rem; }
+.timings-toggle { background: none; border: 0; padding: 0; font: inherit; color: #555; cursor: pointer; }
+.timings dl { display: grid; grid-template-columns: auto auto; gap: 2px 12px; margin: 4px 0 0; color: #555; }
+.timings dl > div { display: contents; }
+.timings dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.timings .timings-note { grid-column: 1 / -1; text-align: left; opacity: 0.8; margin-top: 2px; }
 
 .controls { display: flex; flex-direction: column; gap: 8px; position: sticky; bottom: 0; }
 .row { display: flex; gap: 8px; }
