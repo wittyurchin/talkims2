@@ -2,15 +2,14 @@
 
 import uuid
 
-from fastapi import APIRouter, Depends, FastAPI, Header, Request, Response
-from fastapi.responses import JSONResponse
+from fastapi import APIRouter, Depends, Header, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from talkims.identity import service
-from talkims.identity.models import AuthSession, Employee
-from talkims.identity.service import AuthError, Identity, Tokens
+from talkims.identity.service import Identity, Tokens
+from talkims.models.identity import AuthSession, Employee
 from talkims.platform.database import get_db
 
 router = APIRouter(prefix="/api/identity", tags=["identity"])
@@ -75,11 +74,3 @@ def reset_pin(
 ) -> Response:
     service.reset_pin(db, service.identity_of(s), employee_id, body.pin)
     return Response(status_code=204)
-
-
-def install(app: FastAPI) -> None:
-    app.include_router(router)
-
-    @app.exception_handler(AuthError)
-    def _auth_error(_: Request, e: AuthError) -> JSONResponse:
-        return JSONResponse({"detail": e.detail}, status_code=e.status)

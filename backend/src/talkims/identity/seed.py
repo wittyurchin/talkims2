@@ -9,9 +9,9 @@ are test values for fictional employees; they are stored only as Argon2id hashes
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from talkims.identity.models import Employee, Organisation, Role, Site
 from talkims.identity.service import hash_pin
 from talkims.inventory import seed_inventory
+from talkims.models.identity import Employee, Organisation, Role, Site
 from talkims.platform.database import _sessionmaker, create_and_migrate, database_name
 
 ROLES = {

@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
-from talkims.identity.models import AuthSession, Employee
+from talkims.models.identity import AuthSession, Employee
 from talkims.platform.database import utcnow
 
 # Permissions per role key. Checked here in backend code, never by the LLM.

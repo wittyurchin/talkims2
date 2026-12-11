@@ -6,7 +6,7 @@ from datetime import datetime
 from sqlalchemy import Float, ForeignKey, Identity, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from talkims.identity.models import Employee, Site
+from talkims.models.identity import Employee, Site
 from talkims.platform.database import Base, utcnow
 
 

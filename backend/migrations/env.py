@@ -3,10 +3,7 @@
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-import talkims.conversations  # noqa: F401
-import talkims.identity.models  # noqa: F401  (registers tables on Base.metadata)
-import talkims.models.inventory  # noqa: F401
-import talkims.voiceid  # noqa: F401
+import talkims.models  # noqa: F401  (registers every table on Base.metadata)
 from talkims.platform.database import Base, database_url
 
 config = context.config
