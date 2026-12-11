@@ -11,6 +11,7 @@ Run:
 from __future__ import annotations
 
 import logging
+import os
 
 from livekit import rtc
 from livekit.agents import (
@@ -57,6 +58,9 @@ server = AgentServer(
     initialize_process_timeout=30.0,
     shutdown_process_timeout=15.0,
     num_idle_processes=1,
+    # Health-check port: the one the dev launcher assigns (PORT), so it can see the worker
+    # is up; LiveKit's usual 8081 otherwise (Docker, production).
+    port=int(os.environ.get("PORT", "8081")),
 )
 
 
