@@ -31,6 +31,7 @@ from livekit.agents.voice.events import (
 from livekit.plugins import silero
 
 from talkims.agents.bargein import BargeInProbe, aec_warmup, interruption_options, stop_speech
+from talkims.agents.ending import SILENCE_SECONDS, SilenceWatch
 from talkims.agents.primary import PrimaryAgent
 from talkims.agents.providers import build_llm, build_stt, build_tts, describe
 from talkims.identity.room_tokens import accepted_session_kind
@@ -83,7 +84,10 @@ async def entrypoint(ctx: JobContext) -> None:
             "interruption": interruption_options(settings),
         },
         aec_warmup_duration=aec_warmup(settings),
+        # After this much silence the caller is "away": check in, then hang up (ending.py).
+        user_away_timeout=SILENCE_SECONDS,
     )
+    SilenceWatch(session)
     probe = BargeInProbe(session, ctx.room, publish=settings.talkims_bargein_diagnostics)
 
     @session.on("user_input_transcribed")
