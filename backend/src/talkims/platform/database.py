@@ -10,10 +10,13 @@ does not require a reachable database.
 
 from __future__ import annotations
 
+import hashlib
+import re
 import uuid
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -61,12 +64,37 @@ class UUIDPrimaryKey:
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
 
 
+def checkout_root() -> Path:
+    """The git checkout (main repo or worktree) this code runs from."""
+    return Path(__file__).resolve().parents[4]  # backend/src/talkims/platform/database.py
+
+
+def checkout_database_name(root: Path | None = None) -> str:
+    """Default database name, unique per checkout so worktrees never share data.
+
+    e.g. .../.claude/worktrees/talkims-identity-auth-739cf8 →
+    talkims_talkims_identity_auth_739cf8_1a2b3c. The hash of the full path separates
+    checkouts that share a directory name.
+    """
+    root = root or checkout_root()
+    slug = re.sub(r"[^a-z0-9]+", "_", root.name.lower()).strip("_")[:40] or "checkout"
+    digest = hashlib.sha1(str(root).encode()).hexdigest()[:6]
+    return f"talkims_{slug}_{digest}"
+
+
+def _default_database_url() -> SecretStr:
+    # Local PostgreSQL as the current OS user (Homebrew/Postgres.app default). Docker
+    # Compose and deployments set TALKIMS_DATABASE_URL explicitly.
+    return SecretStr(f"postgresql+psycopg://localhost:5432/{checkout_database_name()}")
+
+
 class DatabaseSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=config._ENV_FILES, extra="ignore")
 
     talkims_database_url: SecretStr = Field(
-        default=SecretStr("postgresql+psycopg://talkims:talkims@localhost:5432/talkims"),
-        description="SQLAlchemy URL. Use the postgresql+psycopg:// driver.",
+        default_factory=_default_database_url,
+        description="SQLAlchemy URL (postgresql+psycopg://). Default: a database named "
+        "after this checkout on local PostgreSQL, so each git worktree has its own.",
     )
     talkims_database_echo: bool = False
 

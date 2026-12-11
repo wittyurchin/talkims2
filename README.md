@@ -83,14 +83,10 @@ cd apps/web && npm run build && npm run lint
 
 Employees pick their name on a **registered device** and enter a **6-digit PIN** on an on-screen keypad. Voice sessions are **not linked** to the sign-in yet: they still run as guests. The contract for that next step is in [docs/architecture/identity-session-contract.md](docs/architecture/identity-session-contract.md).
 
-**Setup (PostgreSQL 16+).** Docker Compose starts `postgres` and runs migrations automatically. Without Docker, create a database, then:
+**One database per checkout.** Without `TALKIMS_DATABASE_URL`, the api uses a database on local PostgreSQL (16+) named after the checkout, e.g. `talkims_talkims_identity_auth_739cf8_d7c2a5`. Every git worktree therefore has its own data. `talkims.platform.dbsetup` creates that database if it is missing and migrates it; `talkims.identity.seed` fills it. Docker Compose runs its own `postgres` and migrates automatically; use a separate project (`-p`) per worktree.
 
 ```bash
-cd backend && TALKIMS_DATABASE_URL=postgresql+psycopg://localhost/talkims uv run alembic upgrade head
-```
-
-```bash
-cd backend && TALKIMS_DATABASE_URL=postgresql+psycopg://localhost/talkims uv run python -m talkims.identity.seed
+cd backend && uv run python -m talkims.platform.dbsetup && uv run python -m talkims.identity.seed
 ```
 
 The seed creates the fictional **Acme Infra Pvt Ltd** (3 sites, 5 roles, 7 employees; one is inactive). It prints a **device registration code** and a one-time **PIN setup code** per employee. In the web app, tap **Register** and enter the device code. Then pick an employee, enter their setup code, and choose a PIN. Re-running the seed issues fresh codes and keeps existing data.
