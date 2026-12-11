@@ -96,6 +96,14 @@ The **Voices** tab enrols voice samples per employee (record, play back, delete,
 - Every call is stored line by line in `conversation_lines` (caller and agent, with the recognised employee); `GET /api/conversations` returns the latest calls.
 - Tested on macOS synthetic voices, including English to Hinglish and Hindi to English (about 0.8 for the right person, at most 0.32 for others). Real voices need testing in the Voices tab.
 
+## Inventory: stock and material requests
+
+Ask about stock or materials and the primary agent hands the call to the inventory specialist (`backend/src/talkims/agents/inventory.py`), which uses the api's `/api/inventory/*` endpoints (`backend/src/talkims/inventory.py`). Try: "How much cement do we have at Pune site?" (420 bags), then "I need 50 bags of cement for my site", confirm with "yes", and ask "What's the status of that request?". A recognised caller's own site is the default; otherwise the agent asks.
+
+- Demo data (seeded with the database): 7 materials with stock at Pune Site, Chakan Warehouse and Nashik Site, some below their minimum (16 mm steel and cable at Pune). See `SEED` in `inventory.py`.
+- Requests are saved in `material_requests` with a reference (MR-1001, …), status `Submitted`, the recognised caller (context only, not verified) and the call's room. No approval step.
+- Tests: `tests/test_inventory.py` (api, plus a real-LLM conversation against a real api server). Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/inventory.yaml`.
+
 ## Barge-in testing
 
 Interruption is tested with LiveKit's own tooling. The only custom code is the timing
