@@ -23,3 +23,6 @@
 .voices .sample { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .voices .sample audio { height: 32px; max-width: 220px; }
 .voices .add-person { display: flex; flex-direction: column; gap: 8px; }
+.voices .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.voices .confirm { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.voices .link.neutral { color: #3a3f4a; }

@@ -17,11 +17,11 @@ from pathlib import Path
 import numpy as np
 from fastapi import APIRouter, Body, Depends, HTTPException, Response
 from pydantic import BaseModel, Field
-from sqlalchemy import Float, ForeignKey, LargeBinary, String, select
+from sqlalchemy import Float, ForeignKey, LargeBinary, String, delete, select
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
-from talkims.identity.models import Employee, Organisation, Role, Site
+from talkims.identity.models import AuthSession, Employee, Organisation, Role, Site
 from talkims.platform.database import Base, get_db, utcnow
 
 RATE = 16000
@@ -212,6 +212,17 @@ def add_person(body: NewPerson, db: Session = Depends(get_db)) -> PersonOut:
     db.add(e)
     db.commit()
     return _person(db, e)
+
+
+@router.delete("/people/{employee_id}", status_code=204)
+def delete_person(employee_id: uuid.UUID, db: Session = Depends(get_db)) -> Response:
+    """Remove a person for good: their voice samples and sign-in sessions go too.
+    Their call transcripts stay, without the name."""
+    if e := db.get(Employee, employee_id):
+        db.execute(delete(AuthSession).where(AuthSession.employee_id == e.id))
+        db.delete(e)  # samples cascade; role assignments are removed with it
+        db.commit()
+    return Response(status_code=204)
 
 
 @router.post("/people/{employee_id}/samples")

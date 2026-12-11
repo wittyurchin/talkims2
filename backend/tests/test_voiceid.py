@@ -146,3 +146,26 @@ def test_agent_greets_a_recognised_voice_by_name(monkeypatch):
     # Recognised once per call: later turns don't ask again.
     asyncio.run(turn(ctx, llm.ChatMessage(role="user", content=["ok"])))
     agent._identify.assert_awaited_once()
+
+
+def test_delete_person_removes_samples_and_sessions(client, fake_model):  # noqa: F811
+    from test_identity import login
+
+    ravi = client.ids["ACM-002"]
+    enrol(client, ravi, tone(200))
+    assert login(client, "ACM-002").status_code == 200  # leaves a sign-in session behind
+    client.post(
+        "/api/conversations",
+        json={
+            "room": "r",
+            "role": "user",
+            "text": "hi",
+            "employee_id": ravi,
+            "spoken_at": "2026-12-11T10:00:00Z",
+        },
+    )
+    assert client.delete(f"/api/voices/people/{ravi}").status_code == 204
+    assert "Ravi Kumar" not in [p["name"] for p in client.get("/api/voices").json()["people"]]
+    assert identify(client, tone(200))["ranking"] == []
+    line = client.get("/api/conversations").json()[0]["lines"][0]
+    assert line["text"] == "hi" and line["employee"] is None  # transcript kept, unnamed

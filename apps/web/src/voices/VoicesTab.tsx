@@ -62,6 +62,29 @@ function decide(ranking: Score[], threshold: number, gap: number): Score | null 
   return top
 }
 
+/** A delete link that asks once more before acting (deletes can't be undone). */
+function ConfirmButton({ label, confirm, onConfirm }: { label: string; confirm: string; onConfirm(): void }) {
+  const [asking, setAsking] = useState(false)
+  if (!asking) {
+    return (
+      <button className="link" onClick={() => setAsking(true)}>
+        {label}
+      </button>
+    )
+  }
+  return (
+    <span className="confirm">
+      <span className="hint">{confirm}</span>
+      <button className="link" onClick={() => (setAsking(false), onConfirm())}>
+        Yes, delete
+      </button>
+      <button className="link neutral" onClick={() => setAsking(false)}>
+        Cancel
+      </button>
+    </span>
+  )
+}
+
 /** Record / Stop button with a running timer. Only one recording at a time. */
 function RecordButton({
   label,
@@ -223,16 +246,26 @@ export function VoicesTab() {
                 <strong>{p.name}</strong>
                 <span className="hint"> · {[p.code, p.role, p.site].filter(Boolean).join(' · ')}</span>
               </span>
-              <RecordButton
-                label="Record sample"
-                onError={setError}
-                onAudio={(pcm) =>
-                  guard(async () => {
-                    await sendAudio(`/people/${p.id}/samples?language=${encodeURIComponent(language)}`, pcm)
+              <span className="actions">
+                <RecordButton
+                  label="Record sample"
+                  onError={setError}
+                  onAudio={(pcm) =>
+                    guard(async () => {
+                      await sendAudio(`/people/${p.id}/samples?language=${encodeURIComponent(language)}`, pcm)
+                      await load()
+                    })()
+                  }
+                />
+                <ConfirmButton
+                  label="Delete person"
+                  confirm={`Delete ${p.name} and ${p.samples.length} sample${p.samples.length === 1 ? '' : 's'}?`}
+                  onConfirm={guard(async () => {
+                    await api(`/people/${p.id}`, { method: 'DELETE' })
                     await load()
-                  })()
-                }
-              />
+                  })}
+                />
+              </span>
             </div>
             {p.samples.length === 0 && <p className="hint">No samples yet.</p>}
             {p.samples.map((s) => (
@@ -241,15 +274,14 @@ export function VoicesTab() {
                   {s.language} · {s.seconds} s
                 </span>
                 <audio controls preload="none" src={`/api/voices/samples/${s.id}/audio`} />
-                <button
-                  className="link"
-                  onClick={guard(async () => {
+                <ConfirmButton
+                  label="Delete"
+                  confirm="Delete this sample?"
+                  onConfirm={guard(async () => {
                     await api(`/samples/${s.id}`, { method: 'DELETE' })
                     await load()
                   })}
-                >
-                  Delete
-                </button>
+                />
               </div>
             ))}
           </div>
