@@ -28,7 +28,7 @@ from livekit.agents.voice.events import (
     ErrorEvent,
     UserInputTranscribedEvent,
 )
-from livekit.plugins import silero
+from livekit.plugins import noise_cancellation, silero
 
 from talkims.agents.bargein import BargeInProbe, aec_warmup, interruption_options, stop_speech
 from talkims.agents.ending import SILENCE_SECONDS, SilenceWatch
@@ -124,6 +124,9 @@ async def entrypoint(ctx: JobContext) -> None:
             else [rtc.ParticipantKind.PARTICIPANT_KIND_STANDARD],
             close_on_disconnect=True,
             delete_room_on_close=True,
+            # LiveKit Cloud background voice cancellation: removes other people's voices
+            # and room noise before VAD and STT hear the caller (no phantom transcripts).
+            audio_input=room_io.AudioInputOptions(noise_cancellation=noise_cancellation.BVC()),
         ),
         # LiveKit Cloud observability (audio, transcript, traces, logs). Full recording
         # in development; TALKIMS_SESSION_RECORDING=false turns it all off.
