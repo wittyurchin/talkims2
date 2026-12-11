@@ -1,12 +1,11 @@
 """The primary TalkIMS voice agent: conversation, and greeting familiar voices by name.
 
-Voice recognition is familiarity, not sign-in: a second stream of the caller's microphone
-goes to the api's /api/voices/identify, and a confident match is told to the LLM.
+Voice recognition is familiarity, not sign-in: a copy of the audio going to speech-to-text
+is sent to the api's /api/voices/identify, and a confident match is told to the LLM.
 """
 
 from __future__ import annotations
 
-import asyncio
 import json
 import logging
 
@@ -56,40 +55,35 @@ class PrimaryAgent(Agent):
         super().__init__(instructions=PRIMARY_INSTRUCTIONS)
         self._audio = bytearray()  # the caller's last few seconds, 16 kHz PCM16
         self._speaker: dict | None = None
-        self._listener: asyncio.Task | None = None
 
     async def on_enter(self) -> None:
-        self._listener = asyncio.create_task(self._listen())
         # A fixed greeting (no LLM call) proves the TTS path immediately on join.
         self.session.say(GREETING, allow_interruptions=True)
 
-    async def _listen(self) -> None:
-        """Keep the caller's recent audio, beside (not instead of) speech-to-text."""
-        room = get_job_context().room
-        caller = next(
-            (
-                p
-                for p in room.remote_participants.values()
-                if p.kind == rtc.ParticipantKind.PARTICIPANT_KIND_STANDARD
-            ),
-            None,
-        )
-        if caller is None:  # e.g. a LiveKit simulation: nothing to recognise
-            return
-        stream = rtc.AudioStream.from_participant(
-            participant=caller,
-            track_source=rtc.TrackSource.SOURCE_MICROPHONE,
-            sample_rate=RATE,
-            num_channels=1,
-        )
-        async for event in stream:
-            self._audio += bytes(event.frame.data)
+    def stt_node(self, audio, model_settings):
+        return Agent.default.stt_node(self, self._keep_copy(audio), model_settings)
+
+    async def _keep_copy(self, audio):
+        """Pass the caller's audio on to speech-to-text unchanged, keeping a 16 kHz copy."""
+        resampler: rtc.AudioResampler | None = None
+        async for frame in audio:
+            if frame.sample_rate == RATE:
+                self._audio += bytes(frame.data)
+            else:
+                resampler = resampler or rtc.AudioResampler(frame.sample_rate, RATE, num_channels=1)
+                for f in resampler.push(frame):
+                    self._audio += bytes(f.data)
             del self._audio[: -KEEP_SECONDS * RATE * 2]
+            yield frame
 
     async def on_user_turn_completed(
         self, turn_ctx: llm.ChatContext, new_message: llm.ChatMessage
     ) -> None:
-        if self._speaker is not None or len(self._audio) < RATE * 2:
+        if self._speaker is not None:
+            return
+        if len(self._audio) < RATE * 2:
+            seconds = len(self._audio) / (RATE * 2)
+            logger.info("voice: only %.1f s of audio kept, not identifying", seconds)
             return
         match = await self._identify(bytes(self._audio))
         if match is None:
