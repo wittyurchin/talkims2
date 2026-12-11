@@ -93,6 +93,7 @@ The **Voices** tab enrols voice samples per employee (record, play back, delete,
 
 - Model: WeSpeaker ResNet34 via sherpa-onnx, on the CPU. The 26 MB model downloads to `backend/models/` on first use (the Docker image includes it).
 - Samples (audio + voiceprint) live in this worktree's database; the agent asks the api (`/api/voices/identify`) and never touches the database.
+- Every call is stored line by line in `conversation_lines` (caller and agent, with the recognised employee); `GET /api/conversations` returns the latest calls.
 - Tested on macOS synthetic voices, including English to Hinglish and Hindi to English (about 0.8 for the right person, at most 0.32 for others). Real voices need testing in the Voices tab.
 
 ## Barge-in testing

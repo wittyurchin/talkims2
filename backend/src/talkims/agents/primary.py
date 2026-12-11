@@ -6,8 +6,10 @@ is sent to the api's /api/voices/identify, and a confident match is told to the 
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
+from datetime import UTC, datetime
 
 import aiohttp
 from livekit import rtc
@@ -55,8 +57,11 @@ class PrimaryAgent(Agent):
         super().__init__(instructions=PRIMARY_INSTRUCTIONS)
         self._audio = bytearray()  # the caller's last few seconds, 16 kHz PCM16
         self._speaker: dict | None = None
+        self._saving: set[asyncio.Task] = set()  # transcript posts in flight
 
     async def on_enter(self) -> None:
+        room = get_job_context().room.name
+        self.session.on("conversation_item_added", lambda ev: self._save_line(room, ev.item))
         # A fixed greeting (no LLM call) proves the TTS path immediately on join.
         self.session.say(GREETING, allow_interruptions=True)
 
@@ -102,15 +107,39 @@ class PrimaryAgent(Agent):
             {"talkims.speaker": json.dumps({"name": match["name"], "score": match["score"]})}
         )
 
-    async def _identify(self, pcm: bytes) -> dict | None:
-        url = f"{get_worker_settings().talkims_api_url}/api/voices/identify"
+    def _save_line(self, room: str, item: llm.ChatItem) -> None:
+        """Store each line of the call (api: /api/conversations). Never blocks the call."""
+        if item.type != "message" or item.role not in ("user", "assistant"):
+            return
+        if not (text := (item.text_content or "").strip()):
+            return
+        line = {
+            "room": room,
+            "role": item.role,
+            "text": text,
+            "employee_id": (self._speaker or {}).get("employee_id"),
+            "interrupted": item.interrupted,
+            "spoken_at": datetime.fromtimestamp(item.created_at, UTC).isoformat(),
+        }
+        task = asyncio.create_task(self._post("/api/conversations", json=line))
+        self._saving.add(task)
+        task.add_done_callback(self._saving.discard)
+
+    async def _post(self, path: str, **kwargs) -> dict | None:
+        url = f"{get_worker_settings().talkims_api_url}{path}"
         try:
             async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=3)) as http:
-                async with http.post(url, data=pcm) as r:
-                    result = await r.json() if r.status == 200 else {}
+                async with http.post(url, **kwargs) as r:
+                    if r.status == 200:
+                        return await r.json()
+                    if r.status >= 300:
+                        logger.warning("api %s answered %s", path, r.status)
         except (aiohttp.ClientError, TimeoutError):
-            logger.warning("voice recognition unavailable at %s", url)
-            return None
+            logger.warning("api unreachable at %s", url)
+        return None
+
+    async def _identify(self, pcm: bytes) -> dict | None:
+        result = await self._post("/api/voices/identify", data=pcm) or {}
         top = (result.get("ranking") or [{}])[0]
         logger.info(
             "voice: best %s %.2f, match=%s",
