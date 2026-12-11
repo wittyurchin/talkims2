@@ -27,7 +27,17 @@ def fake_model(monkeypatch):
         v[peak % 256] = 1.0
         return v, len(samples) / voiceid.RATE
 
-    monkeypatch.setattr(voiceid, "embed", embed)
+    embed.calls = 0  # type: ignore[attr-defined]
+    real = embed
+
+    def counted(pcm):
+        counted.calls += 1
+        return real(pcm)
+
+    counted.calls = 0
+    monkeypatch.setattr(voiceid, "embed", counted)
+    monkeypatch.setattr(voiceid, "model_id", lambda: "fake-model@1")
+    return counted
 
 
 def enrol(c, person_id, audio, language="English"):
@@ -39,9 +49,12 @@ def enrol(c, person_id, audio, language="English"):
     )
 
 
-def identify(c, audio):
+def identify(c, audio, **params):
     return c.post(
-        "/api/voices/identify", content=audio, headers={"Content-Type": "application/octet-stream"}
+        "/api/voices/identify",
+        params=params,
+        content=audio,
+        headers={"Content-Type": "application/octet-stream"},
     ).json()
 
 
@@ -113,39 +126,217 @@ def test_real_model_tells_synthetic_voices_apart(client, tmp_path):  # noqa: F81
         assert top["employee_id"] == client.ids[code], (voice, result["ranking"])
 
 
-def test_agent_greets_a_recognised_voice_by_name(monkeypatch):
+def test_median_over_samples_so_more_samples_give_no_advantage(client, fake_model):  # noqa: F811
+    ravi, meera = client.ids["ACM-002"], client.ids["ACM-003"]
+    for hz in (200, 300, 400):  # Ravi: three samples, one of them close to the test voice
+        enrol(client, ravi, tone(hz))
+    for hz in (300, 300):
+        enrol(client, meera, tone(hz))
+    result = identify(client, tone(300))
+    scores = {r["name"]: r["score"] for r in result["ranking"]}
+    assert scores == {"Meera Iyer": 1.0, "Ravi Kumar": 0.0}  # best-sample would tie them
+    assert result["match"]["name"] == "Meera Iyer"
+
+
+def test_current_speaker_stays_while_their_voice_still_matches():
+    import uuid
+
+    ravi, meera = uuid.uuid4(), uuid.uuid4()
+
+    def ranking(r, m):
+        people = [("Ravi Kumar", ravi, r), ("Meera Iyer", meera, m)]
+        scores = [
+            voiceid.Score(
+                employee_id=i,
+                name=n,
+                role=None,
+                site=None,
+                organisation="Acme",
+                score=s,
+                sample_language="Hindi",
+            )
+            for n, i, s in people
+        ]
+        return sorted(scores, key=lambda s: s.score, reverse=True)
+
+    close = ranking(0.60, 0.63)  # neither clearly ahead
+    assert voiceid.decide(close) is None  # a new call: no name
+    assert voiceid.decide(close, current=ravi).name == "Ravi Kumar"  # Ravi was speaking: stays
+    assert voiceid.decide(ranking(0.40, 0.80), current=ravi).name == "Meera Iyer"  # clear switch
+    assert voiceid.decide(ranking(0.40, 0.45), current=ravi) is None  # Ravi gone, nobody else
+
+
+def test_voiceprints_of_another_model_are_remade_once(client, fake_model):  # noqa: F811
+    from sqlalchemy import update
+
+    from talkims.models.voices import VoiceSample
+    from talkims.platform import database
+
+    ravi = client.ids["ACM-002"]
+    enrol(client, ravi, tone(200))
+    with database._sessionmaker()() as db:  # as if an older model had made it
+        db.execute(update(VoiceSample).values(model="old-model@0", embedding=[0.0] * 255 + [1.0]))
+        db.commit()
+
+    fake_model.calls = 0
+    assert identify(client, tone(200))["match"]["name"] == "Ravi Kumar"
+    assert fake_model.calls == 2  # the test voice, and Ravi's sample from its kept audio
+    with database._sessionmaker()() as db:
+        assert db.scalars(select_models()).all() == ["fake-model@1"]
+
+    fake_model.calls = 0
+    identify(client, tone(200))
+    assert fake_model.calls == 1  # already current: nothing remade
+
+
+def select_models():
+    from sqlalchemy import select
+
+    from talkims.models.voices import VoiceSample
+
+    return select(VoiceSample.model)
+
+
+def test_turn_speech_is_only_this_turns_speech():
+    import time
+
+    from livekit.agents.voice.events import UserStateChangedEvent
+
+    from talkims.agents import primary
+
+    call = primary.Call()
+
+    def hear(seconds, value):
+        pcm = np.full(int(primary.RATE * seconds), value, np.int16).tobytes()
+        call.audio += pcm
+        call.heard += len(pcm)
+
+    def vad(state, ago=0.0):
+        old = "listening" if state == "speaking" else "speaking"
+        stamp = time.time() - ago
+        call.mark_speech(
+            UserStateChangedEvent(old_state=old, new_state=state, speech_timestamp=stamp)
+        )
+
+    vad("speaking"), hear(3, 1), vad("listening")
+    assert set(np.frombuffer(call.turn_speech(), np.int16)) == {1}  # the previous turn
+
+    hear(1, 0)  # silence
+    hear(0.5, 2)  # speech that VAD reports late, with a backdated start
+    vad("speaking", ago=0.5), hear(1.5, 2), vad("listening")
+    hear(1, 0)  # pause
+    vad("speaking"), hear(1, 3), vad("listening")
+    hear(0.5, 0)
+    turn = np.frombuffer(call.turn_speech(), np.int16)
+    assert set(turn) == {2, 3}  # no earlier turn, no silence
+    assert abs(len(turn) - 3 * primary.RATE) < primary.RATE // 20
+
+    vad("speaking"), hear(9, 4)  # a long turn, still going when the turn ends
+    assert len(call.turn_speech()) == primary.KEEP_SECONDS * primary.RATE * 2
+    assert call.turn_speech() == b""  # nothing said since
+
+
+def test_agent_follows_whoever_is_speaking(monkeypatch):
     import asyncio
+    import json
     from unittest import mock
 
     from livekit.agents import llm
 
     from talkims.agents import primary
+    from talkims.agents.hr import HRAgent
+    from talkims.agents.inventory import InventoryAgent
 
     room = mock.MagicMock()
     room.local_participant.set_attributes = mock.AsyncMock()
     monkeypatch.setattr(primary, "get_job_context", lambda: mock.MagicMock(room=room))
+
+    def person(name, employee_id, site):
+        return {
+            "employee_id": employee_id,
+            "name": name,
+            "role": "Storekeeper",
+            "site": site,
+            "organisation": "Acme Infra Pvt Ltd",
+            "score": 0.7,
+        }
+
+    ravi = person("Ravi Kumar", "e-ravi", "Pune Site")
+    meera = person("Meera Iyer", "e-meera", "Chennai Site")
+    answers: list[dict | None] = []
+    asked: list[str | None] = []  # who the agent said was speaking, per identify
+
+    async def identify(pcm, current):
+        asked.append(current)
+        return {"seconds": len(pcm) / 32000, "ranking": [], "match": answers.pop(0)}
+
     agent = primary.PrimaryAgent()
-    agent.call.audio = bytearray(primary.RATE * 2 * 3)
-    match = {
-        "name": "Ravi Kumar",
-        "role": "Site supervisor",
-        "site": "Pune Site",
-        "organisation": "Acme Infra Pvt Ltd",
-        "score": 0.71,
-    }
-    monkeypatch.setattr(agent, "_identify", mock.AsyncMock(return_value=match))
-    monkeypatch.setattr(agent, "update_instructions", mock.AsyncMock())
+    monkeypatch.setattr(agent, "_identify", identify)
+    posted = []
 
-    ctx = llm.ChatContext.empty()
-    turn = agent.on_user_turn_completed
-    asyncio.run(turn(ctx, llm.ChatMessage(role="user", content=["hi"])))
-    note = ctx.items[-1].text_content
-    assert "Ravi Kumar" in note and "Pune Site" in note
-    room.local_participant.set_attributes.assert_awaited_once()
+    async def fake_post(path, **kwargs):
+        posted.append(kwargs["json"])
 
-    # Recognised once per call: later turns don't ask again.
-    asyncio.run(turn(ctx, llm.ChatMessage(role="user", content=["ok"])))
-    agent._identify.assert_awaited_once()
+    monkeypatch.setattr(agent, "_post", fake_post)
+
+    def turn(who, seconds=2.0, said="hello", on=agent):
+        """The caller speaks for `seconds`; voice recognition answers `who`."""
+        on.update_instructions = mock.AsyncMock()
+        room.local_participant.set_attributes.reset_mock()
+        call = on.call
+        call.speech.append([call.heard, None])
+        call.audio += bytes(int(primary.RATE * seconds) * 2)
+        call.heard = call.heard + int(primary.RATE * seconds) * 2
+        answers.append(who)
+        ctx = llm.ChatContext.empty()
+
+        async def run():
+            await on.on_user_turn_completed(ctx, llm.ChatMessage(role="user", content=[said]))
+            on._save_line("room-a", llm.ChatMessage(role="user", content=[said]))
+            await asyncio.gather(*call.saving)
+
+        asyncio.run(run())
+        notes = " ".join(i.text_content for i in ctx.items)
+        shown = room.local_participant.set_attributes.await_args
+        return notes, (shown.args[0]["talkims.speaker"] if shown else None)
+
+    # 1. Ravi speaks: recognised, greeted by name, shown in the app.
+    notes, shown = turn(ravi)
+    assert "Ravi Kumar" in notes and "Greet" in notes and json.loads(shown)["name"] == "Ravi Kumar"
+    assert agent.call.speaker == ravi
+    # 2. Ravi again: still Ravi, nothing new to tell anyone.
+    assert turn(ravi) == ("", None) and asked[-1] == "e-ravi"
+    # A short "haan" isn't enough to judge: no identify, Ravi stays.
+    answers.clear()
+    assert turn(None, seconds=0.8, said="haan") == ("", None) and agent.call.speaker == ravi
+    assert len(asked) == 2
+    answers.clear()
+    # 3. Meera takes over: the agent switches, and never calls her Ravi.
+    notes, shown = turn(meera)
+    assert "Meera Iyer" in notes and "never Ravi Kumar" in notes
+    assert json.loads(shown)["name"] == "Meera Iyer"
+    instructions = agent.update_instructions.await_args.args[0]
+    assert "Meera Iyer" in instructions and "Ravi" not in instructions
+    assert "Chennai Site" in instructions
+    # 5. The specialists share the same call, so they see Meera after a handoff...
+    inventory, hr = InventoryAgent(agent.call), HRAgent(agent.call)
+    assert inventory.call.speaker == hr.call.speaker == meera
+    assert "Meera Iyer" in inventory.instructions
+    # 4. ...and when an unknown voice speaks to the HR specialist, nobody is named any more.
+    monkeypatch.setattr(hr, "_identify", identify)
+    monkeypatch.setattr(hr, "_post", fake_post)
+    notes, shown = turn(None, on=hr, said="who am I?")
+    assert "don't know who is speaking" in notes and "Meera" in notes
+    assert shown == "" and agent.call.speaker is None
+    assert "Meera" not in hr.update_instructions.await_args.args[0]
+    # 6. Each line is saved under whoever was speaking when it was said.
+    assert [(p["text"], p["employee_id"]) for p in posted] == [
+        ("hello", "e-ravi"),
+        ("hello", "e-ravi"),
+        ("haan", "e-ravi"),
+        ("hello", "e-meera"),
+        ("who am I?", None),
+    ]
 
 
 def test_delete_person_removes_samples_and_sessions(client, fake_model):  # noqa: F811

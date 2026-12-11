@@ -1,8 +1,10 @@
 """The primary TalkIMS voice agent: conversation, and greeting familiar voices by name.
 
-Voice recognition is familiarity, not sign-in: a copy of the audio going to speech-to-text
-is sent to the api's /api/voices/identify, and a confident match is told to the LLM.
-Specialists (agents.inventory, agents.hr) are VoiceAgents too, sharing the call's state on handoff.
+Voice recognition is familiarity, not sign-in. A copy of the audio going to speech-to-text
+is kept; at the end of every turn its speech (cut out by the session's VAD) goes to the api's
+/api/voices/identify, and the LLM is told whenever the person speaking changes.
+Specialists (agents.inventory, agents.hr) are VoiceAgents too, sharing the call's state
+(Call, including the recognised speaker) on handoff.
 """
 
 from __future__ import annotations
@@ -10,19 +12,23 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
 import aiohttp
 from livekit import rtc
 from livekit.agents import NOT_GIVEN, Agent, function_tool, get_job_context, llm, stt
+from livekit.agents.voice.events import UserStateChangedEvent
 
 from talkims.agents.ending import end_call_tool
 from talkims.platform.config import get_worker_settings
 
 logger = logging.getLogger("talkims.voice")
 RATE = 16000
-KEEP_SECONDS = 6  # of the caller's audio, for recognising their voice
+KEEP_SECONDS = 6  # at most this much of a turn's speech (its end) is used to recognise the voice
+MIN_SECONDS = 1.5  # a turn with less speech says too little: the recognised speaker stays
+BUFFER_SECONDS = 20  # of the caller's audio kept, to cut each turn's speech from
 
 # Unicode block of an Indian script -> Sarvam voice language. Devanagari is shared by
 # Hindi and Marathi, so it follows what the caller last spoke (see reply_language).
@@ -100,13 +106,37 @@ GREETING = "Hello, this is TalkIMS. How can I help?"
 class Call:
     """What one call knows, shared by every agent that takes part in it."""
 
-    audio: bytearray = field(default_factory=bytearray)  # last few seconds, 16 kHz PCM16
-    speaker: dict | None = None  # who the voice was recognised as
+    audio: bytearray = field(default_factory=bytearray)  # the caller's last BUFFER_SECONDS
+    heard: int = 0  # bytes of caller audio received so far (audio ends here), 16 kHz PCM16
+    speech: list[list[int | None]] = field(default_factory=list)  # this turn: [start, end] bytes
+    # Who the voice is recognised as now (None: unknown). Context, never authorisation:
+    # {employee_id, name, role, site, organisation, score} from /api/voices/identify.
+    speaker: dict | None = None
     note: str = ""  # what the LLM was told about the speaker
     caller_language: str | None = None  # as detected by speech-to-text
     voice_language: str | None = None
     room: str | None = None
     saving: set[asyncio.Task] = field(default_factory=set)  # transcript posts in flight
+
+    def mark_speech(self, ev: UserStateChangedEvent) -> None:
+        """The session's VAD says the caller started or stopped speaking: note where."""
+        ago = time.time() - (ev.speech_timestamp or ev.created_at)  # boundaries are backdated
+        at = self.heard - max(0, int(ago * RATE)) * 2
+        if ev.new_state == "speaking":
+            self.speech.append([at, None])
+        elif self.speech and self.speech[-1][1] is None:
+            self.speech[-1][1] = at
+
+    def turn_speech(self) -> bytes:
+        """This turn's speech, without the pauses between (its last KEEP_SECONDS), and start
+        the next turn. Earlier turns, maybe another person's, are never included."""
+        first = self.heard - len(self.audio)
+        out = bytearray()
+        for start, end in self.speech:
+            start, end = max(start, first), self.heard if end is None else end
+            out += self.audio[start - first : max(start, end) - first]
+        self.speech.clear()
+        return bytes(out[-KEEP_SECONDS * RATE * 2 :])
 
 
 class VoiceAgent(Agent):
@@ -160,43 +190,59 @@ class VoiceAgent(Agent):
     async def _keep_copy(self, audio):
         """Pass the caller's audio on to speech-to-text unchanged, keeping a 16 kHz copy."""
         resampler: rtc.AudioResampler | None = None
-        kept = self.call.audio
+        call = self.call
         async for frame in audio:
             if frame.sample_rate == RATE:
-                kept += bytes(frame.data)
+                pcm = bytes(frame.data)
             else:
                 resampler = resampler or rtc.AudioResampler(frame.sample_rate, RATE, num_channels=1)
-                for f in resampler.push(frame):
-                    kept += bytes(f.data)
-            del kept[: -KEEP_SECONDS * RATE * 2]
+                pcm = b"".join(bytes(f.data) for f in resampler.push(frame))
+            call.audio += pcm
+            call.heard += len(pcm)
+            del call.audio[: -BUFFER_SECONDS * RATE * 2]
             yield frame
 
     async def on_user_turn_completed(
         self, turn_ctx: llm.ChatContext, new_message: llm.ChatMessage
     ) -> None:
-        if self.call.speaker is not None:
+        """Recognise the voice on every turn with enough speech; when the person speaking
+        changes, tell the LLM (this reply and from now on) and the web app."""
+        pcm = self.call.turn_speech()
+        if len(pcm) < MIN_SECONDS * RATE * 2:
+            logger.info("voice: %.1f s of speech this turn, not identifying", len(pcm) / RATE / 2)
             return
-        if len(self.call.audio) < RATE * 2:
-            seconds = len(self.call.audio) / (RATE * 2)
-            logger.info("voice: only %.1f s of audio kept, not identifying", seconds)
+        before = self.call.speaker
+        current = (before or {}).get("employee_id")
+        result = await self._identify(pcm, current)
+        if result is None:  # api unreachable, or too little speech once pauses are dropped
             return
-        match = await self._identify(bytes(self.call.audio))
-        if match is None:
+        now = self.call.speaker = result.get("match")
+        if (now or {}).get("employee_id") == current:
             return
-        self.call.speaker = match
-        note = (
-            f"Voice recognition: the person speaking sounds like {match['name']}"
-            + (f", {match['role']}" if match["role"] else "")
-            + (f" at {match['site']}" if match["site"] else "")
-            + f", {match['organisation']}. Greet them by name in this reply."
-        )
-        turn_ctx.add_message(role="system", content=note)
-        self.call.note = note.removesuffix(" Greet them by name in this reply.")
+        if now:
+            self.call.note = (
+                f"Voice recognition: the person speaking sounds like {now['name']}"
+                + (f", {now['role']}" if now["role"] else "")
+                + f", {now['organisation']}."
+                + (f" Their site is {now['site']}." if now["site"] else "")
+            )
+            say = (
+                " Greet them by name in this reply."
+                if before is None
+                else f" This is a different person from {before['name']}: from now on, call "
+                f"them {now['name']}, never {before['name']}."
+            )
+        else:
+            self.call.note = (
+                "Voice recognition: you don't know who is speaking now. Don't use a name."
+            )
+            say = f" The voice no longer sounds like {before['name']}: don't call them that."
+        logger.info("voice: speaker %s -> %s", (before or {}).get("name"), (now or {}).get("name"))
+        turn_ctx.add_message(role="system", content=self.call.note + say)
         await self.update_instructions(f"{self._base_instructions}\n{self.call.note}")
+        shown = json.dumps({"name": now["name"], "score": now["score"]}) if now else ""
         room = get_job_context().room
-        await room.local_participant.set_attributes(
-            {"talkims.speaker": json.dumps({"name": match["name"], "score": match["score"]})}
-        )
+        await room.local_participant.set_attributes({"talkims.speaker": shown})
 
     def _save_line(self, room: str, item: llm.ChatItem) -> None:
         """Store each line of the call (api: /api/conversations). Never blocks the call."""
@@ -229,16 +275,15 @@ class VoiceAgent(Agent):
             logger.warning("api unreachable at %s", url)
         return None
 
-    async def _identify(self, pcm: bytes) -> dict | None:
-        result = await self._post("/api/voices/identify", data=pcm) or {}
-        top = (result.get("ranking") or [{}])[0]
-        logger.info(
-            "voice: best %s %.2f, match=%s",
-            top.get("name"),
-            top.get("score", 0),
-            bool(result.get("match")),
-        )
-        return result.get("match")
+    async def _identify(self, pcm: bytes, current: str | None) -> dict | None:
+        """The api's answer ({ranking, match}), or None if it had none."""
+        params = {"current": current} if current else {}
+        result = await self._post("/api/voices/identify", data=pcm, params=params)
+        if result is not None:
+            ranking = ", ".join(f"{r['name']} {r['score']:.2f}" for r in result["ranking"][:3])
+            match = (result["match"] or {}).get("name")
+            logger.info("voice: %.1f s, %s; match=%s", result["seconds"], ranking, match)
+        return result
 
 
 class PrimaryAgent(VoiceAgent):
@@ -251,6 +296,7 @@ class PrimaryAgent(VoiceAgent):
             return
         room = self.call.room = get_job_context().room.name
         self.session.on("conversation_item_added", lambda ev: self._save_line(room, ev.item))
+        self.session.on("user_state_changed", self.call.mark_speech)
         # A fixed greeting (no LLM call) proves the TTS path immediately on join.
         self.session.say(GREETING, allow_interruptions=True)
 

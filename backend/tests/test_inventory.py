@@ -114,7 +114,7 @@ def test_agent_checks_stock_and_raises_a_request(api_url, client, monkeypatch): 
     call = primary.Call(
         speaker=speaker,
         note="Voice recognition: the person speaking sounds like Ravi Kumar, Site "
-        "supervisor at Pune Site, Acme Infra Pvt Ltd.",
+        "supervisor, Acme Infra Pvt Ltd. Their site is Pune Site.",
     )
 
     async def conversation():

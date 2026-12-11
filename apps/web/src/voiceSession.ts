@@ -45,7 +45,7 @@ export interface SessionCallbacks {
   onTranscript(item: TranscriptItem): void
   onAudioBlocked(blocked: boolean): void
   /** Who the agent recognised from the caller's voice (familiarity, not sign-in). */
-  onSpeaker?(speaker: { name: string; score: number }): void
+  onSpeaker?(speaker: { name: string; score: number } | null): void // null: voice not recognised
   onMicEnabled(enabled: boolean): void
 }
 
@@ -220,11 +220,14 @@ export class VoiceSession {
       .on(RoomEvent.TrackUnsubscribed, (track: RemoteTrack) => {
         track.detach().forEach((el) => el.remove())
       })
-      .on(RoomEvent.ParticipantAttributesChanged, (_changed, participant) => {
+      .on(RoomEvent.ParticipantAttributesChanged, (changed, participant) => {
         if (!isAgent(participant)) return
         if (participant.attributes['talkims.call_ended']) this.endedByAgent = true
-        const speaker = participant.attributes['talkims.speaker']
-        if (speaker) this.cb.onSpeaker?.(JSON.parse(speaker))
+        if ('talkims.speaker' in changed) {
+          // the person speaking changed; '' means nobody is recognised now
+          const speaker = changed['talkims.speaker']
+          this.cb.onSpeaker?.(speaker ? JSON.parse(speaker) : null)
+        }
         const state = agentStateOf(participant)
         if (this.stopMuted && (state === 'thinking' || state === 'speaking')) {
           // the stopped reply was cancelled on the worker; this is a new turn

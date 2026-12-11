@@ -20,4 +20,5 @@ class VoiceSample(Base):
     audio: Mapped[bytes] = mapped_column(LargeBinary)  # kept so samples can be replayed
     seconds: Mapped[float]  # of speech, pauses removed
     embedding: Mapped[list[float]] = mapped_column(ARRAY(Float))
+    model: Mapped[str] = mapped_column(String(64))  # which model made it: voiceid.model_id()
     created_at: Mapped[datetime] = mapped_column(default=utcnow)

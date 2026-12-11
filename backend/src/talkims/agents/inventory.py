@@ -73,13 +73,9 @@ class InventoryAgent(VoiceAgent):
         except ToolError:
             catalogue = {"items": [], "sites": []}  # the tools will say what's wrong
         items = "; ".join(f"{i['name']} (in {i['unit']})" for i in catalogue["items"])
-        site = (self.call.speaker or {}).get("site")
-        known = (
-            f"The employee's own site is {site}." if site else "You don't know the employee's site."
-        )
+        # The employee's own site comes with the voice-recognition note (call.note).
         self._base_instructions = (
-            f"{INVENTORY_INSTRUCTIONS}\nItems: {items}.\n"
-            f"Sites: {', '.join(catalogue['sites'])}.\n{known}"
+            f"{INVENTORY_INSTRUCTIONS}\nItems: {items}.\nSites: {', '.join(catalogue['sites'])}."
         )
         await self.update_instructions(f"{self._base_instructions}\n{self.call.note}")
         self.session.generate_reply()
