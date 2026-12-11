@@ -76,6 +76,8 @@ export class VoiceSession {
   private audioEls: HTMLMediaElement[] = []
   private agentIdentity: string | null = null
   private endedByUser = false
+  // The agent said goodbye and hung up on purpose (goodbye or silence): not an error.
+  private endedByAgent = false
   private cb: SessionCallbacks
   private agentAudio: RemoteAudioTrack | null = null
   // Set by the Stop button: agent audio is muted locally until the agent's next turn.
@@ -220,6 +222,7 @@ export class VoiceSession {
       })
       .on(RoomEvent.ParticipantAttributesChanged, (_changed, participant) => {
         if (!isAgent(participant)) return
+        if (participant.attributes['talkims.call_ended']) this.endedByAgent = true
         const speaker = participant.attributes['talkims.speaker']
         if (speaker) this.cb.onSpeaker?.(JSON.parse(speaker))
         const state = agentStateOf(participant)
@@ -237,7 +240,9 @@ export class VoiceSession {
       .on(RoomEvent.ParticipantDisconnected, (p: RemoteParticipant) => {
         if (p.identity === this.agentIdentity && !this.endedByUser) {
           this.cb.onAgentState(null)
-          this.cb.onPhase('error', 'The agent left the conversation. Start a new one to continue.')
+          if (this.endedByAgent) this.cb.onPhase('ended')
+          else this.cb.onPhase('error', 'The agent left the conversation. Start a new one to continue.')
+          this.endedByUser = true // the outcome is shown; the disconnect below adds nothing
           void room.disconnect()
         }
       })
@@ -254,7 +259,8 @@ export class VoiceSession {
       .on(RoomEvent.Disconnected, (reason?: DisconnectReason) => {
         this.cleanup()
         if (this.endedByUser) return
-        this.cb.onPhase('error', describeDisconnect(reason))
+        if (this.endedByAgent) this.cb.onPhase('ended')
+        else this.cb.onPhase('error', describeDisconnect(reason))
       })
 
     room.registerTextStreamHandler('lk.transcription', (reader, participantInfo) => {
