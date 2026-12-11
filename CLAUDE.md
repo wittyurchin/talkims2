@@ -2,6 +2,13 @@
 
 TalkIMS is a **hackathon project**. The goal is a demo that proves the idea works: an employee talks to an AI assistant from a phone, and it answers about their organisation. Judges see a working demo, not architecture.
 
+## Product Direction
+
+Read [product.md](product.md) before making product or architecture decisions.
+It defines the product vision, hackathon scope, priorities and non-goals.
+Keep implementation aligned with it. Do not expand scope without a clear
+demonstration need.
+
 ## Write less code
 
 - **The demo decides.** Before writing anything, ask: will this show up in the demo, or is the demo broken without it? If neither, don't build it.
