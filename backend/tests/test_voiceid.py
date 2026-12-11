@@ -169,3 +169,15 @@ def test_delete_person_removes_samples_and_sessions(client, fake_model):  # noqa
     assert identify(client, tone(200))["ranking"] == []
     line = client.get("/api/conversations").json()[0]["lines"][0]
     assert line["text"] == "hi" and line["employee"] is None  # transcript kept, unnamed
+
+
+def test_sample_needs_a_language(client, fake_model):  # noqa: F811
+    ravi = client.ids["ACM-002"]
+    no_param = client.post(
+        f"/api/voices/people/{ravi}/samples",
+        content=tone(200),
+        headers={"Content-Type": "application/octet-stream"},
+    )
+    assert no_param.status_code == 422
+    assert enrol(client, ravi, tone(200), "  ").status_code == 422
+    assert enrol(client, ravi, tone(200), " Hindi ").json()["language"] == "Hindi"

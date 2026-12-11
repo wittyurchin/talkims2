@@ -62,6 +62,73 @@ function decide(ranking: Score[], threshold: number, gap: number): Score | null 
   return top
 }
 
+/** 16 kHz mono PCM16 wrapped as a WAV file, for listening back before saving. */
+function wavUrl(pcm: ArrayBuffer): string {
+  const header = new DataView(new ArrayBuffer(44))
+  const text = (at: number, s: string) => [...s].forEach((c, i) => header.setUint8(at + i, c.charCodeAt(0)))
+  text(0, 'RIFF')
+  header.setUint32(4, 36 + pcm.byteLength, true)
+  text(8, 'WAVEfmt ')
+  header.setUint32(16, 16, true) // fmt chunk size
+  header.setUint16(20, 1, true) // PCM
+  header.setUint16(22, 1, true) // mono
+  header.setUint32(24, 16000, true) // sample rate
+  header.setUint32(28, 32000, true) // bytes per second
+  header.setUint16(32, 2, true) // bytes per frame
+  header.setUint16(34, 16, true) // bits per sample
+  text(36, 'data')
+  header.setUint32(40, pcm.byteLength, true)
+  return URL.createObjectURL(new Blob([header.buffer, pcm], { type: 'audio/wav' }))
+}
+
+/** A new recording: listen back, choose its language (required), then save or discard. */
+function PendingSample({
+  url,
+  onSave,
+  onDiscard,
+}: {
+  url: string
+  onSave(language: string): Promise<void>
+  onDiscard(): void
+}) {
+  const [language, setLanguage] = useState('')
+  const [saving, setSaving] = useState(false)
+  return (
+    <div className="pending">
+      <audio controls src={url} />
+      <select
+        aria-label="Language spoken in this sample"
+        value={language}
+        onChange={(e) => setLanguage(e.target.value)}
+        required
+      >
+        <option value="" disabled>
+          Choose language…
+        </option>
+        {LANGUAGES.map((l) => (
+          <option key={l}>{l}</option>
+        ))}
+      </select>
+      <span className="actions">
+        <button
+          className="btn primary"
+          disabled={!language || saving}
+          onClick={() => {
+            setSaving(true)
+            void onSave(language).finally(() => setSaving(false))
+          }}
+        >
+          {saving ? 'Saving…' : 'Save sample'}
+        </button>
+        <button className="btn" disabled={saving} onClick={onDiscard}>
+          Discard
+        </button>
+      </span>
+      {!language && <p className="hint">Choose the language you spoke to save this sample.</p>}
+    </div>
+  )
+}
+
 /** A delete link that asks once more before acting (deletes can't be undone). */
 function ConfirmButton({ label, confirm, onConfirm }: { label: string; confirm: string; onConfirm(): void }) {
   const [asking, setAsking] = useState(false)
@@ -133,7 +200,8 @@ function RecordButton({
 
 export function VoicesTab() {
   const [data, setData] = useState<Overview | null>(null)
-  const [language, setLanguage] = useState('English')
+  // A just-recorded sample waiting for its language before it is saved.
+  const [pending, setPending] = useState<{ personId: string; pcm: ArrayBuffer; url: string } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [ranking, setRanking] = useState<Score[] | null>(null)
   const [heard, setHeard] = useState(0)
@@ -227,18 +295,11 @@ export function VoicesTab() {
       </section>
 
       <section className="card">
-        <div className="row-between">
-          <h2>People and voice samples</h2>
-          <label className="lang">
-            Sample language{' '}
-            <select value={language} onChange={(e) => setLanguage(e.target.value)}>
-              {LANGUAGES.map((l) => (
-                <option key={l}>{l}</option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <p className="hint">Speak naturally for 5 to 10 seconds per sample. Add several, in different languages.</p>
+        <h2>People and voice samples</h2>
+        <p className="hint">
+          Speak naturally for 5 to 10 seconds per sample, then listen back and pick the language
+          you spoke. Add several, in different languages.
+        </p>
         {data?.people.map((p) => (
           <div key={p.id} className="person">
             <div className="row-between">
@@ -250,12 +311,10 @@ export function VoicesTab() {
                 <RecordButton
                   label="Record sample"
                   onError={setError}
-                  onAudio={(pcm) =>
-                    guard(async () => {
-                      await sendAudio(`/people/${p.id}/samples?language=${encodeURIComponent(language)}`, pcm)
-                      await load()
-                    })()
-                  }
+                  onAudio={async (pcm) => {
+                    if (pending) URL.revokeObjectURL(pending.url)
+                    setPending({ personId: p.id, pcm, url: wavUrl(pcm) })
+                  }}
                 />
                 <ConfirmButton
                   label="Delete person"
@@ -267,7 +326,26 @@ export function VoicesTab() {
                 />
               </span>
             </div>
-            {p.samples.length === 0 && <p className="hint">No samples yet.</p>}
+            {pending?.personId === p.id && (
+              <PendingSample
+                url={pending.url}
+                onSave={(language) =>
+                  guard(async () => {
+                    await sendAudio(`/people/${p.id}/samples?language=${encodeURIComponent(language)}`, pending.pcm)
+                    URL.revokeObjectURL(pending.url)
+                    setPending(null)
+                    await load()
+                  })()
+                }
+                onDiscard={() => {
+                  URL.revokeObjectURL(pending.url)
+                  setPending(null)
+                }}
+              />
+            )}
+            {p.samples.length === 0 && pending?.personId !== p.id && (
+              <p className="hint">No samples yet.</p>
+            )}
             {p.samples.map((s) => (
               <div key={s.id} className="sample">
                 <span className="hint">

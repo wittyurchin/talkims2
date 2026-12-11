@@ -6,7 +6,7 @@
 .voices .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .voices .btn { min-height: 44px; }
 .voices .link { background: none; border: 0; color: #a31515; font-size: 0.85rem; }
-.voices .lang select, .voices .add-person input, .voices .add-person select {
+.voices .add-person input, .voices .add-person select {
   min-height: 40px; border-radius: 8px; border: 1px solid #c9ccd3; padding: 0 8px; font-size: 0.95rem; background: #fff;
 }
 .voices .verdict { font-weight: 600; margin: 0; color: #8a5a00; }
@@ -26,3 +26,9 @@
 .voices .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .voices .confirm { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .voices .link.neutral { color: #3a3f4a; }
+.voices .pending {
+  display: flex; flex-direction: column; gap: 8px; padding: 10px;
+  border: 1px dashed #1f5eff; border-radius: 10px; background: #f5f8ff;
+}
+.voices .pending audio { width: 100%; height: 36px; }
+.voices .pending select { min-height: 44px; border-radius: 8px; border: 1px solid #c9ccd3; padding: 0 8px; font-size: 1rem; background: #fff; }

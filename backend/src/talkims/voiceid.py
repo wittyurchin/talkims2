@@ -15,7 +15,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from fastapi import APIRouter, Body, Depends, HTTPException, Response
+from fastapi import APIRouter, Body, Depends, HTTPException, Query, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import Float, ForeignKey, LargeBinary, String, delete, select
 from sqlalchemy.dialects.postgresql import ARRAY
@@ -227,14 +227,19 @@ def delete_person(employee_id: uuid.UUID, db: Session = Depends(get_db)) -> Resp
 
 @router.post("/people/{employee_id}/samples")
 def add_sample(
-    employee_id: uuid.UUID, language: str, audio: bytes = PCM, db: Session = Depends(get_db)
+    employee_id: uuid.UUID,
+    language: str = Query(max_length=32),  # required: which language the sample is in
+    audio: bytes = PCM,
+    db: Session = Depends(get_db),
 ) -> SampleOut:
+    if not (language := language.strip()):
+        raise HTTPException(422, "Choose the language spoken in the sample.")
     if db.get(Employee, employee_id) is None:
         raise HTTPException(404, "No such person.")
     vector, seconds = embed(audio)
     s = VoiceSample(
         employee_id=employee_id,
-        language=language[:32],
+        language=language,
         audio=audio,
         seconds=round(seconds, 1),
         embedding=vector.tolist(),
