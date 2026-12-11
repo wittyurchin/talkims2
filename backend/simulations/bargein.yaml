@@ -57,8 +57,10 @@ scenarios:
     tags: {case: greeting_interruption, language: en}
     instructions: >
       You are an employee testing a voice assistant. Speak English. The agent greets you
-      first. Interrupt the greeting as soon as it starts and say: "Sorry to cut you off,
-      what time zone is India in?" Listen to the answer, then end the call.
+      first with a long greeting. Do not wait for the greeting to finish: about two seconds
+      after the agent starts its very first sentence, talk over it and say: "Sorry to cut
+      you off, what time zone is India in?" Never say "hello" first. Listen to the answer,
+      then end the call.
     agent_expectations: >
       The agent stops its greeting when interrupted and answers that India uses Indian
       Standard Time (UTC+5:30). It does not finish or repeat the greeting first.

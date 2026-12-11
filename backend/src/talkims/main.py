@@ -19,6 +19,8 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from talkims import conversations, voiceid
+from talkims.identity.api import install as install_identity
 from talkims.identity.room_tokens import issue_anonymous_room_grant
 from talkims.platform.config import ApiSettings, get_api_settings
 
@@ -84,8 +86,16 @@ def create_app() -> FastAPI:
         allow_origins=settings.talkims_cors_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type", "X-TalkIMS-Access-Code"],
+        allow_headers=[
+            "Content-Type",
+            "X-TalkIMS-Access-Code",
+            "Authorization",
+            "X-TalkIMS-Client",
+        ],
     )
+    install_identity(app)  # /api/identity/*
+    app.include_router(voiceid.router)  # /api/voices/*
+    app.include_router(conversations.router)  # /api/conversations
 
     @app.get("/api/health", response_model=HealthResponse)
     def health(settings: ApiSettings = Depends(get_api_settings)) -> HealthResponse:

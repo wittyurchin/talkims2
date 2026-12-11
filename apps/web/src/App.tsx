@@ -31,6 +31,7 @@ export default function App() {
   const [phase, setPhase] = useState<Phase>('idle')
   const [error, setError] = useState<string | null>(null)
   const [agentState, setAgentState] = useState<AgentState | null>(null)
+  const [speaker, setSpeaker] = useState<{ name: string; score: number } | null>(null)
   const [userSpeaking, setUserSpeaking] = useState(false)
   const [micOn, setMicOn] = useState(false)
   const [audioBlocked, setAudioBlocked] = useState(false)
@@ -54,12 +55,14 @@ export default function App() {
   async function start() {
     setError(null)
     setItems([])
+    setSpeaker(null)
     const session = new VoiceSession({
       onPhase: (p, detail) => {
         setPhase(p)
         if (detail) setError(detail)
       },
       onAgentState: setAgentState,
+      onSpeaker: setSpeaker,
       onUserSpeaking: setUserSpeaking,
       onMicEnabled: setMicOn,
       onAudioBlocked: setAudioBlocked,
@@ -98,7 +101,7 @@ export default function App() {
         <span className={`status status-${phase}`}>{PHASE_LABEL[phase]}</span>
       </header>
 
-      <p className="notice">Guest session, not signed in. Business features arrive in later phases.</p>
+      <p className="notice">TalkIMS recognises enrolled voices (Voices tab). Business features arrive in later phases.</p>
 
       {error && (
         <div className="error" role="alert">
@@ -121,6 +124,11 @@ export default function App() {
           <div className={`pill agent-${agentState ?? 'none'}`}>
             {agentState ? AGENT_LABEL[agentState] : 'Agent not present'}
           </div>
+          {speaker && (
+            <div className="pill on">
+              Recognised: {speaker.name} ({speaker.score.toFixed(2)})
+            </div>
+          )}
         </section>
       )}
 

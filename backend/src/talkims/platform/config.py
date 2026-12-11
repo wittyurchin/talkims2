@@ -84,9 +84,14 @@ class WorkerSettings(LiveKitSettings):
     talkims_speech_provider: SpeechProvider = "sarvam"
     sarvam_api_key: SecretStr | None = None
     talkims_stt_model: str = "saaras:v4"
-    talkims_stt_language: str = "en-IN"  # BCP-47, or "auto"
+    # hi-IN with codemix mode transcribes Hindi in Devanagari and English words in Latin, so
+    # English, Hindi and Hinglish all work without switching. ("auto" detection mislabels
+    # short Hindi as English.) For a regional language, set its code (gu-IN, ta-IN, …).
+    talkims_stt_language: str = "hi-IN"
     talkims_stt_mode: str = "codemix"
     talkims_tts_model: str = "bulbul:v4-flash"
+    # Voice language for the greeting; after that each reply switches automatically to the
+    # language it is written in (talkims.agents.primary.reply_language).
     talkims_tts_language: str = "en-IN"
     talkims_tts_speaker: str | None = None  # None → plugin default voice for the model
 
@@ -103,7 +108,7 @@ class WorkerSettings(LiveKitSettings):
     # Barge-in tuning. Seconds of user speech before the agent stops talking
     # (SDK default 0.5), and seconds at the start of the first agent reply during
     # which interruptions are ignored while echo cancellation settles (SDK default 3.0).
-    talkims_interrupt_mode: Literal["vad", "adaptive"] = "vad"
+    talkims_interrupt_mode: Literal["vad", "adaptive"] = "adaptive"
     talkims_interrupt_min_speech_seconds: float = Field(default=0.3, ge=0.1, le=2.0)
     talkims_interrupt_min_words: int = Field(default=0, ge=0, le=5)
     talkims_false_interruption_timeout_seconds: float = Field(default=2.0, ge=0.5, le=5.0)
@@ -112,6 +117,9 @@ class WorkerSettings(LiveKitSettings):
     talkims_bargein_diagnostics: bool = False
 
     talkims_log_level: str = "INFO"
+
+    # The api, for voice recognition (/api/voices/identify). The worker never sees the DB.
+    talkims_api_url: str = "http://localhost:8000"
 
     @model_validator(mode="after")
     def _provider_credentials_present(self) -> WorkerSettings:

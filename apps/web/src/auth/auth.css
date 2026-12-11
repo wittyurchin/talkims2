@@ -1,0 +1,40 @@
+/* Employee sign-in. Scoped to .auth-* classes. */
+.auth-shell { display: flex; flex-direction: column; min-height: 100dvh; }
+.auth-app { display: flex; flex-direction: column; flex: 1; }
+.auth-app[hidden] { display: none; }
+.auth-shell .app { min-height: 0; flex: 1; width: 100%; }
+
+.auth-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  width: 100%; max-width: 640px; margin: 0 auto; min-height: 52px; font-size: 0.9rem;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 8px; border-bottom: 1px solid #e1e3e8;
+}
+.auth-sub { display: block; font-size: 0.8rem; }
+.auth-muted { color: #6b7080; }
+.auth-actions { display: flex; gap: 6px; }
+.auth-bar-btn { min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #c9ccd3; background: #fff; }
+.auth-bar-btn.danger { color: #a31515; border-color: #f2b8b8; background: #fff0f0; }
+.auth-link { background: none; border: 0; color: #1f5eff; font-size: 0.9rem; }
+
+.auth-panel { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 640px; margin: 0 auto; padding: 16px; }
+.auth-panel h2 { margin: 0; font-size: 1.2rem; }
+.auth-panel-head { display: flex; align-items: center; justify-content: space-between; }
+.auth-error { background: #fde0e0; color: #8a1616; padding: 10px 12px; border-radius: 10px; }
+
+.auth-people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.auth-person {
+  width: 100%; min-height: 56px; display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: center; padding: 8px 14px; border-radius: 12px; border: 1px solid #e1e3e8; background: #fff;
+}
+.auth-person-name { font-weight: 600; font-size: 1rem; }
+
+.auth-keypad { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.auth-keypad-title { font-weight: 600; margin: 0; }
+.auth-dots { display: flex; gap: 14px; }
+.auth-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #8a8f9c; }
+.auth-dot.filled { background: #1b1d21; border-color: #1b1d21; }
+.auth-keys { display: grid; grid-template-columns: repeat(3, 76px); gap: 12px; }
+.auth-key { height: 64px; border-radius: 50%; border: 1px solid #d5d8de; background: #fff; font-size: 1.5rem; touch-action: manipulation; }
+.auth-key.aux { border-color: transparent; background: transparent; font-size: 0.95rem; }
+.auth-key:disabled { opacity: 0.35; }
+.auth-bar-btn.selected { background: #1f5eff; color: #fff; border-color: #1f5eff; }

@@ -109,6 +109,13 @@ def test_interruption_options_come_from_settings(monkeypatch):
     assert "min_words" not in opts
 
 
+def test_adaptive_interruption_is_the_default(monkeypatch):
+    monkeypatch.setenv("SARVAM_API_KEY", "x")
+    monkeypatch.setenv("GOOGLE_API_KEY", "y")
+    monkeypatch.delenv("TALKIMS_INTERRUPT_MODE", raising=False)
+    assert interruption_options(WorkerSettings(_env_file=None))["mode"] == "adaptive"
+
+
 # --- Stop button -----------------------------------------------------------------------
 
 

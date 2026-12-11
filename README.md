@@ -22,6 +22,9 @@ What P1 does **not** include: sign-in, voice identification, specialists, busine
 | `backend/src/talkims/agent_worker.py` | agent-worker | LiveKit Agents worker: explicit dispatch, one `AgentSession` per room |
 | `backend/src/talkims/agents/` | agent-worker | Primary agent, provider factory (STT/TTS/LLM from config) |
 | `backend/src/talkims/identity/room_tokens.py` | api | Room-scoped token with embedded agent dispatch |
+| `backend/src/talkims/identity/` | api | Employees, roles, PIN login, sessions ([Identity](#identity-employee-sign-in)) |
+| `backend/migrations/` | — | Alembic migrations (PostgreSQL) |
+| `apps/web/src/auth/` | web | Employee picker, PIN keypad, signed-in bar |
 | `backend/src/talkims/platform/config.py` | both | Environment settings and validation |
 | `apps/web/` | web | React + Vite mobile-first client (`livekit-client`) |
 | `deploy/docker-compose.yml` | — | api, agent-worker and web containers (LiveKit is Cloud) |
@@ -61,12 +64,37 @@ cd apps/web && npm install && VITE_HTTPS=1 npm run dev
 ## Tests
 
 ```bash
-cd backend && uv run pytest -q && uv run ruff check src tests
+cd backend && uv run pytest -q && uv run ruff check src tests migrations
 ```
+
+Identity tests use a throwaway database on local PostgreSQL and are skipped if it isn't reachable.
 
 ```bash
 cd apps/web && npm run build && npm run lint
 ```
+
+## Identity: employee sign-in
+
+Pick your name, enter a 6-digit PIN on the keypad. Voice sessions still run as guests; linking them to sign-in is the next step.
+
+```bash
+cd backend && uv run python -m talkims.identity.seed
+```
+
+This creates this worktree's own database (`TALKIMS_DATABASE_NAME`, default named after the checkout, on local PostgreSQL), migrates it, and seeds the fictional **Acme Infra Pvt Ltd**. Demo PINs: Priya Nair (admin) `481537`, Ravi Kumar `602948`, Meera Iyer `735160`, Sanjay Patel `518273`. Kavita Rao is inactive.
+
+- **API** (`/api/identity`): `GET /employees`, `POST /login`, `POST /refresh`, `GET /me`, `POST /logout`, `POST /employees/{id}/pin` (needs `identity.pin.reset`).
+- **Security basics:** PINs hashed with Argon2id; 5 wrong PINs lock the employee for 15 minutes; tokens stored only as SHA-256 hashes; access token 15 min, session 12 h; signing in on a device signs out the previous employee there. Permissions per role live in `identity/service.py` and are checked in backend code.
+- **For the voice worker (next step):** `/api/voice/session` will pass the session's access token in the agent dispatch metadata; the worker calls `GET /api/identity/me` with it to get the employee, organisation, site, roles and permissions.
+
+## Voices: recognising who is speaking
+
+The **Voices** tab enrols voice samples per employee (record, play back, delete, tag the language) and has a **Who is this?** test that ranks everyone by similarity, with adjustable threshold and gap. During a call the agent compares the caller's voice with the enrolled samples and, on a clear match, greets them by name; the Talk tab shows "Recognised: name (score)". This is familiarity, not sign-in: a match never unlocks anything, and an unclear match means no name.
+
+- Model: WeSpeaker ResNet34 via sherpa-onnx, on the CPU. The 26 MB model downloads to `backend/models/` on first use (the Docker image includes it).
+- Samples (audio + voiceprint) live in this worktree's database; the agent asks the api (`/api/voices/identify`) and never touches the database.
+- Every call is stored line by line in `conversation_lines` (caller and agent, with the recognised employee); `GET /api/conversations` returns the latest calls.
+- Tested on macOS synthetic voices, including English to Hinglish and Hindi to English (about 0.8 for the right person, at most 0.32 for others). Real voices need testing in the Voices tab.
 
 ## Barge-in testing
 
@@ -75,8 +103,8 @@ probe described below.
 
 | Case | Tool |
 |---|---|
-| Hard interruption, Hindi interruption, correction ("nahi, mera matlab..."), greeting interruption, long-response interruption, backchannels ("hmm", "haan"), background speech | **LiveKit audio simulations**, [backend/simulations/bargein.yaml](backend/simulations/bargein.yaml) |
-| Stop button, loudspeaker echo, phones | Manual, in the web app with `?bargein=1`, or in the Agent Console in the LiveKit Cloud dashboard |
+| Hard interruption, Hindi interruption, correction ("nahi, mera matlab..."), long-response interruption, backchannels ("hmm", "haan"), background speech | **LiveKit audio simulations**, [backend/simulations/bargein.yaml](backend/simulations/bargein.yaml) |
+| Greeting interruption (the simulator waits for the greeting to end), Stop button, loudspeaker echo, phones | Manual, in the web app with `?bargein=1`, or in the Agent Console in the LiveKit Cloud dashboard |
 | Job acceptance, Stop handler, probe logic | `pytest` ([backend/tests/test_bargein.py](backend/tests/test_bargein.py)) |
 
 **Simulations**
@@ -106,6 +134,17 @@ Set `TALKIMS_BARGEIN_DIAGNOSTICS=true` for the worker and open the web app with 
 | T5 | Audible silence in the browser | Loudness of the decoded agent track (`bargeinMeter.ts`) |
 
 Worker and browser times are joined on the system clock, so run both on one machine or on NTP-synced devices. Tune the behaviour with `TALKIMS_INTERRUPT_MODE` (`vad` or `adaptive`), `TALKIMS_INTERRUPT_MIN_SPEECH_SECONDS`, `TALKIMS_INTERRUPT_MIN_WORDS`, `TALKIMS_FALSE_INTERRUPTION_TIMEOUT_SECONDS` and `TALKIMS_AEC_WARMUP_SECONDS`.
+
+**Interruption mode**
+
+The default is `TALKIMS_INTERRUPT_MODE=adaptive`, LiveKit's adaptive interruption model. It ignores backchannels ("hmm", "haan") and accepts clear interruptions about 50 ms sooner than VAD mode. It runs on LiveKit Cloud:
+
+- An agent deployed to LiveKit Cloud uses it for free.
+- A local or self-hosted worker draws on the project's allowance. On the free Build plan that allowance is a hard cap, about 45 checks a minute, and the agent makes one check every 100 ms while the caller talks over it.
+
+When the model is unavailable or over quota, the SDK logs `falling back to VAD-based interruption` and the session continues in VAD mode. VAD mode cannot tell "hmm" from a real interruption, so the agent instructions tell it to continue its answer, not restart it, after an acknowledgement.
+
+Agent audio after an interruption: the worker discards its queued audio within one frame of pausing. Any audio the caller still hears after that is network and client buffering, not worker queueing.
 
 ## Security notes (P1)
 
