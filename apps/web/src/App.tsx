@@ -39,10 +39,26 @@ export default function App() {
   const [needsCode, setNeedsCode] = useState(false)
   const [accessCode, setAccessCode] = useState(() => sessionStorage.getItem('talkims.code') ?? '')
   const sessionRef = useRef<VoiceSession | null>(null)
-  const listEndRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLElement>(null)
+  // Follow new lines only while the user is at the bottom; scrolling up to read stops it.
+  const followRef = useRef(true)
+  const [atBottom, setAtBottom] = useState(true)
+
+  function toBottom() {
+    const el = listRef.current
+    if (el) el.scrollTop = el.scrollHeight
+  }
+
+  function onListScroll() {
+    const el = listRef.current
+    if (!el) return
+    const near = el.scrollHeight - el.scrollTop - el.clientHeight < 40
+    followRef.current = near
+    setAtBottom(near)
+  }
 
   useEffect(() => {
-    listEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+    if (followRef.current) toBottom()
   }, [items])
 
   useEffect(() => () => void sessionRef.current?.end(), [])
@@ -55,6 +71,8 @@ export default function App() {
   async function start() {
     setError(null)
     setItems([])
+    followRef.current = true
+    setAtBottom(true)
     setSpeaker(null)
     const session = new VoiceSession({
       onPhase: (p, detail) => {
@@ -132,7 +150,12 @@ export default function App() {
         </section>
       )}
 
-      <section className="transcript" aria-label="Conversation transcript">
+      <section
+        className="transcript"
+        aria-label="Conversation transcript"
+        ref={listRef}
+        onScroll={onListScroll}
+      >
         {items.length === 0 && (
           <p className="empty">
             {active ? 'Say something…' : 'Press Start and allow the microphone.'}
@@ -144,7 +167,11 @@ export default function App() {
             <span>{it.text}</span>
           </div>
         ))}
-        <div ref={listEndRef} />
+        {!atBottom && (
+          <button className="jump" onClick={toBottom}>
+            ↓ Latest
+          </button>
+        )}
       </section>
 
       <footer className="controls">

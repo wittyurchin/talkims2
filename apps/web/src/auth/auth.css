@@ -1,6 +1,8 @@
 /* Employee sign-in. Scoped to .auth-* classes. */
 .auth-shell { display: flex; flex-direction: column; min-height: 100dvh; }
-.auth-app { display: flex; flex-direction: column; flex: 1; }
+.auth-app { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+/* On the Talk tab the page is one screen tall, so the transcript scrolls instead of the page. */
+.auth-shell:has(> .auth-app:not([hidden])) { height: 100dvh; }
 .auth-app[hidden] { display: none; }
 .auth-shell .app { min-height: 0; flex: 1; width: 100%; }
 
