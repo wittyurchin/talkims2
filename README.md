@@ -87,6 +87,14 @@ This creates this worktree's own database (`TALKIMS_DATABASE_NAME`, default name
 - **Security basics:** PINs hashed with Argon2id; 5 wrong PINs lock the employee for 15 minutes; tokens stored only as SHA-256 hashes; access token 15 min, session 12 h; signing in on a device signs out the previous employee there. Permissions per role live in `identity/service.py` and are checked in backend code.
 - **For the voice worker (next step):** `/api/voice/session` will pass the session's access token in the agent dispatch metadata; the worker calls `GET /api/identity/me` with it to get the employee, organisation, site, roles and permissions.
 
+## Voices: recognising who is speaking
+
+The **Voices** tab enrols voice samples per employee (record, play back, delete, tag the language) and has a **Who is this?** test that ranks everyone by similarity, with adjustable threshold and gap. During a call the agent compares the caller's voice with the enrolled samples and, on a clear match, greets them by name; the Talk tab shows "Recognised: name (score)". This is familiarity, not sign-in: a match never unlocks anything, and an unclear match means no name.
+
+- Model: WeSpeaker ResNet34 via sherpa-onnx, on the CPU. The 26 MB model downloads to `backend/models/` on first use (the Docker image includes it).
+- Samples (audio + voiceprint) live in this worktree's database; the agent asks the api (`/api/voices/identify`) and never touches the database.
+- Tested on macOS synthetic voices, including English to Hinglish and Hindi to English (about 0.8 for the right person, at most 0.32 for others). Real voices need testing in the Voices tab.
+
 ## Barge-in testing
 
 Interruption is tested with LiveKit's own tooling. The only custom code is the timing

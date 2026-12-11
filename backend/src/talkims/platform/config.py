@@ -113,6 +113,9 @@ class WorkerSettings(LiveKitSettings):
 
     talkims_log_level: str = "INFO"
 
+    # The api, for voice recognition (/api/voices/identify). The worker never sees the DB.
+    talkims_api_url: str = "http://localhost:8000"
+
     @model_validator(mode="after")
     def _provider_credentials_present(self) -> WorkerSettings:
         missing: list[str] = []

@@ -1,8 +1,24 @@
-"""The primary TalkIMS voice agent (P1: conversation only, no business tools)."""
+"""The primary TalkIMS voice agent: conversation, and greeting familiar voices by name.
+
+Voice recognition is familiarity, not sign-in: a second stream of the caller's microphone
+goes to the api's /api/voices/identify, and a confident match is told to the LLM.
+"""
 
 from __future__ import annotations
 
-from livekit.agents import Agent
+import asyncio
+import json
+import logging
+
+import aiohttp
+from livekit import rtc
+from livekit.agents import Agent, get_job_context, llm
+
+from talkims.platform.config import get_worker_settings
+
+logger = logging.getLogger("talkims.voice")
+RATE = 16000
+KEEP_SECONDS = 6  # of the caller's audio, for recognising their voice
 
 PRIMARY_INSTRUCTIONS = """\
 You are TalkIMS, a voice assistant for employees of an organisation. You are speaking, \
@@ -14,9 +30,12 @@ and Hinglish. When you use Hindi words, write them in Devanagari script (for exa
 "आपकी छुट्टी"), never in romanised Hindi, because the voice engine pronounces Devanagari \
 correctly. Write numbers as digits.
 
+Who you are talking to: voice recognition may add a note saying who is speaking. Then \
+address them by name naturally, like a colleague who recognises a familiar voice. Without \
+such a note you don't know who they are: never guess a name. Recognition is not \
+verification, so it never unlocks anything.
+
 Current limits, which you must state honestly if asked:
-- The person is NOT signed in. You do not know who they are, and you must not guess or \
-accept a claimed identity.
 - You cannot yet check stock, leave, invoices or any business data, and you cannot \
 perform actions. Say these features are coming soon. Never invent business data.
 
@@ -29,16 +48,80 @@ If they say only an acknowledgement after you finished, do not repeat your answe
 with at most a few words, or stay brief and ask if they need anything else.
 """
 
-GREETING = (
-    "Hello, this is TalkIMS. I can hear you now. You're not signed in yet, "
-    "so business features aren't available, but we can talk. How can I help?"
-)
+GREETING = "Hello, this is TalkIMS. How can I help?"
 
 
 class PrimaryAgent(Agent):
     def __init__(self) -> None:
         super().__init__(instructions=PRIMARY_INSTRUCTIONS)
+        self._audio = bytearray()  # the caller's last few seconds, 16 kHz PCM16
+        self._speaker: dict | None = None
+        self._listener: asyncio.Task | None = None
 
     async def on_enter(self) -> None:
+        self._listener = asyncio.create_task(self._listen())
         # A fixed greeting (no LLM call) proves the TTS path immediately on join.
         self.session.say(GREETING, allow_interruptions=True)
+
+    async def _listen(self) -> None:
+        """Keep the caller's recent audio, beside (not instead of) speech-to-text."""
+        room = get_job_context().room
+        caller = next(
+            (
+                p
+                for p in room.remote_participants.values()
+                if p.kind == rtc.ParticipantKind.PARTICIPANT_KIND_STANDARD
+            ),
+            None,
+        )
+        if caller is None:  # e.g. a LiveKit simulation: nothing to recognise
+            return
+        stream = rtc.AudioStream.from_participant(
+            participant=caller,
+            track_source=rtc.TrackSource.SOURCE_MICROPHONE,
+            sample_rate=RATE,
+            num_channels=1,
+        )
+        async for event in stream:
+            self._audio += bytes(event.frame.data)
+            del self._audio[: -KEEP_SECONDS * RATE * 2]
+
+    async def on_user_turn_completed(
+        self, turn_ctx: llm.ChatContext, new_message: llm.ChatMessage
+    ) -> None:
+        if self._speaker is not None or len(self._audio) < RATE * 2:
+            return
+        match = await self._identify(bytes(self._audio))
+        if match is None:
+            return
+        self._speaker = match
+        note = (
+            f"Voice recognition: the person speaking sounds like {match['name']}"
+            + (f", {match['role']}" if match["role"] else "")
+            + (f" at {match['site']}" if match["site"] else "")
+            + f", {match['organisation']}. Greet them by name in this reply."
+        )
+        turn_ctx.add_message(role="system", content=note)
+        await self.update_instructions(f"{PRIMARY_INSTRUCTIONS}\n{note}")
+        room = get_job_context().room
+        await room.local_participant.set_attributes(
+            {"talkims.speaker": json.dumps({"name": match["name"], "score": match["score"]})}
+        )
+
+    async def _identify(self, pcm: bytes) -> dict | None:
+        url = f"{get_worker_settings().talkims_api_url}/api/voices/identify"
+        try:
+            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=3)) as http:
+                async with http.post(url, data=pcm) as r:
+                    result = await r.json() if r.status == 200 else {}
+        except (aiohttp.ClientError, TimeoutError):
+            logger.warning("voice recognition unavailable at %s", url)
+            return None
+        top = (result.get("ranking") or [{}])[0]
+        logger.info(
+            "voice: best %s %.2f, match=%s",
+            top.get("name"),
+            top.get("score", 0),
+            bool(result.get("match")),
+        )
+        return result.get("match")

@@ -37,3 +37,4 @@
 .auth-key { height: 64px; border-radius: 50%; border: 1px solid #d5d8de; background: #fff; font-size: 1.5rem; touch-action: manipulation; }
 .auth-key.aux { border-color: transparent; background: transparent; font-size: 0.95rem; }
 .auth-key:disabled { opacity: 0.35; }
+.auth-bar-btn.selected { background: #1f5eff; color: #fff; border-color: #1f5eff; }

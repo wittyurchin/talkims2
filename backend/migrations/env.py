@@ -4,6 +4,7 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 import talkims.identity.models  # noqa: F401  (registers tables on Base.metadata)
+import talkims.voiceid  # noqa: F401
 from talkims.platform.database import Base, database_url
 
 config = context.config

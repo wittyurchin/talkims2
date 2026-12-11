@@ -11,3 +11,6 @@ wheels/
 
 # local measurement artefacts
 .cache/
+
+# Downloaded speaker-recognition model (see talkims/voiceid.py)
+models/

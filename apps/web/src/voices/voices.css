@@ -1,0 +1,25 @@
+/* Voices tab. Reuses .btn, .error, .row from index.css. */
+.voices { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 640px; margin: 0 auto; padding: 12px 16px; }
+.voices h2 { font-size: 1.05rem; margin: 0; }
+.voices .card { background: #fff; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.voices .hint { color: #6b7080; font-size: 0.85rem; margin: 0; }
+.voices .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.voices .btn { min-height: 44px; }
+.voices .link { background: none; border: 0; color: #a31515; font-size: 0.85rem; }
+.voices .lang select, .voices .add-person input, .voices .add-person select {
+  min-height: 40px; border-radius: 8px; border: 1px solid #c9ccd3; padding: 0 8px; font-size: 0.95rem; background: #fff;
+}
+.voices .verdict { font-weight: 600; margin: 0; color: #8a5a00; }
+.voices .verdict.ok { color: #11632b; }
+.voices .result { display: flex; flex-direction: column; gap: 6px; }
+.voices .score { display: grid; grid-template-columns: 8rem 1fr 3rem; align-items: center; gap: 4px 8px; }
+.voices .score .hint { grid-column: 1 / -1; font-size: 0.75rem; margin-top: -4px; }
+.voices .bar { height: 10px; background: #eef0f3; border-radius: 5px; overflow: hidden; }
+.voices .bar span { display: block; height: 100%; background: #1f5eff; }
+.voices .score-value { font-variant-numeric: tabular-nums; text-align: right; }
+.voices .sliders { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.85rem; }
+.voices .sliders label { display: flex; flex-direction: column; flex: 1; min-width: 140px; }
+.voices .person { border-top: 1px solid #eef0f3; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.voices .sample { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.voices .sample audio { height: 32px; max-width: 220px; }
+.voices .add-person { display: flex; flex-direction: column; gap: 8px; }

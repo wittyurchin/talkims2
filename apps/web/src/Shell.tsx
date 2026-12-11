@@ -1,58 +1,70 @@
 import { type ReactNode, useEffect, useState } from 'react'
-import './auth.css'
-import { ApiError, current, type Employee, employees, type Identity, login, logout } from './identityApi'
-import { PinKeypad } from './PinKeypad'
+import './auth/auth.css'
+import {
+  ApiError,
+  current,
+  type Employee,
+  employees,
+  type Identity,
+  login,
+  logout,
+} from './auth/identityApi'
+import { PinKeypad } from './auth/PinKeypad'
+import { VoicesTab } from './voices/VoicesTab'
 
-// Employee sign-in around the voice app. The voice app stays mounted (just hidden while the
-// login screen shows) and still runs as a guest: linking voice to sign-in comes next.
-export function AuthShell({ children }: { children: ReactNode }) {
-  const [me, setMe] = useState<Identity | null | undefined>(undefined) // undefined: loading
-  const [showLogin, setShowLogin] = useState(true)
+type Tab = 'talk' | 'voices' | 'sign-in'
+
+// Tabs around the voice app. Talk (the agent) never waits for sign-in; Voices enrols and
+// tests voice samples; sign-in is optional. Talk stays mounted while another tab shows,
+// so switching tabs never cuts off a call.
+export function Shell({ children }: { children: ReactNode }) {
+  const [tab, setTab] = useState<Tab>('talk')
+  const [me, setMe] = useState<Identity | null>(null)
 
   useEffect(() => {
     current().then(setMe, () => setMe(null))
   }, [])
 
-  const signOut = async (thenLogin: boolean) => {
-    await logout()
-    setMe(null)
-    setShowLogin(thenLogin)
-  }
-  const loginOpen = me === null && showLogin
-
   return (
     <div className="auth-shell">
-      <div className="auth-bar">
+      <nav className="auth-bar">
+        <span className="auth-actions" role="tablist">
+          {(['talk', 'voices'] as const).map((t) => (
+            <button
+              key={t}
+              role="tab"
+              aria-selected={tab === t}
+              className={`auth-bar-btn ${tab === t ? 'selected' : ''}`}
+              onClick={() => setTab(t)}
+            >
+              {t === 'talk' ? 'Talk' : 'Voices'}
+            </button>
+          ))}
+        </span>
         {me ? (
-          <>
-            <span>
-              <strong>Signed in as {me.name}</strong>
-              <span className="auth-muted auth-sub">
-                {[me.roles.join(', '), me.site, me.organisation].filter(Boolean).join(' · ')}
-              </span>
-            </span>
-            <span className="auth-actions">
-              <button className="auth-bar-btn" onClick={() => void signOut(true)}>
-                Switch user
-              </button>
-              <button className="auth-bar-btn danger" onClick={() => void signOut(false)}>
-                Sign out
-              </button>
-            </span>
-          </>
+          <span className="auth-actions">
+            <span className="auth-muted">{me.name}</span>
+            <button className="auth-link" onClick={() => void logout().then(() => setMe(null))}>
+              Sign out
+            </button>
+          </span>
         ) : (
-          <>
-            <span className="auth-muted">{me === undefined ? 'Checking sign-in…' : 'Not signed in'}</span>
-            {me === null && !showLogin && (
-              <button className="auth-bar-btn" onClick={() => setShowLogin(true)}>
-                Sign in
-              </button>
-            )}
-          </>
+          <button className="auth-link" onClick={() => setTab('sign-in')}>
+            Sign in
+          </button>
         )}
-      </div>
-      {loginOpen && <LoginScreen onSignedIn={setMe} onGuest={() => setShowLogin(false)} />}
-      <div className="auth-app" hidden={loginOpen}>
+      </nav>
+      {tab === 'voices' && <VoicesTab />}
+      {tab === 'sign-in' && (
+        <LoginScreen
+          onSignedIn={(i) => {
+            setMe(i)
+            setTab('talk')
+          }}
+          onGuest={() => setTab('talk')}
+        />
+      )}
+      <div className="auth-app" hidden={tab !== 'talk'}>
         {children}
       </div>
     </div>
@@ -101,7 +113,7 @@ function LoginScreen({ onSignedIn, onGuest }: { onSignedIn(i: Identity): void; o
           className="auth-link"
           onClick={() => (who ? (setWho(null), setError(null), setLocked(false)) : onGuest())}
         >
-          {who ? 'Not you?' : 'Continue as guest'}
+          {who ? 'Not you?' : 'Cancel'}
         </button>
       </div>
       {error && (

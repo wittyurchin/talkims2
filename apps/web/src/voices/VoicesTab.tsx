@@ -1,0 +1,327 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { type Recording, startRecording } from './recorder'
+import './voices.css'
+
+interface Sample {
+  id: string
+  language: string
+  seconds: number
+}
+interface Person {
+  id: string
+  name: string
+  code: string
+  role: string | null
+  site: string | null
+  samples: Sample[]
+}
+interface Option {
+  id: string
+  name: string
+}
+interface Overview {
+  people: Person[]
+  roles: Option[]
+  sites: Option[]
+  threshold: number
+  gap: number
+}
+interface Score {
+  employee_id: string
+  name: string
+  score: number
+  sample_language: string
+}
+
+const LANGUAGES = ['English', 'Hindi', 'Hinglish', 'Gujarati', 'Marathi', 'Tamil', 'Telugu', 'Bengali', 'Other']
+
+async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  const r = await fetch(`/api/voices${path}`, init)
+  const body = r.status === 204 ? undefined : await r.json().catch(() => ({}))
+  if (!r.ok) throw new Error(body?.detail ?? `Request failed (${r.status})`)
+  return body as T
+}
+
+const sendAudio = (path: string, pcm: ArrayBuffer) =>
+  api<unknown>(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/octet-stream' },
+    body: pcm,
+  })
+
+/** Same rule the agent uses: clear winner above the threshold, otherwise no name. */
+function decide(ranking: Score[], threshold: number, gap: number): Score | null {
+  const [top, next] = ranking
+  if (!top || top.score < threshold) return null
+  if (next && top.score - next.score < gap) return null
+  return top
+}
+
+/** Record / Stop button with a running timer. Only one recording at a time. */
+function RecordButton({
+  label,
+  onAudio,
+  onError,
+}: {
+  label: string
+  onAudio(pcm: ArrayBuffer): Promise<void>
+  onError(message: string): void
+}) {
+  const [rec, setRec] = useState<Recording | null>(null)
+  const [seconds, setSeconds] = useState(0)
+  const [busy, setBusy] = useState(false)
+  const timer = useRef<number>(0)
+
+  async function toggle() {
+    if (!rec) {
+      let r: Recording
+      try {
+        r = await startRecording()
+      } catch (e) {
+        onError(`Microphone unavailable: ${e instanceof Error ? e.message : e}`)
+        return
+      }
+      setRec(r)
+      timer.current = window.setInterval(() => setSeconds(r.seconds()), 200)
+      return
+    }
+    window.clearInterval(timer.current)
+    setRec(null)
+    setBusy(true)
+    try {
+      await onAudio(await rec.stop())
+    } finally {
+      setBusy(false)
+      setSeconds(0)
+    }
+  }
+
+  return (
+    <button className={`btn ${rec ? 'danger' : ''}`} disabled={busy} onClick={() => void toggle()}>
+      {busy ? 'Working…' : rec ? `Stop (${seconds.toFixed(1)} s)` : label}
+    </button>
+  )
+}
+
+export function VoicesTab() {
+  const [data, setData] = useState<Overview | null>(null)
+  const [language, setLanguage] = useState('English')
+  const [error, setError] = useState<string | null>(null)
+  const [ranking, setRanking] = useState<Score[] | null>(null)
+  const [heard, setHeard] = useState(0)
+  // Slider values; null until moved, meaning the agent's own setting.
+  const [thresholdSet, setThreshold] = useState<number | null>(null)
+  const [gapSet, setGap] = useState<number | null>(null)
+  const [adding, setAdding] = useState(false)
+
+  const load = useCallback(async () => {
+    try {
+      setData(await api<Overview>(''))
+    } catch (e) {
+      setError(String(e instanceof Error ? e.message : e))
+    }
+  }, [])
+
+  useEffect(() => {
+    api<Overview>('').then(setData, (e) => setError(e instanceof Error ? e.message : String(e)))
+  }, [])
+
+  const threshold = thresholdSet ?? data?.threshold ?? 0.5
+  const gap = gapSet ?? data?.gap ?? 0.08
+
+  const guard = (fn: () => Promise<void>) => async () => {
+    setError(null)
+    try {
+      await fn()
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e))
+    }
+  }
+
+  const match = ranking && decide(ranking, threshold, gap)
+
+  return (
+    <div className="voices">
+      {error && (
+        <div className="error" role="alert">
+          {error}
+        </div>
+      )}
+
+      <section className="card">
+        <h2>Who is this?</h2>
+        <p className="hint">Record a few seconds of anyone speaking, in any language.</p>
+        <RecordButton
+          label="Record a test"
+          onError={setError}
+          onAudio={(pcm) =>
+            guard(async () => {
+              const r = (await sendAudio('/identify', pcm)) as { ranking: Score[]; seconds: number }
+              setRanking(r.ranking)
+              setHeard(r.seconds)
+            })()
+          }
+        />
+        {ranking && (
+          <div className="result">
+            <p className={`verdict ${match ? 'ok' : ''}`}>
+              {match ? `Recognised: ${match.name}` : 'Not sure: the agent would not use a name'}
+              <span className="hint"> · {heard} s of speech</span>
+            </p>
+            {ranking.length === 0 && <p className="hint">Nobody has voice samples yet.</p>}
+            {ranking.map((s) => (
+              <div key={s.employee_id} className="score">
+                <span className="score-name">{s.name}</span>
+                <span className="bar">
+                  <span style={{ width: `${Math.max(0, s.score) * 100}%` }} />
+                </span>
+                <span className="score-value">{s.score.toFixed(2)}</span>
+                <span className="hint">best sample: {s.sample_language}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="sliders">
+          <label>
+            Threshold {threshold.toFixed(2)}
+            <input type="range" min={0} max={1} step={0.01} value={threshold}
+              onChange={(e) => setThreshold(Number(e.target.value))} />
+          </label>
+          <label>
+            Gap to next {gap.toFixed(2)}
+            <input type="range" min={0} max={0.5} step={0.01} value={gap}
+              onChange={(e) => setGap(Number(e.target.value))} />
+          </label>
+        </div>
+        <p className="hint">
+          Sliders only change this test. The agent uses {data?.threshold} and {data?.gap}.
+        </p>
+      </section>
+
+      <section className="card">
+        <div className="row-between">
+          <h2>People and voice samples</h2>
+          <label className="lang">
+            Sample language{' '}
+            <select value={language} onChange={(e) => setLanguage(e.target.value)}>
+              {LANGUAGES.map((l) => (
+                <option key={l}>{l}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <p className="hint">Speak naturally for 5 to 10 seconds per sample. Add several, in different languages.</p>
+        {data?.people.map((p) => (
+          <div key={p.id} className="person">
+            <div className="row-between">
+              <span>
+                <strong>{p.name}</strong>
+                <span className="hint"> · {[p.code, p.role, p.site].filter(Boolean).join(' · ')}</span>
+              </span>
+              <RecordButton
+                label="Record sample"
+                onError={setError}
+                onAudio={(pcm) =>
+                  guard(async () => {
+                    await sendAudio(`/people/${p.id}/samples?language=${encodeURIComponent(language)}`, pcm)
+                    await load()
+                  })()
+                }
+              />
+            </div>
+            {p.samples.length === 0 && <p className="hint">No samples yet.</p>}
+            {p.samples.map((s) => (
+              <div key={s.id} className="sample">
+                <span className="hint">
+                  {s.language} · {s.seconds} s
+                </span>
+                <audio controls preload="none" src={`/api/voices/samples/${s.id}/audio`} />
+                <button
+                  className="link"
+                  onClick={guard(async () => {
+                    await api(`/samples/${s.id}`, { method: 'DELETE' })
+                    await load()
+                  })}
+                >
+                  Delete
+                </button>
+              </div>
+            ))}
+          </div>
+        ))}
+        {adding ? (
+          <AddPerson
+            data={data}
+            onDone={async (added) => {
+              setAdding(false)
+              if (added) await load()
+            }}
+            onError={setError}
+          />
+        ) : (
+          <button className="btn" onClick={() => setAdding(true)}>
+            Add person
+          </button>
+        )}
+      </section>
+    </div>
+  )
+}
+
+function AddPerson({
+  data,
+  onDone,
+  onError,
+}: {
+  data: Overview | null
+  onDone(added: boolean): Promise<void>
+  onError(message: string): void
+}) {
+  const [name, setName] = useState('')
+  const [roleId, setRoleId] = useState('')
+  const [siteId, setSiteId] = useState('')
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault()
+    try {
+      await api('/people', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, role_id: roleId || null, site_id: siteId || null }),
+      })
+      await onDone(true)
+    } catch (err) {
+      onError(err instanceof Error ? err.message : String(err))
+    }
+  }
+
+  return (
+    <form className="add-person" onSubmit={submit}>
+      <input placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} required />
+      <select value={roleId} onChange={(e) => setRoleId(e.target.value)}>
+        <option value="">Role (optional)</option>
+        {data?.roles.map((r) => (
+          <option key={r.id} value={r.id}>
+            {r.name}
+          </option>
+        ))}
+      </select>
+      <select value={siteId} onChange={(e) => setSiteId(e.target.value)}>
+        <option value="">Site (optional)</option>
+        {data?.sites.map((s) => (
+          <option key={s.id} value={s.id}>
+            {s.name}
+          </option>
+        ))}
+      </select>
+      <div className="row">
+        <button className="btn primary" type="submit" disabled={!name.trim()}>
+          Add
+        </button>
+        <button className="btn" type="button" onClick={() => void onDone(false)}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  )
+}

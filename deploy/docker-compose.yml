@@ -61,6 +61,8 @@ services:
   agent-worker:
     build: ../backend
     env_file: ../.env
+    environment:
+      TALKIMS_API_URL: http://api:8000 # voice recognition
     command: ["python", "-m", "talkims.agent_worker", "start"]
     restart: unless-stopped
     # Outbound only: connects to LiveKit Cloud and the speech/LLM providers.

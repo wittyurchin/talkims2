@@ -16,7 +16,7 @@
       "runtimeExecutable": "/bin/sh",
       "runtimeArgs": [
         "-c",
-        "TALKIMS_AGENT_NAME=talkims-agent-$(basename \"$PWD\") exec uv run --directory backend python -m talkims.agent_worker dev"
+        "TALKIMS_API_URL=http://localhost:$(cat .run/api-port 2>/dev/null || echo 8000) TALKIMS_AGENT_NAME=talkims-agent-$(basename \"$PWD\") exec uv run --directory backend python -m talkims.agent_worker dev"
       ],
       "port": 8081,
       "autoPort": true
