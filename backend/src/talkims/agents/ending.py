@@ -3,8 +3,8 @@
 - Saying goodbye (in any language or slang) is understood by the LLM, which then calls
   LiveKit's built-in end_call tool. Nothing here lists phrases.
 - Silence uses LiveKit's own "away" state (no one has spoken for SILENCE_SECONDS): the
-  first time the agent checks in, the second time in a row it says goodbye and hangs up.
-  Any speech in between starts over.
+  agent checks in, and if the caller stays silent for another SILENCE_SECONDS it says
+  goodbye and hangs up. Any speech in between starts over.
 """
 
 from __future__ import annotations
@@ -48,30 +48,37 @@ def end_call_tool() -> EndCallTool:
 
 
 class SilenceWatch:
-    """Check in after the first silence; hang up after a second one in a row."""
+    """Check in after a silence; if it continues, say goodbye and hang up.
+
+    LiveKit marks the caller "away" after SILENCE_SECONDS of mutual silence, but it only
+    leaves "away" when the caller makes a sound: the agent speaking does not restart its
+    timer. So after the check-in this waits SILENCE_SECONDS itself.
+    """
 
     def __init__(self, session: AgentSession) -> None:
         self._session = session
-        self._checked_in = False
         self._task: asyncio.Task[None] | None = None
         session.on("user_state_changed", self._on_user_state)
 
     def _on_user_state(self, ev: UserStateChangedEvent) -> None:
-        if ev.new_state == "speaking":
-            self._checked_in = False  # they're back: start over
+        if ev.new_state == "speaking" and self._task is not None:
+            self._task.cancel()  # they're back: a later silence starts over
+            self._task = None
         elif ev.new_state == "away" and (self._task is None or self._task.done()):
             self._task = asyncio.create_task(self._on_silence())
 
     async def _on_silence(self) -> None:
-        if not self._checked_in:
-            logger.info("caller silent for %.0f s: checking in", SILENCE_SECONDS)
-            self._checked_in = True
-            self._session.generate_reply(instructions=CHECK_IN, allow_interruptions=True)
+        logger.info("caller silent for %.0f s: checking in", SILENCE_SECONDS)
+        check_in = self._session.generate_reply(instructions=CHECK_IN, allow_interruptions=True)
+        await check_in
+        if check_in.interrupted:
+            return
+        await asyncio.sleep(SILENCE_SECONDS)
+        if self._session.user_state != "away":
             return
         logger.info("caller still silent: ending the call")
-        handle = self._session.generate_reply(instructions=GOODBYE, allow_interruptions=True)
-        await handle
-        if handle.interrupted:  # they spoke during the goodbye: keep going
-            self._checked_in = False
+        goodbye = self._session.generate_reply(instructions=GOODBYE, allow_interruptions=True)
+        await goodbye
+        if goodbye.interrupted:  # they spoke during the goodbye: keep going
             return
         self._session.shutdown()
