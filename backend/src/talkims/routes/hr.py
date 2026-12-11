@@ -8,6 +8,7 @@ request is only ever "Submitted", for a person to approve.
 import re
 import uuid
 from datetime import date
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -19,6 +20,7 @@ from talkims.models.hr import LeaveBalance, LeaveRequest
 from talkims.platform.database import get_db
 
 router = APIRouter(prefix="/api/hr/leave", tags=["hr"])
+INDIA = ZoneInfo("Asia/Kolkata")  # the employees' dates
 
 
 @router.get("/balances")
@@ -73,7 +75,7 @@ def _out(r: LeaveRequest) -> dict:
         "working_days": r.days,
         "reason": r.reason,
         "status": r.status,
-        "applied_on": r.created_at.date(),
+        "applied_on": r.created_at.astimezone(INDIA).date(),
     }
 
 

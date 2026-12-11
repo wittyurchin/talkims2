@@ -5,7 +5,7 @@ and the agents' tools call a real api server on a throwaway database.
 """
 
 import asyncio
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from unittest import mock
 from zoneinfo import ZoneInfo
 
@@ -62,6 +62,20 @@ def test_leave_request_is_saved_and_found(client):  # noqa: F811
     backwards = body | {"start_date": "2026-12-21", "end_date": "2026-12-18"}
     assert client.post("/api/hr/leave/requests", json=backwards).status_code == 422
     assert client.post("/api/hr/leave/requests", json=body | {"leave_type": "x"}).status_code == 404
+
+
+def test_applied_on_is_the_date_in_india(client, monkeypatch):  # noqa: F811
+    from talkims.models.hr import LeaveRequest
+
+    late_evening_utc = datetime(2026, 12, 11, 19, 0, tzinfo=UTC)  # 00:30 on the 12th in India
+    created_at = LeaveRequest.__table__.c.created_at.default
+    monkeypatch.setattr(created_at, "arg", lambda ctx: late_evening_utc)
+    ravi = client.ids["ACM-002"]
+    body = {"employee_id": ravi, "leave_type": "CL", "start_date": "2026-12-18",
+            "end_date": "2026-12-18", "reason": "Family function"}  # fmt: skip
+    created = client.post("/api/hr/leave/requests", json=body).json()
+    latest = client.get("/api/hr/leave/requests", params={"employee_id": ravi}).json()
+    assert created["applied_on"] == latest[0]["applied_on"] == "2026-12-12"
 
 
 @pytest.mark.skipif(not ENV.get("GOOGLE_API_KEY"), reason="needs GOOGLE_API_KEY in .env")
