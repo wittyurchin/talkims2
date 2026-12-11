@@ -96,7 +96,7 @@ def test_agent_checks_stock_and_raises_a_request(api_url, client, monkeypatch): 
 
     from talkims.agents import primary
     from talkims.agents.providers import build_llm
-    from talkims.inventory import MaterialRequest
+    from talkims.models.inventory import MaterialRequest
     from talkims.platform.config import get_worker_settings
 
     for key in ("GOOGLE_API_KEY", "SARVAM_API_KEY", "TALKIMS_LLM_PROVIDER", "TALKIMS_LLM_MODEL"):
