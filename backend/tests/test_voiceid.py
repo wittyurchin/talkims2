@@ -189,3 +189,14 @@ def test_at_most_five_samples_per_person(client, fake_model):  # noqa: F811
         assert enrol(client, ravi, tone(hz)).status_code == 200
     assert enrol(client, ravi, tone(250)).status_code == 409
     assert client.get("/api/voices").json()["max_samples"] == 5
+
+
+def test_reply_language_follows_the_script():
+    from talkims.agents.primary import reply_language
+
+    assert reply_language("Sure, I can help.", None) == "en-IN"
+    assert reply_language("OK, आपकी छुट्टी 3 दिन है", None) == "hi-IN"
+    assert reply_language("तुमची रजा मंजूर झाली", "mr-IN") == "mr-IN"  # Devanagari, Marathi caller
+    assert reply_language("તમારી રજા મંજૂર છે", "hi-IN") == "gu-IN"
+    assert reply_language("உங்கள் விடுப்பு", None) == "ta-IN"
+    assert reply_language("আপনার ছুটি", None) == "bn-IN"

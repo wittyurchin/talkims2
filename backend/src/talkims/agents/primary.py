@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 
 import aiohttp
 from livekit import rtc
-from livekit.agents import Agent, get_job_context, llm
+from livekit.agents import Agent, get_job_context, llm, stt
 
 from talkims.platform.config import get_worker_settings
 
@@ -21,15 +21,43 @@ logger = logging.getLogger("talkims.voice")
 RATE = 16000
 KEEP_SECONDS = 6  # of the caller's audio, for recognising their voice
 
+# Unicode block of an Indian script -> Sarvam voice language. Devanagari is shared by
+# Hindi and Marathi, so it follows what the caller last spoke (see reply_language).
+SCRIPTS = [
+    (0x0900, 0x097F, "hi-IN"),
+    (0x0980, 0x09FF, "bn-IN"),
+    (0x0A00, 0x0A7F, "pa-IN"),
+    (0x0A80, 0x0AFF, "gu-IN"),
+    (0x0B00, 0x0B7F, "od-IN"),
+    (0x0B80, 0x0BFF, "ta-IN"),
+    (0x0C00, 0x0C7F, "te-IN"),
+    (0x0C80, 0x0CFF, "kn-IN"),
+    (0x0D00, 0x0D7F, "ml-IN"),
+]
+DEVANAGARI_LANGUAGES = {"hi-IN", "mr-IN"}
+
+
+def reply_language(text: str, caller_language: str | None) -> str:
+    """The voice language for a reply, from the script it is written in."""
+    for ch in text:
+        for low, high, language in SCRIPTS:
+            if low <= ord(ch) <= high:
+                if language == "hi-IN" and caller_language in DEVANAGARI_LANGUAGES:
+                    return caller_language
+                return language
+    return "en-IN"
+
+
 PRIMARY_INSTRUCTIONS = """\
 You are TalkIMS, a voice assistant for employees of an organisation. You are speaking, \
 not writing: reply in one to three short sentences, with no markdown, lists, emoji or \
 symbols. Speak naturally and warmly.
 
-Language: reply in the language the employee uses. You understand Indian English, Hindi \
-and Hinglish. When you use Hindi words, write them in Devanagari script (for example \
-"आपकी छुट्टी"), never in romanised Hindi, because the voice engine pronounces Devanagari \
-correctly. Write numbers as digits.
+Language: reply in the language the employee uses. You understand Indian English, Hindi, \
+Hinglish and other Indian languages. Write every Indian language in its own script: Hindi \
+and Marathi in Devanagari (for example "आपकी छुट्टी"), Gujarati in Gujarati script, Tamil \
+in Tamil script, and so on. Never romanise them: the voice engine picks its language from \
+the script. Write numbers as digits.
 
 Who you are talking to: voice recognition may add a note saying who is speaking. Then \
 address them by name naturally, like a colleague who recognises a familiar voice. Without \
@@ -58,6 +86,8 @@ class PrimaryAgent(Agent):
         self._audio = bytearray()  # the caller's last few seconds, 16 kHz PCM16
         self._speaker: dict | None = None
         self._saving: set[asyncio.Task] = set()  # transcript posts in flight
+        self._caller_language: str | None = None  # as detected by speech-to-text
+        self._voice_language: str | None = None
 
     async def on_enter(self) -> None:
         room = get_job_context().room.name
@@ -65,8 +95,34 @@ class PrimaryAgent(Agent):
         # A fixed greeting (no LLM call) proves the TTS path immediately on join.
         self.session.say(GREETING, allow_interruptions=True)
 
-    def stt_node(self, audio, model_settings):
-        return Agent.default.stt_node(self, self._keep_copy(audio), model_settings)
+    async def stt_node(self, audio, model_settings):
+        async for ev in Agent.default.stt_node(self, self._keep_copy(audio), model_settings):
+            if isinstance(ev, stt.SpeechEvent) and ev.type == stt.SpeechEventType.FINAL_TRANSCRIPT:
+                if ev.alternatives and ev.alternatives[0].language:
+                    self._caller_language = str(ev.alternatives[0].language)
+            yield ev
+
+    async def tts_node(self, text, model_settings):
+        """Speak each reply in the language it is written in (Sarvam has no auto mode)."""
+        head: list[str] = []
+        async for chunk in text:  # look at the first few words before speaking
+            head.append(chunk)
+            if sum(map(len, head)) >= 40:
+                break
+        language = reply_language("".join(head), self._caller_language)
+        tts = self.session.tts
+        if language != self._voice_language and hasattr(tts, "update_options"):
+            tts.update_options(target_language_code=language)
+            self._voice_language = language
+
+        async def whole():
+            for chunk in head:
+                yield chunk
+            async for chunk in text:
+                yield chunk
+
+        async for frame in Agent.default.tts_node(self, whole(), model_settings):
+            yield frame
 
     async def _keep_copy(self, audio):
         """Pass the caller's audio on to speech-to-text unchanged, keeping a 16 kHz copy."""

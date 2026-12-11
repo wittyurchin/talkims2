@@ -84,9 +84,12 @@ class WorkerSettings(LiveKitSettings):
     talkims_speech_provider: SpeechProvider = "sarvam"
     sarvam_api_key: SecretStr | None = None
     talkims_stt_model: str = "saaras:v4"
-    talkims_stt_language: str = "en-IN"  # BCP-47, or "auto"
+    # "auto" = Sarvam detects the language of each utterance. Set a BCP-47 code to pin one.
+    talkims_stt_language: str = "auto"
     talkims_stt_mode: str = "codemix"
     talkims_tts_model: str = "bulbul:v4-flash"
+    # Voice language for the greeting; after that each reply switches automatically to the
+    # language it is written in (talkims.agents.primary.reply_language).
     talkims_tts_language: str = "en-IN"
     talkims_tts_speaker: str | None = None  # None → plugin default voice for the model
 
