@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { type Language, LANGUAGES, PASSAGES } from './passages'
 import { type Recording, startRecording } from './recorder'
 import './voices.css'
 
@@ -25,6 +26,7 @@ interface Overview {
   sites: Option[]
   threshold: number
   gap: number
+  max_samples: number
 }
 interface Score {
   employee_id: string
@@ -33,7 +35,6 @@ interface Score {
   sample_language: string
 }
 
-const LANGUAGES = ['English', 'Hindi', 'Hinglish', 'Gujarati', 'Marathi', 'Tamil', 'Telugu', 'Bengali', 'Other']
 
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
   let r: Response
@@ -81,50 +82,156 @@ function wavUrl(pcm: ArrayBuffer): string {
   return URL.createObjectURL(new Blob([header.buffer, pcm], { type: 'audio/wav' }))
 }
 
-/** A new recording: listen back, choose its language (required), then save or discard. */
-function PendingSample({
-  url,
+const TARGET_S = 60 // aim for about a minute of reading
+const LIMIT_S = 85 // the api accepts up to 90 s
+
+type Step =
+  | { kind: 'language' }
+  | { kind: 'record'; language: Language }
+  | { kind: 'review'; language: Language; pcm: ArrayBuffer; url: string; seconds: number }
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+
+/** Add a voice sample: choose the language, read the passage aloud, listen back, save. */
+function EnrolPanel({
+  name,
   onSave,
-  onDiscard,
+  onClose,
+  onError,
 }: {
-  url: string
-  onSave(language: string): Promise<void>
-  onDiscard(): void
+  name: string
+  onSave(language: Language, pcm: ArrayBuffer): Promise<void>
+  onClose(): void
+  onError(message: string): void
 }) {
-  const [language, setLanguage] = useState('')
+  const [step, setStep] = useState<Step>({ kind: 'language' })
+  const [seconds, setSeconds] = useState(0)
   const [saving, setSaving] = useState(false)
+  const [recording, setRecording] = useState(false)
+  const rec = useRef<Recording | null>(null)
+  const timer = useRef(0)
+
+  useEffect(
+    () => () => {
+      window.clearInterval(timer.current)
+      void rec.current?.stop()
+    },
+    [],
+  )
+
+  async function stop(language: Language) {
+    window.clearInterval(timer.current)
+    const r = rec.current
+    rec.current = null
+    setRecording(false)
+    if (!r) return
+    const took = r.seconds()
+    const pcm = await r.stop()
+    setStep({ kind: 'review', language, pcm, url: wavUrl(pcm), seconds: took })
+  }
+
+  async function start(language: Language) {
+    try {
+      rec.current = await startRecording()
+    } catch (e) {
+      onError(`Microphone unavailable: ${e instanceof Error ? e.message : e}`)
+      return
+    }
+    setSeconds(0)
+    setRecording(true)
+    timer.current = window.setInterval(() => {
+      const s = rec.current?.seconds() ?? 0
+      setSeconds(s)
+      if (s >= LIMIT_S) void stop(language)
+    }, 200)
+  }
+
+  function close() {
+    if (step.kind === 'review') URL.revokeObjectURL(step.url)
+    onClose()
+  }
+
   return (
-    <div className="pending">
-      <audio controls src={url} />
-      <select
-        aria-label="Language spoken in this sample"
-        value={language}
-        onChange={(e) => setLanguage(e.target.value)}
-        required
-      >
-        <option value="" disabled>
-          Choose language…
-        </option>
-        {LANGUAGES.map((l) => (
-          <option key={l}>{l}</option>
-        ))}
-      </select>
-      <span className="actions">
-        <button
-          className="btn primary"
-          disabled={!language || saving}
-          onClick={() => {
-            setSaving(true)
-            void onSave(language).finally(() => setSaving(false))
-          }}
-        >
-          {saving ? 'Saving…' : 'Save sample'}
+    <div className="enrol">
+      <div className="row-between">
+        <strong>New sample for {name}</strong>
+        <button className="link neutral" disabled={saving} onClick={close}>
+          Cancel
         </button>
-        <button className="btn" disabled={saving} onClick={onDiscard}>
-          Discard
-        </button>
-      </span>
-      {!language && <p className="hint">Choose the language you spoke to save this sample.</p>}
+      </div>
+
+      {step.kind === 'language' && (
+        <>
+          <p className="hint">Which language will you speak?</p>
+          <div className="languages">
+            {LANGUAGES.map((l) => (
+              <button key={l} className="btn" onClick={() => setStep({ kind: 'record', language: l })}>
+                {l}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
+      {step.kind === 'record' && (
+        <>
+          <div className="row-between">
+            <span className="hint">
+              {step.language} · read this aloud at your normal pace, for about a minute
+            </span>
+            {!recording && (
+              <button className="link neutral" onClick={() => setStep({ kind: 'language' })}>
+                Change language
+              </button>
+            )}
+          </div>
+          <p className="passage">{PASSAGES[step.language]}</p>
+          <div className="progress" aria-hidden>
+            <span style={{ width: `${Math.min(100, (seconds / TARGET_S) * 100)}%` }} />
+          </div>
+          <button
+            className={`btn ${recording ? 'danger' : 'primary'}`}
+            onClick={() => void (recording ? stop(step.language) : start(step.language))}
+          >
+            {recording ? `Stop · ${clock(seconds)}` : 'Start recording'}
+          </button>
+          {recording && seconds >= TARGET_S && (
+            <p className="hint">That's a minute: stop whenever you finish the sentence.</p>
+          )}
+        </>
+      )}
+
+      {step.kind === 'review' && (
+        <>
+          <p className="hint">
+            {step.language} · {clock(step.seconds)}. Listen back, then save it or record again.
+          </p>
+          <audio controls src={step.url} />
+          <span className="actions">
+            <button
+              className="btn primary"
+              disabled={saving}
+              onClick={() => {
+                setSaving(true)
+                void onSave(step.language, step.pcm).finally(() => setSaving(false))
+              }}
+            >
+              {saving ? 'Saving…' : 'Save sample'}
+            </button>
+            <button
+              className="btn"
+              disabled={saving}
+              onClick={() => {
+                URL.revokeObjectURL(step.url)
+                setStep({ kind: 'record', language: step.language })
+                setSeconds(0)
+              }}
+            >
+              Record again
+            </button>
+          </span>
+        </>
+      )}
     </div>
   )
 }
@@ -200,8 +307,7 @@ function RecordButton({
 
 export function VoicesTab() {
   const [data, setData] = useState<Overview | null>(null)
-  // A just-recorded sample waiting for its language before it is saved.
-  const [pending, setPending] = useState<{ personId: string; pcm: ArrayBuffer; url: string } | null>(null)
+  const [enrolFor, setEnrolFor] = useState<string | null>(null) // person adding a sample
   const [error, setError] = useState<string | null>(null)
   const [ranking, setRanking] = useState<Score[] | null>(null)
   const [heard, setHeard] = useState(0)
@@ -297,73 +403,74 @@ export function VoicesTab() {
       <section className="card">
         <h2>People and voice samples</h2>
         <p className="hint">
-          Speak naturally for 5 to 10 seconds per sample, then listen back and pick the language
-          you spoke. Add several, in different languages.
+          Up to {data?.max_samples ?? 5} samples per person, about a minute each. Samples in
+          different languages help TalkIMS recognise people whichever language they speak.
         </p>
-        {data?.people.map((p) => (
-          <div key={p.id} className="person">
-            <div className="row-between">
-              <span>
-                <strong>{p.name}</strong>
-                <span className="hint"> · {[p.code, p.role, p.site].filter(Boolean).join(' · ')}</span>
-              </span>
-              <span className="actions">
-                <RecordButton
-                  label="Record sample"
-                  onError={setError}
-                  onAudio={async (pcm) => {
-                    if (pending) URL.revokeObjectURL(pending.url)
-                    setPending({ personId: p.id, pcm, url: wavUrl(pcm) })
-                  }}
-                />
-                <ConfirmButton
-                  label="Delete person"
-                  confirm={`Delete ${p.name} and ${p.samples.length} sample${p.samples.length === 1 ? '' : 's'}?`}
-                  onConfirm={guard(async () => {
-                    await api(`/people/${p.id}`, { method: 'DELETE' })
-                    await load()
-                  })}
-                />
-              </span>
-            </div>
-            {pending?.personId === p.id && (
-              <PendingSample
-                url={pending.url}
-                onSave={(language) =>
-                  guard(async () => {
-                    await sendAudio(`/people/${p.id}/samples?language=${encodeURIComponent(language)}`, pending.pcm)
-                    URL.revokeObjectURL(pending.url)
-                    setPending(null)
-                    await load()
-                  })()
-                }
-                onDiscard={() => {
-                  URL.revokeObjectURL(pending.url)
-                  setPending(null)
-                }}
-              />
-            )}
-            {p.samples.length === 0 && pending?.personId !== p.id && (
-              <p className="hint">No samples yet.</p>
-            )}
-            {p.samples.map((s) => (
-              <div key={s.id} className="sample">
-                <span className="hint">
-                  {s.language} · {s.seconds} s
+        {data?.people.map((p) => {
+          const full = p.samples.length >= data.max_samples
+          return (
+            <div key={p.id} className="person">
+              <div className="row-between">
+                <span>
+                  <strong>{p.name}</strong>
+                  <span className="hint"> · {[p.code, p.role, p.site].filter(Boolean).join(' · ')}</span>
                 </span>
-                <audio controls preload="none" src={`/api/voices/samples/${s.id}/audio`} />
-                <ConfirmButton
-                  label="Delete"
-                  confirm="Delete this sample?"
-                  onConfirm={guard(async () => {
-                    await api(`/samples/${s.id}`, { method: 'DELETE' })
-                    await load()
-                  })}
-                />
+                <span className="actions">
+                  <button
+                    className="btn"
+                    disabled={full || enrolFor !== null}
+                    title={full ? 'Delete a sample to add another' : undefined}
+                    onClick={() => setEnrolFor(p.id)}
+                  >
+                    Add sample
+                  </button>
+                  <ConfirmButton
+                    label="Delete person"
+                    confirm={`Delete ${p.name} and ${p.samples.length} sample${p.samples.length === 1 ? '' : 's'}?`}
+                    onConfirm={guard(async () => {
+                      await api(`/people/${p.id}`, { method: 'DELETE' })
+                      await load()
+                    })}
+                  />
+                </span>
               </div>
-            ))}
-          </div>
-        ))}
+              <p className="hint">
+                {p.samples.length} of {data.max_samples} samples
+                {p.samples.length > 0 && `: ${[...new Set(p.samples.map((s) => s.language))].join(', ')}`}
+              </p>
+              {enrolFor === p.id && (
+                <EnrolPanel
+                  name={p.name}
+                  onError={setError}
+                  onClose={() => setEnrolFor(null)}
+                  onSave={(language, pcm) =>
+                    guard(async () => {
+                      await sendAudio(`/people/${p.id}/samples?language=${encodeURIComponent(language)}`, pcm)
+                      setEnrolFor(null)
+                      await load()
+                    })()
+                  }
+                />
+              )}
+              {p.samples.map((s) => (
+                <div key={s.id} className="sample">
+                  <span className="hint">
+                    {s.language} · {s.seconds} s
+                  </span>
+                  <audio controls preload="none" src={`/api/voices/samples/${s.id}/audio`} />
+                  <ConfirmButton
+                    label="Delete"
+                    confirm="Delete this sample?"
+                    onConfirm={guard(async () => {
+                      await api(`/samples/${s.id}`, { method: 'DELETE' })
+                      await load()
+                    })}
+                  />
+                </div>
+              ))}
+            </div>
+          )
+        })}
         {adding ? (
           <AddPerson
             data={data}

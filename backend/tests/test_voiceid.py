@@ -181,3 +181,11 @@ def test_sample_needs_a_language(client, fake_model):  # noqa: F811
     assert no_param.status_code == 422
     assert enrol(client, ravi, tone(200), "  ").status_code == 422
     assert enrol(client, ravi, tone(200), " Hindi ").json()["language"] == "Hindi"
+
+
+def test_at_most_five_samples_per_person(client, fake_model):  # noqa: F811
+    ravi = client.ids["ACM-002"]
+    for hz in (200, 210, 220, 230, 240):
+        assert enrol(client, ravi, tone(hz)).status_code == 200
+    assert enrol(client, ravi, tone(250)).status_code == 409
+    assert client.get("/api/voices").json()["max_samples"] == 5

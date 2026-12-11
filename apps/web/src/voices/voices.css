@@ -26,9 +26,9 @@
 .voices .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .voices .confirm { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .voices .link.neutral { color: #3a3f4a; }
-.voices .pending {
-  display: flex; flex-direction: column; gap: 8px; padding: 10px;
-  border: 1px dashed #1f5eff; border-radius: 10px; background: #f5f8ff;
-}
-.voices .pending audio { width: 100%; height: 36px; }
-.voices .pending select { min-height: 44px; border-radius: 8px; border: 1px solid #c9ccd3; padding: 0 8px; font-size: 1rem; background: #fff; }
+.voices .enrol { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px dashed #1f5eff; border-radius: 10px; background: #f5f8ff; }
+.voices .enrol audio { width: 100%; height: 36px; }
+.voices .languages { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.voices .passage { margin: 0; padding: 12px; background: #fff; border-radius: 8px; font-size: 1.05rem; line-height: 1.6; max-height: 40vh; overflow-y: auto; }
+.voices .progress { height: 6px; background: #e4e6ea; border-radius: 3px; overflow: hidden; }
+.voices .progress span { display: block; height: 100%; background: #1a9e44; transition: width 0.2s linear; }

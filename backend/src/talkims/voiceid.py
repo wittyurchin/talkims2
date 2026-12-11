@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, Response
 from pydantic import BaseModel, Field
-from sqlalchemy import Float, ForeignKey, LargeBinary, String, delete, select
+from sqlalchemy import Float, ForeignKey, LargeBinary, String, delete, func, select
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
@@ -26,7 +26,8 @@ from talkims.platform.database import Base, get_db, utcnow
 
 RATE = 16000
 MIN_SPEECH_S = 1.0  # less speech than this says too little about a voice
-MAX_AUDIO_S = 30
+MAX_AUDIO_S = 90  # a reading passage is about a minute
+MAX_SAMPLES = 5  # per person
 THRESHOLD = 0.5  # a match needs at least this similarity…
 GAP = 0.08  # …and must beat the next person by this much, otherwise no name
 MODEL = Path(__file__).resolve().parents[2] / "models" / "speaker.onnx"
@@ -194,6 +195,7 @@ def overview(db: Session = Depends(get_db)) -> dict:
         "sites": [{"id": s.id, "name": s.name} for s in db.scalars(select(Site))],
         "threshold": THRESHOLD,
         "gap": GAP,
+        "max_samples": MAX_SAMPLES,
     }
 
 
@@ -236,6 +238,11 @@ def add_sample(
         raise HTTPException(422, "Choose the language spoken in the sample.")
     if db.get(Employee, employee_id) is None:
         raise HTTPException(404, "No such person.")
+    count = db.scalar(
+        select(func.count()).select_from(VoiceSample).where(VoiceSample.employee_id == employee_id)
+    )
+    if count >= MAX_SAMPLES:
+        raise HTTPException(409, f"{MAX_SAMPLES} samples already: delete one to add another.")
     vector, seconds = embed(audio)
     s = VoiceSample(
         employee_id=employee_id,
