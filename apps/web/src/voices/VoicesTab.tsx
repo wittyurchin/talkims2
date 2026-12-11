@@ -36,7 +36,12 @@ interface Score {
 const LANGUAGES = ['English', 'Hindi', 'Hinglish', 'Gujarati', 'Marathi', 'Tamil', 'Telugu', 'Bengali', 'Other']
 
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const r = await fetch(`/api/voices${path}`, init)
+  let r: Response
+  try {
+    r = await fetch(`/api/voices${path}`, init)
+  } catch {
+    throw new Error("Can't reach the TalkIMS server. Is it running? Reload the page once it is.")
+  }
   const body = r.status === 204 ? undefined : await r.json().catch(() => ({}))
   if (!r.ok) throw new Error(body?.detail ?? `Request failed (${r.status})`)
   return body as T
