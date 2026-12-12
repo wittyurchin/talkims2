@@ -55,6 +55,8 @@ If the employee asks about something other than leave, call back_to_assistant.
 
 
 class HRAgent(VoiceAgent):
+    persona = "hr"
+
     def __init__(self, call: Call | None = None, chat_ctx=NOT_GIVEN) -> None:
         super().__init__(HR_INSTRUCTIONS, call, chat_ctx)
 

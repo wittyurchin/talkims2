@@ -83,6 +83,15 @@ def test_client_cannot_choose_agent_or_identity(client):
     assert claims.video.room != "x"
 
 
+def test_picks_reach_the_agent_with_the_session(client):
+    r = client.post("/api/voice/session", json={"agent_voices": {"hr": "ritu", "x": "y"}})
+    meta = json.loads(_decode(r.json()["participant_token"]).room_config.agents[0].metadata)
+    assert meta["agent_voices"] == {"hr": "ritu"}
+    catalogue = client.get("/api/agent-voices").json()
+    assert catalogue["agents"] == {"primary": "simran", "inventory": "shubh", "hr": "shalini"}
+    assert catalogue["people"]["ritu"] == ["en", "hi", "mr"]
+
+
 def test_access_code_enforced_when_configured(monkeypatch):
     monkeypatch.setenv("TALKIMS_ACCESS_CODE", "letmein")
     from talkims import main

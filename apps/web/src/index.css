@@ -61,3 +61,17 @@ h1 { font-size: 1.3rem; margin: 0; }
 .btn.danger { background: #fff0f0; color: #a31515; border-color: #f2b8b8; }
 .btn.warn { background: #fff1c9; border-color: #e8cf7a; }
 .code { min-height: 48px; font-size: 1rem; padding: 0 12px; border-radius: 10px; border: 1px solid #c9ccd3; }
+
+.agent-voices { background: #fff; border-radius: 12px; padding: 10px 14px; font-size: 0.95rem; }
+.agent-voices summary { cursor: pointer; font-weight: 600; }
+.agent-voices summary .hint { font-weight: 400; margin-left: 6px; }
+.agent-voices[open] { display: flex; flex-direction: column; gap: 10px; }
+.agent-voices[open] summary { margin-bottom: 2px; }
+.agent-voices .hint { color: #6b7080; font-size: 0.82rem; margin: 0; }
+.agent-voices .warn-text { color: #8a5a00; }
+.voice-row { display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; gap: 4px 10px; }
+.voice-row .hint { grid-column: 2; }
+.voice-row select { min-height: 40px; border-radius: 8px; border: 1px solid #c9ccd3; padding: 0 8px; font-size: 0.95rem; background: #fff; min-width: 0; }
+.voice-actions { display: flex; align-items: center; gap: 12px; }
+.voice-actions .btn { min-height: 44px; }
+.link-btn { background: none; border: 0; padding: 0; color: #1f5eff; font-size: 0.9rem; cursor: pointer; }

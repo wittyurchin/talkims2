@@ -34,15 +34,11 @@ def build_stt(settings: WorkerSettings) -> stt.STT:
 def build_tts(settings: WorkerSettings) -> tts.TTS:
     if settings.talkims_speech_provider == "sarvam":
         assert settings.sarvam_api_key is not None
-        kwargs: dict = {}
-        if settings.talkims_tts_speaker:
-            kwargs["speaker"] = settings.talkims_tts_speaker
         return sarvam.TTS(
             model=settings.talkims_tts_model,
             target_language_code=settings.talkims_tts_language,
             speech_sample_rate=24000,
             api_key=settings.sarvam_api_key.get_secret_value(),
-            **kwargs,
         )
     raise ValueError(f"unsupported speech provider: {settings.talkims_speech_provider}")
 

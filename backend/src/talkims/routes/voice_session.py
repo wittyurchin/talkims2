@@ -8,11 +8,16 @@ from collections import defaultdict, deque
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 from pydantic import BaseModel
 
+from talkims import agent_voices
 from talkims.identity.room_tokens import issue_anonymous_room_grant
 from talkims.platform.config import ApiSettings, get_api_settings
 
 logger = logging.getLogger("talkims.api")
 router = APIRouter()
+
+
+class VoiceSessionRequest(BaseModel):
+    agent_voices: dict[str, str] = {}  # the Talk page's voice picks: {agent: person}
 
 
 class VoiceSessionResponse(BaseModel):
@@ -49,6 +54,7 @@ _token_limiter = _RateLimiter(max_requests=10, window_seconds=60)
 @router.post("/api/voice/session", response_model=VoiceSessionResponse)
 def create_voice_session(
     request: Request,
+    body: VoiceSessionRequest | None = None,
     settings: ApiSettings = Depends(get_api_settings),
     x_talkims_access_code: str | None = Header(default=None),
 ) -> VoiceSessionResponse:
@@ -63,7 +69,8 @@ def create_voice_session(
         if not hmac.compare_digest(supplied, expected.get_secret_value().encode()):
             raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Access code required.")
 
-    grant = issue_anonymous_room_grant(settings)
+    picks = agent_voices.valid((body or VoiceSessionRequest()).agent_voices)
+    grant = issue_anonymous_room_grant(settings, picks)
     logger.info(
         "issued anonymous voice session room=%s identity=%s client=%s",
         grant.room_name,
