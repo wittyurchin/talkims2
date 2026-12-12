@@ -121,6 +121,8 @@ class Call:
     saving: set[asyncio.Task] = field(default_factory=set)  # transcript posts in flight
     recognition: float | None = None  # seconds the last voice recognition took
     turn: dict = field(default_factory=dict)  # the latency of the turn being answered (shown)
+    # Who proved it with their PIN in this call ({employee_id, code, name}): HR writes need it.
+    pin_ok: dict | None = None
 
     def mark_speech(self, ev: UserStateChangedEvent) -> None:
         """The session's VAD says the caller started or stopped speaking: note where."""

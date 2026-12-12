@@ -17,3 +17,9 @@ inventree.{$SITE_HOST} {
 	encode gzip
 	reverse_proxy inventree:8000
 }
+
+# The HR system's own UI: a manager approves the leave the agent applied for.
+hr.{$SITE_HOST} {
+	encode gzip
+	reverse_proxy horilla:8000
+}

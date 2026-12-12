@@ -148,6 +148,7 @@ def test_current_speaker_stays_while_their_voice_still_matches():
         scores = [
             voiceid.Score(
                 employee_id=i,
+                code="ACM-000",
                 name=n,
                 role=None,
                 site=None,

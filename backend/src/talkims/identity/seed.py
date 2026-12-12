@@ -4,8 +4,8 @@ Packaging, a printed-carton maker in Bhopal (its inventory: talkims.inventree_se
     uv run python -m talkims.identity.seed
 
 Safe to re-run: it seeds only an empty database. Inventory lives in InvenTree: the demo
-company (talkims.inventree_seed) is loaded there too, if InvenTree is running. HR leave data
-goes to every active employee who has none yet, including people added in the Voices tab.
+company (talkims.inventree_seed) is loaded there too, if InvenTree is running. Leave lives
+in Horilla HR, seeded by its own compose stack with these employees (deploy/horilla/seed.py).
 Demo PINs are test values for fictional employees; they are stored only as Argon2id hashes.
 """
 
@@ -14,7 +14,6 @@ import urllib.error
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from talkims.hr import seed_hr
 from talkims.identity.service import hash_pin
 from talkims.inventree_seed import InvenTree, load
 from talkims.models.identity import Employee, Organisation, Role, Site
@@ -61,7 +60,6 @@ def seed(db: Session) -> bool:
             )
         )
     db.commit()
-    seed_hr(db)
     return True
 
 
@@ -69,7 +67,6 @@ if __name__ == "__main__":
     create_and_migrate()
     with _sessionmaker()() as db:
         created = seed(db)
-        leave = seed_hr(db)  # employees without leave data yet
     print(f"Database {database_name()}: {'seeded' if created else 'already seeded'}.")
     inventree = get_inventree_settings()
     try:
@@ -77,5 +74,3 @@ if __name__ == "__main__":
                        inventree.inventree_password.get_secret_value()))  # fmt: skip
     except (urllib.error.URLError, OSError) as e:
         print(f"InvenTree not reachable ({e}); start deploy/inventree and re-run.")
-    if leave:
-        print("HR leave data seeded.")

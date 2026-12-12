@@ -49,15 +49,20 @@ if [[ ! -f .env.deploy ]]; then
 fi
 grep -q '^INVENTREE_PASSWORD=' .env.deploy ||
   printf 'INVENTREE_PASSWORD=%s\n' "$(openssl rand -hex 8)" >> .env.deploy
+grep -q '^HORILLA_PASSWORD=' .env.deploy || # every demo employee's Horilla login
+  printf 'HORILLA_PASSWORD=%s\nHORILLA_MCP_TOKEN=%s\n' \
+    "$(openssl rand -hex 8)" "$(openssl rand -hex 16)" >> .env.deploy
 SERVER_ENV=$(mktemp)
 trap 'rm -f "$SERVER_ENV"' EXIT
-OVERRIDES='TALKIMS_ACCESS_CODE|POSTGRES_PASSWORD|INVENTREE_PASSWORD|INVENTREE_URL|TALKIMS_AGENT_NAME|TALKIMS_CORS_ORIGINS|SITE_HOST|TALKIMS_DATABASE_NAME'
+OVERRIDES='TALKIMS_ACCESS_CODE|POSTGRES_PASSWORD|INVENTREE_PASSWORD|INVENTREE_URL|HORILLA_PASSWORD|HORILLA_MCP_TOKEN|HORILLA_URL|HORILLA_MCP_URL|HORILLA_HOSTS|HORILLA_SITE_URL|TALKIMS_AGENT_NAME|TALKIMS_CORS_ORIGINS|SITE_HOST|TALKIMS_DATABASE_NAME'
 {
   grep -vE "^($OVERRIDES)=" .env || true
   cat .env.deploy
   echo "TALKIMS_AGENT_NAME=talkims-agent-$VM" # never shares jobs with local dev workers
   echo "TALKIMS_CORS_ORIGINS=[\"https://$SITE_HOST\"]"
   echo "SITE_HOST=$SITE_HOST"
+  echo "HORILLA_HOSTS=hr.$SITE_HOST"
+  echo "HORILLA_SITE_URL=https://hr.$SITE_HOST"
 } > "$SERVER_ENV"
 
 # 3. Ship the code (tracked and new files, never ignored ones) and the env, then start.
@@ -72,3 +77,4 @@ ssh_vm 'chmod 600 /opt/talkims/.env && cd /opt/talkims &&
 echo
 echo "TalkIMS: https://$SITE_HOST  (access code in .env.deploy)"
 echo "InvenTree: https://inventree.$SITE_HOST  (user talkims, INVENTREE_PASSWORD in .env.deploy)"
+echo "Horilla HR: https://hr.$SITE_HOST  (user acm-001 = Priya, HORILLA_PASSWORD in .env.deploy)"

@@ -1,0 +1,84 @@
+# Horilla HR, the HR system the HR agent talks to, and horilla-mcp, its MCP server.
+# Demo credentials. Local development (horilla-seed fills it with the demo company,
+# employees and leave once Horilla is up):
+#
+#   docker compose -f deploy/horilla/docker-compose.yml up -d
+#
+# Horilla UI at http://localhost:8092 (login acm-001 / talkims-demo: Priya, HR admin).
+# MCP at http://localhost:9001/mcp. First boot migrates for a few minutes.
+name: talkims-horilla
+
+services:
+  horilla-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: horilla
+      POSTGRES_USER: horilla
+      POSTGRES_PASSWORD: horilla # demo only; not published
+    volumes:
+      - horilla-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U horilla -d horilla"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  horilla:
+    image: horilla/horilla-hr:2.5.0
+    environment:
+      DEBUG: "0"
+      SECRET_KEY: "" # the image generates one and keeps it in the media volume
+      ALLOWED_HOSTS: ${HORILLA_HOSTS:-localhost,127.0.0.1,host.docker.internal},horilla # + horilla-mcp's name for it
+      CSRF_TRUSTED_ORIGINS: ${HORILLA_SITE_URL:-http://localhost:8092}
+      DATABASE_URL: postgres://horilla:horilla@horilla-db:5432/horilla
+      DB_HOST: horilla-db
+      DB_INIT_PASSWORD: ${HORILLA_PASSWORD:-talkims-demo} # never used: the seed creates the admin
+      TIME_ZONE: Asia/Kolkata
+      GUNICORN_WORKERS: "2" # demo load; saves memory
+      HORILLA_TELEMETRY: "False" # share no usage data, and skip the consent screen
+    ports:
+      - "${HORILLA_PORT:-8092}:8000"
+    volumes:
+      - horilla-media:/app/media
+      - horilla-static:/app/staticfiles
+    depends_on:
+      horilla-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # One-shot: the demo company, employees (logins = employee codes) and leave (seed.py).
+  horilla-seed:
+    image: horilla/horilla-hr:2.5.0
+    command: ["python", "manage.py", "shell", "-c", "exec(open('/seed.py').read())"]
+    environment:
+      HORILLA_SKIP_RELEASE_TASKS: "1" # the web container migrates
+      HORILLA_PASSWORD: ${HORILLA_PASSWORD:-talkims-demo}
+      SECRET_KEY: ""
+      ALLOWED_HOSTS: localhost
+      DATABASE_URL: postgres://horilla:horilla@horilla-db:5432/horilla
+      DB_HOST: horilla-db
+      DB_INIT_PASSWORD: ${HORILLA_PASSWORD:-talkims-demo}
+    volumes:
+      - ./seed.py:/seed.py:ro
+      - horilla-media:/app/media # the generated SECRET_KEY
+    depends_on:
+      horilla:
+        condition: service_healthy
+    restart: "no"
+
+  # Delegated mode: no login of its own; each tool call carries the employee's Horilla token.
+  horilla-mcp:
+    build: https://github.com/ByTusharGarg/horilla-mcp.git#d2ee2a9e519833528b3252885582f35cfd2fc5cd
+    command: ["horilla-mcp", "--http", "--delegated"]
+    environment:
+      HORILLA_URL: http://horilla:8000
+      MCP_AUTH_TOKEN: ${HORILLA_MCP_TOKEN:-talkims-demo-mcp-token-0123456789} # demo only
+    ports:
+      - "${HORILLA_MCP_PORT:-9001}:9000"
+    restart: unless-stopped
+
+volumes:
+  horilla-db:
+  horilla-media:
+  horilla-static:

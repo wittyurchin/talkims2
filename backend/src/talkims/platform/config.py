@@ -149,6 +149,23 @@ def get_inventree_settings() -> InvenTreeSettings:
     return InvenTreeSettings()
 
 
+class HorillaSettings(BaseSettings):
+    """Horilla HR and horilla-mcp (deploy/horilla). Employees log in with their code and
+    the one demo password; the MCP server wants its own bearer token."""
+
+    model_config = SettingsConfigDict(env_file=_ENV_FILES, extra="ignore")
+
+    horilla_url: str = "http://localhost:8092"
+    horilla_password: SecretStr = SecretStr("talkims-demo")
+    horilla_mcp_url: str = "http://localhost:9001/mcp"
+    horilla_mcp_token: SecretStr = SecretStr("talkims-demo-mcp-token-0123456789")
+
+
+@lru_cache
+def get_horilla_settings() -> HorillaSettings:
+    return HorillaSettings()
+
+
 @lru_cache
 def get_api_settings() -> ApiSettings:
     return ApiSettings()  # type: ignore[call-arg]

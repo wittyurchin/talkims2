@@ -1,92 +1,80 @@
-"""HR: leave balances and leave requests, in the api and through the agents.
+"""HR: leave in Horilla, read through horilla-mcp as each employee, and the agent end to end.
 
-The agent test talks to the real LLM (keys from the repo's .env; skipped without them)
-and the agents' tools call a real api server on a throwaway database.
+Needs Horilla running and seeded (deploy/horilla; skipped otherwise). The agent test talks
+to the real LLM (keys from the repo's .env; skipped without them); the leave it applies for
+is a real Horilla request, deleted afterwards.
 """
 
 import asyncio
-from datetime import UTC, datetime, timedelta
+import json
 from unittest import mock
-from zoneinfo import ZoneInfo
 
+import aiohttp
 import pytest
-from sqlalchemy import select
 from test_identity import client, db_name  # noqa: F401  (shared fixtures)
 from test_inventory import ENV, _said, api_url, inventree  # noqa: F401
 
-from talkims.platform import database
+from talkims.horilla import HorillaMCP, sign_in
+from talkims.platform.config import get_horilla_settings
 
-# Seeded (hr.PROFILES, in employee code order): Ravi (ACM-002) has 9 casual and 12 earned
-# days left, 5 of them in a pending request; Sanjay (ACM-004) has 1 casual day left.
-
-
-def test_leave_balance(client):  # noqa: F811
-    ravi = client.ids["ACM-002"]
-    found = client.get("/api/hr/leave/balances", params={"employee_id": ravi}).json()
-    assert found["employee"] == "Ravi Kumar"
-    left = {
-        b["leave_type"]: (b["days_left"], b["days_in_pending_requests"]) for b in found["balances"]
-    }  # noqa: E501
-    assert left == {"Casual leave": (9, 0), "Sick leave": (8, 0), "Earned leave": (12, 5)}
-
-    by_name = client.get("/api/hr/leave/balances", params={"employee": "ravi"}).json()
-    assert by_name == found
-    misheard = client.get("/api/hr/leave/balances", params={"employee": "Sanjai"}).json()
-    assert misheard["employee"] == "Sanjay Patel"  # speech-to-text spelling
-    assert client.get("/api/hr/leave/balances", params={"employee": "nobody"}).status_code == 404
-    assert client.get("/api/hr/leave/balances").status_code == 422
+# Seeded (deploy/horilla/seed.py): Ravi (ACM-002) has 9 casual and 12 earned days left, 5 of
+# them in a request waiting for approval; Sanjay (ACM-004) has 1 casual day left.
 
 
-def test_leave_request_is_saved_and_found(client):  # noqa: F811
-    ravi, sanjay = client.ids["ACM-002"], client.ids["ACM-004"]
-    body = {
-        "employee_id": ravi,
-        "leave_type": "CL",
-        "start_date": "2026-12-18",  # Friday to Monday: 2 working days
-        "end_date": "2026-12-21",
-        "reason": "Family function",
-    }
-    created = client.post("/api/hr/leave/requests", json=body).json()
-    assert created["reference"].startswith("LR-") and created["status"] == "Submitted"
-    assert (created["leave_type"], created["working_days"]) == ("Casual leave", 2)
-
-    number = created["reference"].removeprefix("LR-")
-    [by_ref] = client.get("/api/hr/leave/requests", params={"reference": f"lr {number}"}).json()
-    latest = client.get("/api/hr/leave/requests", params={"employee_id": ravi}).json()
-    assert by_ref == latest[0] == created
-    assert [r["status"] for r in latest[1:]] == ["Submitted", "Rejected", "Approved"]
-
-    too_many = body | {"employee_id": sanjay, "start_date": "2026-12-14", "end_date": "2026-12-16"}
-    refused = client.post("/api/hr/leave/requests", json=too_many)
-    assert refused.status_code == 409 and "has only 1 left" in refused.json()["detail"]
-    weekend = body | {"start_date": "2026-12-19", "end_date": "2026-12-20"}
-    assert client.post("/api/hr/leave/requests", json=weekend).status_code == 422
-    backwards = body | {"start_date": "2026-12-21", "end_date": "2026-12-18"}
-    assert client.post("/api/hr/leave/requests", json=backwards).status_code == 422
-    assert client.post("/api/hr/leave/requests", json=body | {"leave_type": "x"}).status_code == 404
+@pytest.fixture
+def horilla():
+    try:
+        asyncio.run(sign_in("ACM-002"))
+    except Exception as e:  # not running, or not seeded
+        pytest.skip(f"needs Horilla (deploy/horilla): {e}")
 
 
-def test_applied_on_is_the_date_in_india(client, monkeypatch):  # noqa: F811
-    from talkims.models.hr import LeaveRequest
+def _balance(code: str) -> dict:
+    async def read():
+        server = HorillaMCP(lambda: code, allowed_tools=["get_my_leave_balance"])
+        await server.initialize()
+        try:
+            rows = await server.call("get_my_leave_balance", {})
+        finally:
+            await server.aclose()
+        return {r["leave_type_id"]["name"]: r["available_days"] for r in rows}
 
-    late_evening_utc = datetime(2026, 12, 11, 19, 0, tzinfo=UTC)  # 00:30 on the 12th in India
-    created_at = LeaveRequest.__table__.c.created_at.default
-    monkeypatch.setattr(created_at, "arg", lambda ctx: late_evening_utc)
-    ravi = client.ids["ACM-002"]
-    body = {"employee_id": ravi, "leave_type": "CL", "start_date": "2026-12-18",
-            "end_date": "2026-12-18", "reason": "Family function"}  # fmt: skip
-    created = client.post("/api/hr/leave/requests", json=body).json()
-    latest = client.get("/api/hr/leave/requests", params={"employee_id": ravi}).json()
-    assert created["applied_on"] == latest[0]["applied_on"] == "2026-12-12"
+    return asyncio.run(read())
+
+
+def test_mcp_answers_as_each_employee(horilla):
+    async def both():  # two callers at the same time, one MCP server: each their own leave
+        return await asyncio.gather(
+            *(asyncio.to_thread(_balance, c) for c in ("ACM-002", "ACM-004"))
+        )
+
+    ravi, sanjay = asyncio.run(both())
+    assert ravi == {"Casual Leave": 9, "Sick Leave": 8, "Earned Leave": 12}
+    assert sanjay["Casual Leave"] == 1
+
+
+async def _requests(code: str) -> list[dict]:
+    token, _ = await sign_in(code)
+    url = f"{get_horilla_settings().horilla_url}/api/leave/user-request/"
+    async with aiohttp.ClientSession(headers={"Authorization": f"Bearer {token}"}) as http:
+        async with http.get(url) as r:
+            return (await r.json())["results"]
+
+
+async def _delete_request(code: str, pk: int) -> None:
+    token, _ = await sign_in(code)
+    url = f"{get_horilla_settings().horilla_url}/api/leave/user-request/{pk}/"
+    async with aiohttp.ClientSession(headers={"Authorization": f"Bearer {token}"}) as http:
+        async with http.delete(url) as r:
+            assert r.status < 300, await r.text()
 
 
 @pytest.mark.skipif(not ENV.get("GOOGLE_API_KEY"), reason="needs GOOGLE_API_KEY in .env")
-def test_agent_handles_leave_then_inventory(api_url, client, inventree, monkeypatch):  # noqa: F811
+def test_agent_handles_leave_then_inventory(api_url, client, horilla, inventree, monkeypatch):  # noqa: F811
     from livekit.agents import AgentSession
 
     from talkims.agents import primary
     from talkims.agents.providers import build_llm
-    from talkims.models.hr import LeaveRequest
     from talkims.platform.config import get_worker_settings
 
     for key in ("GOOGLE_API_KEY", "SARVAM_API_KEY", "TALKIMS_LLM_PROVIDER", "TALKIMS_LLM_MODEL"):
@@ -100,41 +88,48 @@ def test_agent_handles_leave_then_inventory(api_url, client, inventree, monkeypa
     monkeypatch.setattr(primary, "get_job_context", lambda: mock.MagicMock(room=room))
 
     ravi = client.ids["ACM-002"]
-    speaker = {"employee_id": ravi, "name": "Ravi Kumar", "site": "Govindpura Plant"}
+    speaker = {
+        "employee_id": ravi, "code": "ACM-002", "name": "Ravi Kumar", "site": "Govindpura Plant",
+    }  # fmt: skip
     call = primary.Call(
         speaker=speaker,
         note="Voice recognition: the person speaking sounds like Ravi Kumar, Site "
         "supervisor at Govindpura Plant, Rachit Packaging.",
     )
+    before = {r["id"] for r in asyncio.run(_requests("ACM-002"))}
 
     async def conversation():
         async with AgentSession(llm=build_llm(get_worker_settings())) as session:
             await session.start(primary.PrimaryAgent(call))
             turns = []
             for text in [
-                "How many leaves do I have left?",
-                "I need leave from Monday to Wednesday.",
-                "Casual leave. It's for a family function.",
-                "Yes, please submit it.",
+                "How many casual leaves do I have left?",
+                "I need casual leave next Monday and Tuesday, for a family function.",
+                "Yes, please apply.",
+                "My PIN is 111111.",  # wrong
+                "Sorry, it's 602948.",
                 "What's the status of my last leave request?",
                 "Thanks. Also, how much magenta ink do we have?",
             ]:
                 turns.append(_said(await session.run(user_input=text)))
             return turns
 
-    balance, ask, details, confirm, status, ink = asyncio.run(conversation())
+    try:
+        balance, ask, yes, wrong, right, status, ink = asyncio.run(conversation())
+    finally:
+        new = [r for r in asyncio.run(_requests("ACM-002")) if r["id"] not in before]
+        for r in new:
+            asyncio.run(_delete_request("ACM-002", r["id"]))  # keep the demo data as seeded
 
-    assert balance[0][:2] == ["hr", "leave_balance"] and "9" in balance[1], balance
-    assert "apply_for_leave" not in ask[0] + details[0], (ask, details)  # confirm first
-    assert "Monday" in details[1] and "Wednesday" in details[1], details  # the summary
-    assert confirm[0] == ["apply_for_leave"] and "LR-" in confirm[1], confirm
-    assert "leave_requests" in status[0] and "ubmitted" in status[1], status
+    assert balance[0][:2] == ["hr", "get_my_leave_balance"] and "9" in balance[1], balance
+    assert "apply_for_leave" not in ask[0] + yes[0], (ask, yes)  # summary, then the PIN
+    assert "PIN" in yes[1] or "pin" in yes[1], yes
+    assert "confirm_pin" in wrong[0] and "apply_for_leave" not in wrong[0], wrong
+    assert right[0][-2:] == ["confirm_pin", "apply_for_leave"], right
+    assert "list_my_leave_requests" in status[0], status
     assert "list_stock_items" in ink[0] and "6" in ink[1], ink  # inventory still works
 
-    today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
-    monday = today + timedelta(days=(7 - today.weekday()) % 7 or 7)
-    with database._sessionmaker()() as db:
-        saved = db.scalars(select(LeaveRequest).where(LeaveRequest.room == "test-room")).one()
-        assert (saved.leave_type, saved.status, saved.days) == ("Casual leave", "Submitted", 3)
-        assert (saved.start_date, saved.end_date) == (monday, monday + timedelta(days=2))
-        assert str(saved.employee_id) == ravi and f"LR-{saved.number}" in confirm[1]
+    [made] = new  # one real request in Horilla: casual leave, Monday and Tuesday (2 days)
+    assert made["leave_type_id"]["name"] == "Casual Leave" and made["status"] == "requested"
+    assert made["requested_days"] == 2 and str(made["id"]) in right[1], (made, right)
+    assert json.dumps(made)  # the request as Horilla stored it

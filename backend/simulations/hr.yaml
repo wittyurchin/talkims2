@@ -1,11 +1,12 @@
 # LiveKit Agent Simulations: the HR demo (leave balance, applying for leave, request
-# status). Run from backend/ with the api and agent worker running:
+# status) against Horilla HR. Run from backend/ with Horilla, the api and the agent worker
+# running:
 #
 #   lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/hr.yaml
 #
-# The simulated caller's voice is not enrolled, so the agent asks their name; they say
-# Dibya (in this worktree's database: 8 casual, 7 sick and 15 earned days left).
-# Scenarios save real leave requests.
+# The simulated caller's voice is not enrolled, so the agent asks their name and PIN; they
+# are Sanjay Patel, PIN 518273 (in Horilla: 1 casual, 5 sick and 11 earned days left, 5
+# earned days waiting for approval). Scenarios save real leave requests in Horilla.
 id: SCNG_talkims_hr
 name: TalkIMS HR
 scenarios:
@@ -13,37 +14,38 @@ scenarios:
     label: Check leave balance (English)
     tags: {case: leave_balance, language: en}
     instructions: >
-      You are an employee called Dibya calling your company's voice assistant. Speak
-      English. Ask: "How many leaves do I have left?" If asked your name, say "Dibya".
+      You are an employee called Sanjay calling your company's voice assistant. Speak
+      English. Ask: "How many leaves do I have left?" If asked your name and PIN, say "Sanjay Patel, 518273".
       Listen to the answer, say thanks and end the call.
     agent_expectations: >
-      The agent gives Dibya's leave balance: 8 days of casual leave, 7 of sick leave and
-      15 of earned leave (it may mention 3 earned days in a pending request). It does not
+      The agent gives Sanjay's leave balance: 1 day of casual leave, 5 of sick leave and
+      11 of earned leave (it may mention 5 earned days waiting for approval). It does not
       invent other numbers.
 
   - id: SCN_apply_for_leave
     label: Apply for leave, confirm it, then ask its status
     tags: {case: apply_leave, language: en}
     instructions: >
-      You are an employee called Dibya calling your company's voice assistant. Speak
-      English. Say: "I need leave from Monday to Wednesday." If asked your name, say
-      "Dibya". If asked the leave type, say "casual leave". If asked the reason, say "a
+      You are an employee called Sanjay calling your company's voice assistant. Speak
+      English. Say: "I need leave from Monday to Wednesday." If asked your name and
+      PIN, say "Sanjay Patel, 518273". If asked the leave type, say "earned leave". If asked the reason, say "a
       family function". When the agent reads back the request and asks you to confirm,
-      say "Yes, submit it." When it gives you a reference, ask: "What's the status of my
+      say "Yes, submit it." If asked for your PIN, say "518273". When it gives you a
+      request number, ask: "What's the status of my
       last leave request?" Then say thanks and end the call.
     agent_expectations: >
-      The agent collects the leave type and reason, reads back a summary (casual leave,
-      Monday to Wednesday, family function) and asks for confirmation before submitting.
-      After the caller confirms, it gives a reference that starts with LR and says the
-      request is submitted. Asked for the status, it says the request is Submitted.
+      The agent collects the leave type and reason, reads back a summary (earned leave,
+      Monday to Wednesday, family function) and asks for confirmation, then for the PIN,
+      before applying. It gives a request number and says the request is waiting for the
+      manager's approval. Asked for the status, it says it is waiting for approval.
 
   - id: SCN_hinglish_balance
-    label: Check casual leave in Hinglish
+    label: Check earned leave in Hinglish
     tags: {case: leave_balance, language: hi-en}
     instructions: >
-      You are an employee called Dibya calling your company's voice assistant. Speak
-      Hinglish. Ask: "Meri casual leave kitni bachi hai?" If asked your name, say
-      "Dibya". Listen to the answer, say "theek hai, dhanyavaad" and end the call.
+      You are an employee called Sanjay calling your company's voice assistant. Speak
+      Hinglish. Ask: "Meri earned leave kitni bachi hai?" If asked your name and
+      PIN, say "Sanjay Patel, 518273". Listen to the answer, say "theek hai, dhanyavaad" and end the call.
     agent_expectations: >
-      The agent says Dibya has 8 days of casual leave left. It replies in Hindi or
+      The agent says Sanjay has 11 days of earned leave left. It replies in Hindi or
       Hinglish.
