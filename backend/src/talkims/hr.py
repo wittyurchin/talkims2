@@ -21,7 +21,7 @@ def _words(text: str) -> set[str]:
 
 
 def _matches(query: str, items: list, text) -> list:
-    """Items whose words include every word of the query ('steel' -> both steel bars)."""
+    """Items whose words include every word of the query ('pastry box' -> both pastry boxes)."""
     q = _words(query)
     if exact := [i for i in items if text(i).lower() == query.strip().lower()]:
         return exact

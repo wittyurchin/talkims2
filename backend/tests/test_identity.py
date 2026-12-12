@@ -69,10 +69,10 @@ def test_login_returns_authenticated_context(client):
     r = login(client, "ACM-002")
     assert r.status_code == 200, r.text
     ident = r.json()["identity"]
-    assert ident["organisation"] == "Acme Infra Pvt Ltd"
+    assert ident["organisation"] == "Rachit Packaging"
     assert ident["name"] == "Ravi Kumar"
-    assert ident["site"] == "Pune Site"
-    assert ident["roles"] == ["Site supervisor"]
+    assert ident["site"] == "Govindpura Plant"
+    assert ident["roles"] == ["Production supervisor"]
     assert ident["permissions"] == ["hr.access", "inventory.access"]
     me = client.get("/api/identity/me", headers=auth(r.json()["access_token"]))
     assert me.json() == ident

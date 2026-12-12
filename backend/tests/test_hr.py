@@ -100,11 +100,11 @@ def test_agent_handles_leave_then_inventory(api_url, client, inventree, monkeypa
     monkeypatch.setattr(primary, "get_job_context", lambda: mock.MagicMock(room=room))
 
     ravi = client.ids["ACM-002"]
-    speaker = {"employee_id": ravi, "name": "Ravi Kumar", "site": "Pune Site"}
+    speaker = {"employee_id": ravi, "name": "Ravi Kumar", "site": "Govindpura Plant"}
     call = primary.Call(
         speaker=speaker,
         note="Voice recognition: the person speaking sounds like Ravi Kumar, Site "
-        "supervisor at Pune Site, Acme Infra Pvt Ltd.",
+        "supervisor at Govindpura Plant, Rachit Packaging.",
     )
 
     async def conversation():
@@ -117,19 +117,19 @@ def test_agent_handles_leave_then_inventory(api_url, client, inventree, monkeypa
                 "Casual leave. It's for a family function.",
                 "Yes, please submit it.",
                 "What's the status of my last leave request?",
-                "Thanks. Also, how much cement do we have at Pune site?",
+                "Thanks. Also, how much magenta ink do we have?",
             ]:
                 turns.append(_said(await session.run(user_input=text)))
             return turns
 
-    balance, ask, details, confirm, status, cement = asyncio.run(conversation())
+    balance, ask, details, confirm, status, ink = asyncio.run(conversation())
 
     assert balance[0][:2] == ["hr", "leave_balance"] and "9" in balance[1], balance
     assert "apply_for_leave" not in ask[0] + details[0], (ask, details)  # confirm first
     assert "Monday" in details[1] and "Wednesday" in details[1], details  # the summary
     assert confirm[0] == ["apply_for_leave"] and "LR-" in confirm[1], confirm
     assert "leave_requests" in status[0] and "ubmitted" in status[1], status
-    assert "list_stock_items" in cement[0] and "420" in cement[1], cement  # inventory still works
+    assert "list_stock_items" in ink[0] and "6" in ink[1], ink  # inventory still works
 
     today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
     monday = today + timedelta(days=(7 - today.weekday()) % 7 or 7)

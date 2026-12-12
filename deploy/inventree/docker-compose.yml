@@ -2,7 +2,7 @@
 # One container, SQLite, demo credentials. Local development:
 #
 #   docker compose -f deploy/inventree/docker-compose.yml up -d --build
-#   uv run --directory backend python -m talkims.inventree
+#   uv run --directory backend python -m talkims.inventree_seed
 #
 # UI and API at http://localhost:8090 (login talkims / talkims-demo).
 name: talkims-inventree
