@@ -93,7 +93,6 @@ class WorkerSettings(LiveKitSettings):
     # Voice language for the greeting; after that each reply switches automatically to the
     # language it is written in (talkims.agents.primary.reply_language).
     talkims_tts_language: str = "en-IN"
-    talkims_tts_speaker: str | None = None  # None → plugin default voice for the model
 
     # LiveKit Cloud observability: session audio, transcript, traces (STT/LLM/TTS spans
     # incl. LLM input/output) and logs. On for development; set false for real users.

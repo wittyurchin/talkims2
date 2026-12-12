@@ -28,7 +28,9 @@ class RoomGrant:
     expires_in_seconds: int
 
 
-def issue_anonymous_room_grant(settings: ApiSettings) -> RoomGrant:
+def issue_anonymous_room_grant(
+    settings: ApiSettings, agent_voices: dict[str, str] | None = None
+) -> RoomGrant:
     """Create a fresh room and a short-lived token that can only join that room.
 
     The agent dispatch is embedded in the signed token's room configuration, so the
@@ -39,7 +41,11 @@ def issue_anonymous_room_grant(settings: ApiSettings) -> RoomGrant:
     identity = f"anon-{secrets.token_urlsafe(9)}"
     ttl = timedelta(seconds=settings.talkims_room_token_ttl_seconds)
 
-    dispatch_metadata = json.dumps({"session_kind": SESSION_KIND_ANONYMOUS})
+    # agent_voices: the Talk page's voice picks (already checked), so the agent greets in them.
+    meta: dict = {"session_kind": SESSION_KIND_ANONYMOUS}
+    if agent_voices:
+        meta["agent_voices"] = agent_voices
+    dispatch_metadata = json.dumps(meta)
 
     token = (
         api.AccessToken(

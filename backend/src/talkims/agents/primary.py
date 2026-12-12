@@ -21,6 +21,7 @@ from livekit import rtc
 from livekit.agents import NOT_GIVEN, Agent, function_tool, get_job_context, llm, stt
 from livekit.agents.voice.events import FunctionToolsExecutedEvent, UserStateChangedEvent
 
+from talkims import agent_voices
 from talkims.agents.ending import end_call_tool
 from talkims.platform.config import get_worker_settings
 
@@ -114,7 +115,8 @@ class Call:
     speaker: dict | None = None
     note: str = ""  # what the LLM was told about the speaker
     caller_language: str | None = None  # as detected by speech-to-text
-    voice_language: str | None = None
+    voice: tuple[str, str] | None = None  # (language, speaker) the shared TTS is set to
+    picks: dict[str, str] = field(default_factory=dict)  # agent -> person, from the Talk page
     room: str | None = None
     saving: set[asyncio.Task] = field(default_factory=set)  # transcript posts in flight
     recognition: float | None = None  # seconds the last voice recognition took
@@ -144,6 +146,8 @@ class Call:
 class VoiceAgent(Agent):
     """What every TalkIMS agent does: recognise the voice, reply in the caller's language,
     and save the transcript."""
+
+    persona: str  # which agent this is, for its voice (agent_voices.py)
 
     def __init__(self, instructions: str, call: Call | None = None, chat_ctx=NOT_GIVEN) -> None:
         self.call = call or Call()
@@ -175,10 +179,12 @@ class VoiceAgent(Agent):
             if sum(map(len, head)) >= 40:
                 break
         language = reply_language("".join(head), self.call.caller_language)
-        tts = self.session.tts
-        if language != self.call.voice_language and hasattr(tts, "update_options"):
-            tts.update_options(target_language_code=language)
-            self.call.voice_language = language
+        person = self.call.picks.get(self.persona)
+        voice = (language, agent_voices.speaker(self.persona, language, person))
+        tts = self.session.tts  # shared by every agent: each reply sets its own voice
+        if voice != self.call.voice and hasattr(tts, "update_options"):
+            tts.update_options(target_language_code=voice[0], speaker=voice[1])
+            self.call.voice = voice
 
         async def whole():
             for chunk in head:
@@ -340,6 +346,8 @@ class VoiceAgent(Agent):
 
 
 class PrimaryAgent(VoiceAgent):
+    persona = "primary"
+
     def __init__(self, call: Call | None = None, chat_ctx=NOT_GIVEN) -> None:
         super().__init__(PRIMARY_INSTRUCTIONS, call, chat_ctx)
 

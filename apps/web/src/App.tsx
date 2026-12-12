@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import { AgentVoices } from './AgentVoices'
 import {
   type AgentState,
+  type AgentVoicePicks,
   type Latency,
   type Phase,
   SessionError,
+  savedAgentVoices,
   type TranscriptItem,
   VoiceSession,
 } from './voiceSession'
@@ -105,13 +108,20 @@ export default function App() {
     sessionRef.current = session
     try {
       if (accessCode) sessionStorage.setItem('talkims.code', accessCode)
-      await session.start(accessCode || null)
+      await session.start(accessCode || null, savedAgentVoices())
     } catch (e) {
       sessionRef.current = null
       setPhase('error')
       if (e instanceof SessionError && e.code === 'access-code') setNeedsCode(true)
       setError(e instanceof Error ? e.message : String(e))
     }
+  }
+
+  async function saveVoices(picks: AgentVoicePicks): Promise<string> {
+    const session = sessionRef.current
+    if (!session || !active) return 'Saved. Your next conversation uses these voices.'
+    await session.setAgentVoices(picks)
+    return 'Saved. Each agent uses its new voice from its next reply.'
   }
 
   async function end() {
@@ -129,6 +139,8 @@ export default function App() {
       </header>
 
       <p className="notice">TalkIMS recognises enrolled voices (Voices tab). Business features arrive in later phases.</p>
+
+      <AgentVoices onSave={saveVoices} />
 
       {error && (
         <div className="error" role="alert">

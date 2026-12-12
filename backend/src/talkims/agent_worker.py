@@ -10,6 +10,7 @@ Run:
 
 from __future__ import annotations
 
+import json
 import logging
 import os
 
@@ -33,9 +34,10 @@ from livekit.agents.voice.events import (
 )
 from livekit.plugins import noise_cancellation, silero
 
+from talkims import agent_voices
 from talkims.agents.bargein import BargeInProbe, aec_warmup, interruption_options, stop_speech
 from talkims.agents.ending import SILENCE_SECONDS, SilenceWatch
-from talkims.agents.primary import PrimaryAgent
+from talkims.agents.primary import Call, PrimaryAgent
 from talkims.agents.providers import build_llm, build_stt, build_tts, describe
 from talkims.identity.room_tokens import accepted_session_kind
 from talkims.platform.config import get_worker_settings
@@ -43,6 +45,7 @@ from talkims.platform.config import get_worker_settings
 logger = logging.getLogger("talkims.worker")
 
 RPC_INTERRUPT = "talkims.interrupt"
+RPC_AGENT_VOICES = "talkims.agent_voices"
 
 settings = get_worker_settings()
 
@@ -75,6 +78,7 @@ async def entrypoint(ctx: JobContext) -> None:
         logger.warning("rejecting job %s: unexpected dispatch metadata", ctx.job.id)
         return
 
+    job_meta = json.loads(ctx.job.metadata or "{}")  # JSON, checked by accepted_session_kind
     ctx.log_context_fields = {"room": ctx.room.name, "session_kind": session_kind}
     logger.info("job accepted room=%s providers: %s", ctx.room.name, describe(settings))
 
@@ -132,8 +136,17 @@ async def entrypoint(ctx: JobContext) -> None:
         logger.info("interrupt requested by %s", data.caller_identity)
         return stop_speech(session, probe)
 
+    async def _handle_agent_voices(data: rtc.RpcInvocationData) -> str:
+        # Voice picker on the Talk page: {agent: person}. Unknown agents or people are
+        # dropped (that agent keeps its default); each agent uses it from its next reply.
+        call = session.current_agent.call
+        call.picks = agent_voices.valid(json.loads(data.payload))
+        logger.info("agent voices set by %s: %s", data.caller_identity, call.picks)
+        return json.dumps(call.picks)
+
     await session.start(
-        agent=PrimaryAgent(),
+        # The voices picked on the Talk page before the call (sent with the session request).
+        agent=PrimaryAgent(Call(picks=agent_voices.valid(job_meta.get("agent_voices")))),
         room=ctx.room,
         room_options=room_io.RoomOptions(
             # Only standard (browser) participants are listened to. A simulation's caller
@@ -154,6 +167,7 @@ async def entrypoint(ctx: JobContext) -> None:
 
     # session.start() connects to the room; the local participant only exists after that.
     ctx.room.local_participant.register_rpc_method(RPC_INTERRUPT, _handle_interrupt)
+    ctx.room.local_participant.register_rpc_method(RPC_AGENT_VOICES, _handle_agent_voices)
     probe.attach_audio_output()
 
 

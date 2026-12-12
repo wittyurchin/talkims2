@@ -63,6 +63,8 @@ async def call_api(method: str, path: str, **kwargs) -> dict | list:
 
 
 class InventoryAgent(VoiceAgent):
+    persona = "inventory"
+
     def __init__(self, call: Call | None = None, chat_ctx=NOT_GIVEN) -> None:
         super().__init__(INVENTORY_INSTRUCTIONS, call, chat_ctx)
 

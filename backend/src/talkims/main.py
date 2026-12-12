@@ -15,6 +15,7 @@ from fastapi.responses import JSONResponse
 from talkims.identity.service import AuthError
 from talkims.platform.config import get_api_settings
 from talkims.routes import (
+    agent_voices,
     conversations,
     health,
     hr,
@@ -55,7 +56,16 @@ def create_app() -> FastAPI:
             "X-TalkIMS-Client",
         ],
     )
-    for routes in (health, voice_session, identity, voices, conversations, inventory, hr):
+    for routes in (
+        health,
+        voice_session,
+        agent_voices,
+        identity,
+        voices,
+        conversations,
+        inventory,
+        hr,
+    ):
         app.include_router(routes.router)
 
     @app.exception_handler(AuthError)

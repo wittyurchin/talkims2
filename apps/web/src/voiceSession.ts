@@ -65,6 +65,17 @@ export interface SessionCallbacks {
   onMicEnabled(enabled: boolean): void
 }
 
+export type AgentVoicePicks = Record<string, string> // agent -> person (voice picker)
+export const AGENT_VOICES_KEY = 'talkims.agentVoices' // saved on this device
+
+export function savedAgentVoices(): AgentVoicePicks {
+  try {
+    return JSON.parse(localStorage.getItem(AGENT_VOICES_KEY) ?? '{}') as AgentVoicePicks
+  } catch {
+    return {}
+  }
+}
+
 export class SessionError extends Error {
   code: 'mic' | 'access-code' | 'api' | 'livekit' | 'agent'
   constructor(code: SessionError['code'], message: string) {
@@ -76,6 +87,7 @@ export class SessionError extends Error {
 const CONNECT_TIMEOUT_MS = 15_000
 const AGENT_JOIN_TIMEOUT_MS = 20_000
 const RPC_INTERRUPT = 'talkims.interrupt'
+const RPC_AGENT_VOICES = 'talkims.agent_voices'
 const BARGEIN_TOPIC = 'talkims.bargein'
 
 interface VoiceSessionResponse {
@@ -104,7 +116,8 @@ export class VoiceSession {
     this.cb = cb
   }
 
-  async start(accessCode: string | null): Promise<void> {
+  /** agentVoices: the voice picker's {agent: person}, used from the agent's greeting on. */
+  async start(accessCode: string | null, agentVoices: Record<string, string> = {}): Promise<void> {
     this.endedByUser = false
 
     // 1. Microphone permission first, so the error is about the mic, not the network.
@@ -113,7 +126,7 @@ export class VoiceSession {
 
     // 2. Room token from the TalkIMS API (same origin; proxied in dev).
     this.cb.onPhase('requesting-token')
-    const grant = await requestVoiceSession(accessCode)
+    const grant = await requestVoiceSession(accessCode, agentVoices)
 
     // 3. Connect to LiveKit Cloud.
     this.cb.onPhase('connecting')
@@ -185,6 +198,17 @@ export class VoiceSession {
     } catch (e) {
       console.warn('interrupt RPC failed', e)
     }
+  }
+
+  /** Change the agents' voices mid-call; each agent uses its new voice from its next reply. */
+  async setAgentVoices(picks: Record<string, string>): Promise<void> {
+    if (!this.room || !this.agentIdentity) return
+    await this.room.localParticipant.performRpc({
+      destinationIdentity: this.agentIdentity,
+      method: RPC_AGENT_VOICES,
+      payload: JSON.stringify(picks),
+      responseTimeout: 5_000,
+    })
   }
 
   async setMicEnabled(enabled: boolean): Promise<void> {
@@ -356,13 +380,20 @@ async function ensureMicrophonePermission(): Promise<void> {
   }
 }
 
-async function requestVoiceSession(accessCode: string | null): Promise<VoiceSessionResponse> {
+async function requestVoiceSession(
+  accessCode: string | null,
+  agentVoices: Record<string, string>,
+): Promise<VoiceSessionResponse> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }
   if (accessCode) headers['X-TalkIMS-Access-Code'] = accessCode
   let res: Response
   try {
     res = await withTimeout(
-      fetch('/api/voice/session', { method: 'POST', headers }),
+      fetch('/api/voice/session', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ agent_voices: agentVoices }),
+      }),
       10_000,
       'timed out',
     )
