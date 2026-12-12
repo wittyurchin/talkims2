@@ -22,7 +22,8 @@ What P1 does **not** include: sign-in, voice identification, specialists, busine
 | `backend/src/talkims/routes/` | api | HTTP endpoints, one file per feature (health, voice session, identity, voices, conversations) |
 | `backend/src/talkims/models/` | api | Database tables, one file per feature |
 | `backend/src/talkims/agent_worker.py` | agent-worker | LiveKit Agents worker: explicit dispatch, one `AgentSession` per room |
-| `backend/src/talkims/agents/` | agent-worker | Primary agent, inventory and HR specialists, provider factory (STT/TTS/LLM from config) |
+| `backend/src/talkims/agents/` | agent-worker | The colleagues (general, inventory, HR), provider factory (STT/TTS/LLM from config) |
+| `backend/src/talkims/colleagues.py`, `router.py` | agent-worker | Colleague names and roles; the router that decides who answers each turn |
 | `backend/src/talkims/identity/` | api | PIN login and sessions (`service.py`), room tokens, seed data ([Identity](#identity-employee-sign-in)) |
 | `backend/src/talkims/voiceid.py` | api | Voice matching |
 | `backend/src/talkims/horilla.py` | agent-worker | Signing in to Horilla HR as an employee; horilla-mcp called as them |
@@ -106,7 +107,7 @@ cd apps/web && npm run build && npm run lint
 
 ## Identity: employee sign-in
 
-Pick your name, enter a 6-digit PIN on the keypad. Voice sessions still run as guests; linking them to sign-in is the next step.
+Pick your name, enter a 6-digit PIN on the keypad. Talking never needs sign-in (product.md: hands-free floor workers). The voice says who is speaking, and writes (leave, material requests) ask for this PIN in the conversation. Today it is said aloud; typing it on the keypad during a call is not built yet.
 
 ```bash
 cd backend && uv run python -m talkims.identity.seed
@@ -129,7 +130,7 @@ The **Voices** tab enrols voice samples per employee (record, play back, delete,
 
 ## Inventory: stock and material requests (InvenTree over MCP)
 
-The inventory lives in [InvenTree](https://inventree.org), the open-source inventory system. Ask about stock, materials or products and the primary agent hands the call to the inventory specialist (`backend/src/talkims/agents/inventory.py`). It reads through InvenTree's official MCP plugin, exposing 4 of its 56 tools (`list_parts`, `list_locations`, `list_stock_items`, `list_purchase_orders`), each trimmed to the fields a spoken answer needs. It raises material requests with one tool of its own, since the plugin is read-only: a purchase order to the item's supplier through InvenTree's REST API.
+The inventory lives in [InvenTree](https://inventree.org), the open-source inventory system. Ask about stock, materials or products and the router hands the turn to Ravi, the inventory colleague (`backend/src/talkims/agents/inventory.py`). It reads through InvenTree's official MCP plugin, exposing 4 of its 56 tools (`list_parts`, `list_locations`, `list_stock_items`, `list_purchase_orders`), each trimmed to the fields a spoken answer needs. It raises material requests with one tool of its own, since the plugin is read-only: a purchase order to the item's supplier through InvenTree's REST API.
 
 Start InvenTree (once; shared by every worktree) and load the demo company:
 
@@ -140,7 +141,7 @@ uv run --directory backend python -m talkims.inventree_seed
 
 (`python -m talkims.identity.seed` loads it too when InvenTree is running; so does the VM's seed job.) The UI is at http://localhost:8090 (`talkims` / `talkims-demo`): **Purchasing → Purchase Orders** shows the requests the agent raised.
 
-Try: "How much magenta ink do we have?" (6 kg, below its 10 kg minimum), "Syahi kitni bachi hai?", "What's running low?", "Half kg cake box kitne ready hain?", then "Order 25 kg of magenta ink", confirm with "yes", and ask "What's the status of that request?".
+Try: "How much magenta ink do we have?" (6 kg, below its 10 kg minimum), "Syahi kitni bachi hai?", "What's running low?", "Half kg cake box kitne ready hain?", then "Order 25 kg of magenta ink", confirm with "yes", say your PIN (Ravi: 602948), and ask "What's the status of that request?".
 
 - Demo data (`inventree_seed.py`, built from the company's real customer POs and SKU/BOM sheets, with errors corrected): 27 raw materials (FBB board, kraft and duplex reels, inks, chemicals) with their suppliers and prices, 15 finished cartons with bills of materials, stock in four stores (Paper Godown, Ink & Chemical Store, Finished Goods Store, Dispatch Bay), the customers' POs as sales orders, build orders and restock purchase orders. The docstring lists what was corrected or invented.
 - A request is a purchase order (PO-0005, …) with status Pending, to the item's preferred supplier at its price, delivered to the item's store. Its description names the item, quantity, store and the recognised caller (context only, not verified). The agent uses one InvenTree service account; employees aren't InvenTree users.
@@ -148,7 +149,7 @@ Try: "How much magenta ink do we have?" (6 kg, below its 10 kg minimum), "Syahi 
 
 ## HR: leave balance and leave requests (Horilla HR over MCP)
 
-Leave lives in [Horilla HR](https://github.com/horilla-opensource/horilla), an open-source HRMS. Ask about leave and the primary agent hands the call to the HR specialist (`backend/src/talkims/agents/hr.py`). It reads through [horilla-mcp](https://github.com/ByTusharGarg/horilla-mcp) (`get_my_leave_balance`, `list_my_leave_requests`, `list_holidays`), each call made **as the employee speaking**. The worker signs in to Horilla as them (their employee code, e.g. `acm-002`, and the demo password) and sends that token with every tool call (horilla-mcp's delegated mode). So everyone, in calls at the same time, hears their own leave.
+Leave lives in [Horilla HR](https://github.com/horilla-opensource/horilla), an open-source HRMS. Ask about leave and the router hands the turn to Shruti, the HR colleague (`backend/src/talkims/agents/hr.py`). It reads through [horilla-mcp](https://github.com/ByTusharGarg/horilla-mcp) (`get_my_leave_balance`, `list_my_leave_requests`, `list_holidays`), each call made **as the employee speaking**. The worker signs in to Horilla as them (their employee code, e.g. `acm-002`, and the demo password) and sends that token with every tool call (horilla-mcp's delegated mode). So everyone, in calls at the same time, hears their own leave.
 
 Start Horilla (once; shared by every worktree). The first boot migrates for about 4 minutes, then `horilla-seed` adds the company, the demo employees (reporting to Priya), leave types, weekends, holidays, balances and past requests:
 
@@ -166,6 +167,21 @@ Try: "How many leaves do I have left?" (Ravi: 9 casual, 8 sick, 12 earned, with 
 
 - Demo data: `deploy/horilla/seed.py` covers the people in `identity/seed.py`. People added later in the Voices tab have no Horilla account, so HR can't answer for them.
 - Tests: `tests/test_hr.py` (horilla-mcp answering as two employees at once, plus a real-LLM conversation: balance, apply, wrong then right PIN, status, then an inventory question). It deletes the request it makes and is skipped when Horilla isn't running. Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/hr.yaml`.
+
+## Colleagues and routing: Maya, Ravi, Shruti
+
+TalkIMS is a team of AI colleagues, one per capability: **Maya** (`general`: greetings, what the team can do, clarifying, and saying honestly what isn't available), **Ravi** (`inventory`) and **Shruti** (`hr`). Each has their own voice (`agent_voices.py`, keyed by capability). Rename them per deployment with `TALKIMS_COLLEAGUES`, e.g. `{"hr": {"name": "Priya"}}`; names are presentation only.
+
+**Who answers each turn** is decided by the router (`backend/src/talkims/router.py`), not by the colleagues and not by matching names:
+- At the end of every spoken turn, a small LLM (`TALKIMS_ROUTER_MODEL`, default `gemini-3.5-flash-lite`, no thinking, JSON schema output) reads the latest message, the last few lines of the call, who is talking and their task state, and returns `{decision: continue|switch|clarify|unsupported, capability, intent, confidence, reason}`. It runs at the same time as voice recognition.
+- Plain code (`router.policy`) acts on it: continue stays; a switch hands the turn straight to that colleague (LiveKit `update_agent`, no hop through Maya); clarify, unsupported and switches below 0.6 confidence go to Maya with an instruction. An invalid, failed or slow (`TALKIMS_ROUTER_TIMEOUT_SECONDS`, 1.5 s) decision means: stay.
+- Task state (`idle`, `in_progress`, `awaiting_reply`, `completed`) comes from the conversation: a colleague's reply ending in a question means the next turn is likely its answer, so "yes, submit it" stays with Shruti.
+- The router never runs tools and never sees identity: it only picks who answers.
+
+Every turn logs one `route <from>: '<text>' -> <to> (<decision>/<intent> <confidence>, <seconds>)` line, and the Talk page's response-time breakdown shows the routing time.
+
+- Tests: `tests/test_routing.py` (schema, policy, failures, handoffs; plus a real-LLM Hinglish/Hindi conversation). Voice: `simulations/colleagues.yaml`.
+- Benchmark: `backend/benchmarks/routing/` — `test.jsonl` (173 turns, written and labelled without seeing the router), `speech.py` (speaks them with Sarvam TTS and transcribes them with the worker's STT settings into `stt.jsonl`), `run.py` (router vs the old handoff design, `results.json`). Files named `@heldout` are the first, untouched run; after it, the colleagues' descriptions gained the reference formats (a miss seen in that run), so the later run is no longer held out. The benchmark turns were written for the earlier demo data (cement at Pune Site, MR-/LR- references), before inventory and HR moved to InvenTree and Horilla.
 
 ## Barge-in testing
 

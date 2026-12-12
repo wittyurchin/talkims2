@@ -1,0 +1,7217 @@
+[
+ {
+  "id": "t001",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8104377089766786,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 576,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock levels of a material at a specific site."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.239598542015301,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 578,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock levels of a material at a specific site."
+   }
+  }
+ },
+ {
+  "id": "t002",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6328162910067476,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking for their leave balance, which is an HR-specific task."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7290105000138283,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking for their leave balance, which is handled by the HR specialist."
+   }
+  }
+ },
+ {
+  "id": "t003",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8483206660021096,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 593,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The user wants to raise a material request for cement, which is an inventory task."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8743795840127859,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 592,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The user is asking to raise a material request for cement, which falls under inventory management."
+   }
+  }
+ },
+ {
+  "id": "t004",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7489135000214446,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 576,
+    "output": 67
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking for the status of a material request (LR-2001)."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8552391659759451,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 576,
+    "output": 71
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking for the status of a material request (LR2001), which falls under inventory."
+   }
+  }
+ },
+ {
+  "id": "t005",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8038999999989755,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 591,
+    "output": 72
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking for the status of a material request (MR-1003), which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9870264159981161,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 593,
+    "output": 75
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking about the status of a material request (MR1003), which falls under Ravi's inventory domain."
+   }
+  }
+ },
+ {
+  "id": "t006",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7589749580074567,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 595,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The user wants to apply for leave, which is handled by the HR specialist Shruti."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7474565830198117,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 596,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is requesting leave, which falls under HR's responsibility."
+   }
+  }
+ },
+ {
+  "id": "t007",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0496412920183502,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 574,
+    "output": 66
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking about the availability of sand in Nashik, which is an inventory stock query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9119018329947721,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 575,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking about the stock of sand (ret) at the Nashik site."
+   }
+  }
+ },
+ {
+  "id": "t008",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0036241670022719,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The user wants to order materials, which is an inventory task."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.3371672499924898,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The user wants to order materials, which is an inventory task."
+   }
+  }
+ },
+ {
+  "id": "t009",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.1143110840057489,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking about the status of their leave request, which falls under HR."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.0079753340105526,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 586,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking about the status of their leave request, which falls under HR."
+   }
+  }
+ },
+ {
+  "id": "t010",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.591314916004194,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 571,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user is asking about their earned leave balance, which is an HR-related query."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9666963750205468,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 571,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user is asking about their earned leave balance, which is an HR-related query."
+   }
+  }
+ },
+ {
+  "id": "t011",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.3051791249890812,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 60
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The user wants to raise a material request for cement at the Pune site."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9970457080053166,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 63
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The user is requesting to raise a material request for cement, which is an inventory task."
+   }
+  }
+ },
+ {
+  "id": "t012",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8930024160072207,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is requesting leave, which falls under HR's responsibility."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6991229580016807,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is requesting leave due to sickness, which falls under HR."
+   }
+  }
+ },
+ {
+  "id": "t013",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7799057079828344,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 65
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information about cement at a specific site, which is handled by the inventory specialist."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8218515829939861,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 589,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The employee is asking for stock information about cement at a specific site, which falls under inventory management."
+   }
+  }
+ },
+ {
+  "id": "t014",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.004688624991104,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 572,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user is asking about their remaining casual leave balance, which is an HR-related query."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7234962499933317,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 573,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about their remaining casual leave balance, which is an HR function."
+   }
+  }
+ },
+ {
+  "id": "t015",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7799302919884212,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 591,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is requesting leave due to illness, which falls under HR's responsibility."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9803033330244943,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 593,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "Employee is requesting leave due to illness, which is handled by the HR specialist."
+   }
+  }
+ },
+ {
+  "id": "t016",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8153200419910718,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 596,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The user is requesting to raise a material request for steel at the Nashik site."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7262862500210758,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 599,
+    "output": 67
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The user wants to raise a material request for steel at the Nashik site, which is an inventory task."
+   }
+  }
+ },
+ {
+  "id": "t017",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6644695829891134,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 579,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The user is asking about the status of a material request (MR-1002)."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0594928749778774,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 579,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The user is asking about the status of a material request (MR1002)."
+   }
+  }
+ },
+ {
+  "id": "t018",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.1214337080018595,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 613,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is requesting to apply for leave, which is a core HR task."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6627974590228405,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 615,
+    "output": 64
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is requesting to apply for leave, which is a core function of the HR specialist."
+   }
+  }
+ },
+ {
+  "id": "t019",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7308742080058437,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 586,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for the stock of bricks at a specific site, which is an inventory query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6849773329740856,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking about material stock at a specific site, which is Ravi's area."
+   }
+  }
+ },
+ {
+  "id": "t020",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7481022500141989,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 572,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking about the status of their leave application."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7802506659936626,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 575,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The user is asking about the status of their leave application."
+   }
+  }
+ },
+ {
+  "id": "t021",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7744333749869838,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee wants to apply for leave, which is handled by the HR specialist."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.0397370000137016,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 591,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee wants to apply for leave, which is handled by the HR specialist."
+   }
+  }
+ },
+ {
+  "id": "t022",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.3962014169956092,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for the stock level of a specific material at a specific site."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.5098634159949142,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 590,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking for the stock level of a specific material at a specific site."
+   }
+  }
+ },
+ {
+  "id": "t023",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6678045410080813,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 571,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user is asking about their sick leave balance, which is an HR-related query."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7392763330135494,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 576,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about their remaining sick leave balance, which is an HR query."
+   }
+  }
+ },
+ {
+  "id": "t024",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.1209763749793638,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The user is asking for the status of a material request, which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6828187080100179,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 592,
+    "output": 70
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking for the status of a material request, which falls under the inventory specialist's domain."
+   }
+  }
+ },
+ {
+  "id": "t025",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8186922500026412,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 619,
+    "output": 65
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for the stock of cement at the Pune site, which is an inventory-related query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7708963750046678,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 65
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for the stock of cement at the Pune site, which is an inventory-related query."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0399560420191847,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 623,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for the stock of cement at a specific site, which is an inventory query."
+   }
+  }
+ },
+ {
+  "id": "t026",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7930136669892818,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 581,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user is asking about their remaining leave balance in Odia."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6851068329997361,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 574,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.95,
+    "reason": "The user is asking about their remaining leave balance in Odia."
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6786029170034453,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 582,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user is asking about their remaining leave balance in Odia."
+   }
+  }
+ },
+ {
+  "id": "t027",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0712960840028245,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 634,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The user is requesting to raise a material request for cement at the Nashik site."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0292675420059822,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The user is requesting cement for the Nashik site, which falls under inventory management."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.1944925420102663,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 641,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The user is requesting to raise a material request for cement at the Nashik site."
+   }
+  }
+ },
+ {
+  "id": "t028",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0605392919969745,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 72
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking for the status of a material request (LR-2002), which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7307591669959947,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 67
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking about the status of a material request (LR 2002)."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7230609159742016,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 622,
+    "output": 66
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking about the status of a material request (LR2002)."
+   }
+  }
+ },
+ {
+  "id": "t029",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.101729542016983,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 591,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking for the stock quantity of 12mm rods in the warehouse."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6372791670146398,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 580,
+    "output": 65
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking about the stock of 12mm rods at the Chakan warehouse."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6196827910025604,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 594,
+    "output": 65
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking for the stock quantity of 12mm rods at a specific site."
+   }
+  }
+ },
+ {
+  "id": "t030",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8532778329972643,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 63
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking for their remaining leave balance, which is handled by the HR specialist."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9001060829905327,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 608,
+    "output": 62
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking for their leave balance, which is handled by the HR specialist."
+   }
+  }
+ },
+ {
+  "id": "t031",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.0271100829995703,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 583,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to be connected to HR."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7115081250085495,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The user explicitly requested to be connected to HR."
+   }
+  }
+ },
+ {
+  "id": "t032",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8478629580058623,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 572,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The user explicitly asked to speak with someone in inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6288353329873644,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 573,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The user explicitly asked to speak with someone in inventory."
+   }
+  }
+ },
+ {
+  "id": "t033",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7529641250148416,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "Employee explicitly requested to speak with the inventory/stores team."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6814520829939283,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 593,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with the inventory team."
+   }
+  }
+ },
+ {
+  "id": "t034",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5722956249956042,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with HR."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9864919999963604,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 599,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with HR."
+   }
+  }
+ },
+ {
+  "id": "t035",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7907241659995634,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with the inventory specialist."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6101526670099702,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with the inventory specialist."
+   }
+  }
+ },
+ {
+  "id": "t036",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6537825829873327,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user explicitly asked to check their leave balance, which is an HR function."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7669468329986557,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee explicitly asked to check their leave balance, which is an HR task."
+   }
+  }
+ },
+ {
+  "id": "t037",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.840256416995544,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 596,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The user explicitly requested to speak with the HR specialist."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.1149637500056997,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 598,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.95,
+    "reason": "The user explicitly requested HR to handle their query."
+   }
+  }
+ },
+ {
+  "id": "t038",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7883785000012722,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with the inventory specialist."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.66929320798954,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with the inventory specialist."
+   }
+  }
+ },
+ {
+  "id": "t039",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8093930000031833,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 572,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "Employee explicitly requested to speak with the HR specialist."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7268141249951441,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 573,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The user explicitly requested to speak with the HR specialist."
+   }
+  }
+ },
+ {
+  "id": "t040",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6414195410034154,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with the HR department."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.1885410419781692,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with the HR department."
+   }
+  }
+ },
+ {
+  "id": "t041",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.1999390000128187,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 590,
+    "output": 65
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at a specific site, which falls under the inventory specialist's domain."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6764065829920582,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 592,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking for stock levels at the Pune site, which is an inventory request."
+   }
+  }
+ },
+ {
+  "id": "t042",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7565014580031857,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 583,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The user explicitly requested to speak with HR."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.048548833001405,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with HR."
+   }
+  }
+ },
+ {
+  "id": "t043",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7014312079991214,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 608,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly asked to speak with the store person, which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6213224999955855,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly asked to speak with the store department."
+   }
+  }
+ },
+ {
+  "id": "t044",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.731744874996366,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 611,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with HR."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.2841469580016565,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The user explicitly requested to speak with HR."
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9655899589997716,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 616,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with HR."
+   }
+  }
+ },
+ {
+  "id": "t045",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8088552090048324,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The user explicitly requested to speak with the inventory department in Odia."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7325390409969259,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 575,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The user explicitly requested to speak with the inventory department."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6181058330112137,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 590,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The user explicitly requested to speak with the inventory department."
+   }
+  }
+ },
+ {
+  "id": "t046",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6595862499962095,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 586,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user is asking for their leave balance, which is handled by the HR specialist Shruti."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7609863340039738,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about their leave balance, which is handled by Shruti in HR."
+   }
+  }
+ },
+ {
+  "id": "t047",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6172017079952639,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 589,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for the stock of cement in Nashik, which is an inventory query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7016794999944977,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 577,
+    "output": 65
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking for the stock of cement in Nasik, which is an inventory request."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7809330000018235,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 591,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking Ravi to check cement stock in Nashik."
+   }
+  }
+ },
+ {
+  "id": "t048",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6876240409910679,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with Shruti."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6714450000145007,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 589,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The user explicitly requested to speak with Shruti, who handles HR matters."
+   }
+  }
+ },
+ {
+  "id": "t049",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9133340829866938,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The employee is asking about cement stock at a specific site, which is an inventory query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7901079999865033,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The employee is asking about material stock, which is Ravi's area."
+   }
+  }
+ },
+ {
+  "id": "t050",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6882741249864921,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking for their sick leave balance, which is an HR-related query."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6262512079847511,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking for leave balance, which is an HR task."
+   }
+  }
+ },
+ {
+  "id": "t051",
+  "clean": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.6499920829955954,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "help",
+    "confidence": 1.0,
+    "reason": "The employee is asking about the general capabilities of the assistant team."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.8071068330027629,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "help",
+    "confidence": 1.0,
+    "reason": "The employee is asking about the capabilities of the assistant team, which is handled by Maya."
+   }
+  }
+ },
+ {
+  "id": "t052",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0928089169901796,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "goodbye",
+    "confidence": 1.0,
+    "reason": "The employee is thanking the current colleague and closing the conversation."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9622164999891538,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "goodbye",
+    "confidence": 1.0,
+    "reason": "The employee is thanking the current colleague and closing the conversation."
+   }
+  }
+ },
+ {
+  "id": "t053",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6823331249761395,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock levels of bricks at a specific site, which is an inventory request."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8681000000215136,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 589,
+    "output": 50
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at a specific site, which is Ravi's area."
+   }
+  }
+ },
+ {
+  "id": "t054",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.2540681670070626,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with Shruti, who handles HR matters."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6739693330018781,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with Shruti."
+   }
+  }
+ },
+ {
+  "id": "t055",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6142583749897312,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 74
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking for the status of a material request (MR-1001), which falls under the inventory specialist's domain."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8202936669986229,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 69
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "The employee is asking for the status of another leave request, which falls under Shruti's responsibility."
+   }
+  }
+ },
+ {
+  "id": "t056",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9057937090110499,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking about material stock at a specific site, which is Ravi's area."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6339070409885608,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The employee is asking for stock information at a specific site, which is Ravi's area."
+   }
+  }
+ },
+ {
+  "id": "t057",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.692816374998074,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "Employee explicitly requested to speak with Shruti."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7829834170115646,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with Shruti."
+   }
+  }
+ },
+ {
+  "id": "t058",
+  "clean": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.7210513339960016,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with Maya."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.9559724160062615,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "The employee explicitly requested to speak with Maya."
+   }
+  }
+ },
+ {
+  "id": "t059",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5825681659916881,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 615,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about their leave balance, which is handled by Shruti."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8135944579844363,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 608,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about their leave balance, which is handled by Shruti in HR."
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8481908749963623,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 617,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about their leave balance, which is handled by the HR specialist Shruti."
+   }
+  }
+ },
+ {
+  "id": "t060",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6691625830135308,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 647,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The employee is asking about material stock in Pune, which is an inventory query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7868727909808513,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 638,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking about stock levels in Pune, which is an inventory query."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8528443749819417,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 649,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The employee is asking about material stock in Pune, which is Ravi's domain."
+   }
+  }
+ },
+ {
+  "id": "t061",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5774334580055438,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about their leave balance, which is handled by the HR specialist."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6635605420160573,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 589,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about their leave balance, which is an HR function."
+   }
+  }
+ },
+ {
+  "id": "t062",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7303572499949951,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 63
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information, which is Ravi's area, despite mentioning Shruti."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8109202079940587,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 614,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking for stock information, which is Ravi's area, despite mentioning Shruti."
+   }
+  }
+ },
+ {
+  "id": "t063",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6099392909964081,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 611,
+    "output": 73
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking about the status of a material request (MR-1004), which falls under Ravi's inventory domain."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6819847919978201,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 76
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The employee is asking about the status of a material request (MR1004), which falls under inventory specialist Ravi's domain."
+   }
+  }
+ },
+ {
+  "id": "t064",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6281973340082914,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 579,
+    "output": 67
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking about the stock status of PVC pipes at a specific site, which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.4094126669806428,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 581,
+    "output": 69
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking about material stock levels at a specific site, which falls under the inventory specialist's domain."
+   }
+  }
+ },
+ {
+  "id": "t065",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8373948340013158,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 608,
+    "output": 69
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking about the status of a leave request (LR-2003), which falls under HR."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.3353708329959773,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 71
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "The employee is asking about the status of a leave request (LR2003), which falls under HR."
+   }
+  }
+ },
+ {
+  "id": "t066",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8832305829855613,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 614,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is asking to raise a material request for cement, which falls under inventory management."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7346590840024874,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 613,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee wants to raise a material request for cement, which is an inventory task."
+   }
+  }
+ },
+ {
+  "id": "t067",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6361196249781642,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 63
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.95,
+    "reason": "The employee is requesting to apply for leave, which is an HR task."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6423240829899441,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 615,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.95,
+    "reason": "The employee wants to apply for leave, which is an HR task."
+   }
+  }
+ },
+ {
+  "id": "t068",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7330028750002384,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "Employee is asking to check stock of sand at Pune site, which is an inventory task."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6856402499834076,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 64
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The employee is asking to re-verify the stock level of cement at the Pune site."
+   }
+  }
+ },
+ {
+  "id": "t069",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8803731670195702,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 69
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking for the status of a leave request (LR-2004), which falls under HR."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9671638329746202,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 74
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking for the status of a leave request (LR 2004), which falls under Shruti's HR domain."
+   }
+  }
+ },
+ {
+  "id": "t070",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7940936250088271,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 616,
+    "output": 72
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The employee is asking about the status of a material request (MR-1005), which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8062639159907121,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 618,
+    "output": 71
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The employee is asking about the status of a material request (MR1005), which falls under inventory."
+   }
+  }
+ },
+ {
+  "id": "t071",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9433813329960685,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 65
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.95,
+    "reason": "The employee wants to place a material request for cement, which is an inventory task."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8921041249996051,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 614,
+    "output": 64
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.95,
+    "reason": "The employee wants to place an order for material, which is an inventory task."
+   }
+  }
+ },
+ {
+  "id": "t072",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8186099169834051,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 593,
+    "output": 66
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "The employee is asking to verify the status of a leave request, which falls under HR."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5936073340126313,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 595,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "The employee is asking to verify the status of their leave request."
+   }
+  }
+ },
+ {
+  "id": "t073",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8527037500170991,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.95,
+    "reason": "The employee is asking for their remaining leave balance, which is an HR task."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9520180829858873,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 586,
+    "output": 66
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.95,
+    "reason": "The employee is asking for their remaining leave balance, which is handled by the HR specialist."
+   }
+  }
+ },
+ {
+  "id": "t074",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8124128750059754,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 656,
+    "output": 70
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking to check the stock of sand at the Nashik site, which is an inventory-related request."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6288824999937788,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 641,
+    "output": 64
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The employee is asking to check stock at the Nasik site, which falls under inventory."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9095125409949105,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 660,
+    "output": 67
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The employee is asking to check the stock of sand at the Nashik site, which falls under inventory."
+   }
+  }
+ },
+ {
+  "id": "t075",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.870088499999838,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 630,
+    "output": 72
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking for the status of a material request (MR-1002), which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0426444999757223,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 615,
+    "output": 72
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking for the status of a material request (MR 1002), which falls under inventory."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.2241093340271618,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 635,
+    "output": 72
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking for the status of a material request (MR 1002), which falls under inventory."
+   }
+  }
+ },
+ {
+  "id": "t076",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.167955292010447,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 65
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock at another site, which is a follow-up to the previous inventory query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7591574580001179,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at another site, which is a follow-up to the previous inventory query."
+   }
+  }
+ },
+ {
+  "id": "t077",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9207052499987185,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 595,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information for another material, which is a follow-up to the previous inventory query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6058294580143411,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 596,
+    "output": 58
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information for another material at the same site."
+   }
+  }
+ },
+ {
+  "id": "t078",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.0606684580270667,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 63
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "leave_question",
+    "confidence": 0.95,
+    "reason": "The employee is asking a follow-up question about leave policies related to their balance."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8368635829829145,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "leave_question",
+    "confidence": 0.95,
+    "reason": "The employee is asking a follow-up question regarding leave policies which falls under HR's domain."
+   }
+  }
+ },
+ {
+  "id": "t079",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7446106660063379,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 69
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The user is asking for the status of another leave request, which is a follow-up to the previous HR query."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.759312709007645,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 69
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking for the status of another leave request, which is a follow-up to the previous HR query."
+   }
+  }
+ },
+ {
+  "id": "t080",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.823703125002794,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 69
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The user is asking for a follow-up detail regarding the delivery status of a material request already being handled by Ravi."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7715166670095641,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 71
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The employee is asking for a follow-up detail regarding the delivery status of a material request previously discussed with Ravi."
+   }
+  }
+ },
+ {
+  "id": "t081",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0667090420029126,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 618,
+    "output": 60
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The user is asking for a repeat of the request number provided by Ravi."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0578111670038197,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 620,
+    "output": 60
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking for a repeat of the request number provided by Ravi."
+   }
+  }
+ },
+ {
+  "id": "t082",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8333941670134664,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 623,
+    "output": 64
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about their remaining leave balance following the leave request just processed by Shruti."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.0077799169812351,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 624,
+    "output": 64
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about their remaining leave balance following the leave request just processed by Shruti."
+   }
+  }
+ },
+ {
+  "id": "t083",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9196487919834908,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "inventory_question",
+    "confidence": 0.95,
+    "reason": "The user is asking about the scope of material requests, which is Ravi's domain."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7953845419979189,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 65
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "inventory_question",
+    "confidence": 0.95,
+    "reason": "The user is asking about the scope of material requests, which is an inventory-related query."
+   }
+  }
+ },
+ {
+  "id": "t084",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6420653329987545,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 62
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "inventory_question",
+    "confidence": 0.95,
+    "reason": "The employee is asking for an opinion on inventory sufficiency for a specific project task."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7727902919868939,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 70
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "inventory_question",
+    "confidence": 0.95,
+    "reason": "The user is asking for an opinion on inventory sufficiency for a specific project task, which falls under Ravi's expertise."
+   }
+  }
+ },
+ {
+  "id": "t085",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7900405419932213,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 598,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at another site, which is a follow-up to the previous inventory query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8526462500158232,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 598,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at another site, which is a follow-up to the previous inventory query."
+   }
+  }
+ },
+ {
+  "id": "t086",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8086172500043176,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 67
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information for a different material, which is a follow-up to the previous inventory query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9680943749845028,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 68
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The employee is asking for stock information for a different material size, which is a follow-up to the previous inventory query."
+   }
+  }
+ },
+ {
+  "id": "t087",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7482796249969397,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 592,
+    "output": 68
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking for another type of leave balance, which is a follow-up to the previous HR query."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7755822080071084,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 593,
+    "output": 68
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user is asking for another type of leave balance, which is a follow-up to the previous HR query."
+   }
+  }
+ },
+ {
+  "id": "t088",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.1203455420036335,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 69
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking for a follow-up on the status of their leave request, which Shruti is already handling."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7125732080021407,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 62
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking for a follow-up on the status of their leave request."
+   }
+  }
+ },
+ {
+  "id": "t089",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.2124999170191586,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 621,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The user is asking about the status of the material request just created."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8451579579850659,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 621,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking for the status of the material request just created."
+   }
+  }
+ },
+ {
+  "id": "t090",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7590527919819579,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at another site, which is a follow-up to the previous inventory query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8913947079854552,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at another site, which is a follow-up to the previous inventory query."
+   }
+  }
+ },
+ {
+  "id": "t091",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7181334170163609,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 595,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking for the balance of another leave type, which is a follow-up to the previous HR query."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8588188749854453,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 68
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking for the balance of another leave type (sick leave) following a previous inquiry about leave balance."
+   }
+  }
+ },
+ {
+  "id": "t092",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8036733329936396,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The user is asking for follow-up details regarding the status of the material request previously discussed with Ravi."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.2075200419931207,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The user is asking for follow-up details regarding the status of the material request previously discussed with Ravi."
+   }
+  }
+ },
+ {
+  "id": "t093",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8473695830034558,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 630,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at another site, which is a follow-up to the previous inventory query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8168207090056967,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 627,
+    "output": 69
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking for stock information at another site, which is a follow-up to the previous inventory query."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9100723749725148,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 631,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at another site, which is a follow-up to the previous inventory query."
+   }
+  }
+ },
+ {
+  "id": "t094",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9231633339950349,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 624,
+    "output": 70
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking for the balance of another leave type, which is a follow-up to the previous leave balance query."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8348015420197044,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 619,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking for their sick leave balance as a follow-up to the previous leave balance inquiry."
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.895416750019649,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 626,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking for their sick leave balance as a follow-up to the previous leave balance inquiry."
+   }
+  }
+ },
+ {
+  "id": "t095",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9824705409992021,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 640,
+    "output": 74
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The user is asking for an update on the status of their leave request, which is a follow-up to the previous interaction with Shruti."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8816893750044983,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 631,
+    "output": 74
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking for an update on the status of their leave request, which is a follow-up to the previous interaction with Shruti."
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.0180426250153687,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 640,
+    "output": 74
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The user is asking for an update on the status of their leave request, which is a follow-up to the previous interaction with Shruti."
+   }
+  }
+ },
+ {
+  "id": "t096",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7763511250086594,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user is asking about leave balance, which is handled by the HR specialist Shruti."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.0793801250110846,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user is asking about leave balance, which is handled by the HR specialist."
+   }
+  }
+ },
+ {
+  "id": "t097",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8360693750146311,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The user is asking about material stock at a specific site, which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8532103750039823,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking about material stock at a specific site, which is an inventory query."
+   }
+  }
+ },
+ {
+  "id": "t098",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.3781532919965684,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 625,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is requesting materials, which falls under the inventory specialist's domain."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.791828749992419,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 627,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is requesting materials, which falls under inventory specialist Ravi's domain."
+   }
+  }
+ },
+ {
+  "id": "t099",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8990306250052527,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The user is asking about a leave request status, which falls under HR's domain."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7930868749972433,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 608,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The user is asking about a leave request status, which falls under HR's responsibility."
+   }
+  }
+ },
+ {
+  "id": "t100",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9793377910100389,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 599,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information, which is Ravi's responsibility."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.239338332990883,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at a specific site, which is Ravi's responsibility."
+   }
+  }
+ },
+ {
+  "id": "t101",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9784929580055177,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 622,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The user wants to apply for leave, which is an HR task."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9161452080006711,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 623,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee explicitly wants to apply for leave, which is an HR task."
+   }
+  }
+ },
+ {
+  "id": "t102",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8415621670137625,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 69
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking for the status of a material request (MR-1002), which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9112717090174556,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The user is asking for the status of a material request (MR), which falls under inventory."
+   }
+  }
+ },
+ {
+  "id": "t103",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9351433749834541,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 598,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about sick leave balance, which is an HR matter."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8215455419849604,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 598,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user is asking about their sick leave balance, which falls under HR."
+   }
+  }
+ },
+ {
+  "id": "t104",
+  "clean": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.8081905000144616,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "help",
+    "confidence": 1.0,
+    "reason": "The employee is asking about the general capabilities of the team."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.8651674170105252,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "help",
+    "confidence": 1.0,
+    "reason": "The employee is asking about the team's capabilities, which is handled by the general assistant."
+   }
+  }
+ },
+ {
+  "id": "t105",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8202208330039866,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about their leave balance, which is an HR-related query."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.746505832998082,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about leave balance, which is an HR query."
+   }
+  }
+ },
+ {
+  "id": "t106",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.330635499994969,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The employee is asking for stock information at a specific site, which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8560214579920284,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at a specific site, which falls under inventory."
+   }
+  }
+ },
+ {
+  "id": "t107",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0032569589966442,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 626,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee explicitly wants to raise a material request, which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8827140409848653,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 627,
+    "output": 65
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee explicitly wants to raise a material request, which falls under the inventory specialist's domain."
+   }
+  }
+ },
+ {
+  "id": "t108",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8579891250119545,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The user is asking for the status of another material request, which falls under Ravi's inventory expertise."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8536354590032715,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 69
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The user is asking for the status of another material request, which is a follow-up to the previous inventory query."
+   }
+  }
+ },
+ {
+  "id": "t109",
+  "clean": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 1.1093976669944823,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "help",
+    "confidence": 1.0,
+    "reason": "The employee is asking about the team's capabilities, which is handled by the general assistant."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.741195417009294,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "help",
+    "confidence": 1.0,
+    "reason": "The user is asking about the team's capabilities, which is handled by the general assistant."
+   }
+  }
+ },
+ {
+  "id": "t110",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7856037499732338,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking for leave balance, which is an HR task."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9581479999760631,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking for leave balance, which is an HR task."
+   }
+  }
+ },
+ {
+  "id": "t111",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8139380840002559,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking about material stock levels at a specific site, which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.692124708002666,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The employee is asking about stock levels of pipes at a specific site, which is an inventory query."
+   }
+  }
+ },
+ {
+  "id": "t112",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.959098958002869,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 611,
+    "output": 72
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The employee is asking about the status of a material request (MR-1003), which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8222646249923855,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 69
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking about the status of a material request (MR 1003), which falls under inventory."
+   }
+  }
+ },
+ {
+  "id": "t113",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8663367079861928,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 645,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about leave balance, which is an HR matter."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9887639170046896,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 636,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The employee is asking about their leave balance, which is an HR query."
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9202883749967441,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 649,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user is asking about leave balance, which is an HR query."
+   }
+  }
+ },
+ {
+  "id": "t114",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7120510000095237,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 649,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking about material stock in Pune, which is an inventory query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8414143749978393,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 639,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The employee is asking about material stock levels in Pune, which is an inventory query."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7325723329850007,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 651,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking about material stock in Pune, which is an inventory query."
+   }
+  }
+ },
+ {
+  "id": "t115",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7077328329905868,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 630,
+    "output": 72
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking for the status of a material request (MR-1001), which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.994312249997165,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 628,
+    "output": 72
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking for the status of a material request (MR 1001), which falls under inventory."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8802042090101168,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 633,
+    "output": 72
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The employee is asking for the status of a material request (MR-1001), which falls under inventory."
+   }
+  }
+ },
+ {
+  "id": "t116",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6284172080049757,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 594,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is providing the requested information to complete the leave application process."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9086114160018042,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 595,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is providing the requested information to complete the leave application process."
+   }
+  }
+ },
+ {
+  "id": "t117",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7865214579796884,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 624,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is providing the dates for the leave application requested in the previous turn."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7549376669921912,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 625,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is providing the dates for the leave application requested in the previous turn."
+   }
+  }
+ },
+ {
+  "id": "t118",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.75484312500339,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 637,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is providing the reason for their leave application as requested by Shruti."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8515308339847252,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 638,
+    "output": 63
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is providing the reason for the leave request as requested by Shruti."
+   }
+  }
+ },
+ {
+  "id": "t119",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.617655082984129,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 625,
+    "output": 56
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "acknowledgement",
+    "confidence": 1.0,
+    "reason": "The employee is confirming the leave submission request previously initiated with Shruti."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7321332909923512,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 627,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is confirming the leave submission details previously discussed with Shruti."
+   }
+  }
+ },
+ {
+  "id": "t120",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.85715754199191,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 631,
+    "output": 62
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is modifying the leave dates for the current request being processed by Shruti."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7519460420007817,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 631,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is providing a correction to the leave dates for the ongoing application process."
+   }
+  }
+ },
+ {
+  "id": "t121",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7060864160011988,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 630,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is correcting the leave type for the ongoing leave application process."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7146319579915144,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 634,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is correcting the leave type for the ongoing leave application process."
+   }
+  }
+ },
+ {
+  "id": "t122",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8189733750186861,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 596,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is providing the item name requested by Ravi to complete the material request."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8777646670059767,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 62
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The user is providing the item name requested by Ravi to proceed with the material request."
+   }
+  }
+ },
+ {
+  "id": "t123",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8888695839850698,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 60
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is providing the quantity for the material request Ravi is currently processing."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8531742909981403,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 611,
+    "output": 60
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is providing the quantity requested by Ravi to complete the material request."
+   }
+  }
+ },
+ {
+  "id": "t124",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8066384590056259,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 626,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is providing the site location requested by Ravi to complete the material request."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7743036250176374,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 627,
+    "output": 62
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The user is providing the site location to complete the material request process initiated with Ravi."
+   }
+  }
+ },
+ {
+  "id": "t125",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8704614590096753,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 636,
+    "output": 52
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "acknowledgement",
+    "confidence": 1.0,
+    "reason": "The employee is confirming the request details to proceed."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8487672920164187,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 637,
+    "output": 52
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "acknowledgement",
+    "confidence": 1.0,
+    "reason": "The employee is confirming the request details to proceed."
+   }
+  }
+ },
+ {
+  "id": "t126",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9719073340238538,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 636,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user is asking about leave balance, which is an HR query."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8584588340017945,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 637,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "The user is asking about leave balance, which is an HR query."
+   }
+  }
+ },
+ {
+  "id": "t127",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7024700419860892,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 623,
+    "output": 58
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is confirming the material request details previously discussed with Ravi."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7152158340031747,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 621,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is confirming the request to raise the material order."
+   }
+  }
+ },
+ {
+  "id": "t128",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6730168749927543,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 60
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is providing the quantity requested by Ravi to complete the material request."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7853083750233054,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 591,
+    "output": 62
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is providing the quantity and unit for the material request Ravi is currently processing."
+   }
+  }
+ },
+ {
+  "id": "t129",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6748355419840664,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 596,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is providing the dates for the leave application requested in the previous turn."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7466611669806298,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is providing the dates for the leave application requested in the previous turn."
+   }
+  }
+ },
+ {
+  "id": "t130",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7494338749966118,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 617,
+    "output": 63
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is providing a correction to the leave application details currently being processed by Shruti."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8809486249811016,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 620,
+    "output": 62
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is correcting the reason for the leave application currently being processed by Shruti."
+   }
+  }
+ },
+ {
+  "id": "t131",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8298642910085618,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 63
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is specifying the type of leave requested in response to Shruti's question."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.958217582985526,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is specifying the type of leave (sick leave) in response to Shruti's question."
+   }
+  }
+ },
+ {
+  "id": "t132",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0209176669886801,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is confirming the material request Ravi proposed."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9597053750185296,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is confirming the material request previously discussed with Ravi."
+   }
+  }
+ },
+ {
+  "id": "t133",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9484949999896344,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is providing the site location requested by Ravi to complete the material request."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8396302910114173,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is providing the site location requested by Ravi to complete the material request."
+   }
+  }
+ },
+ {
+  "id": "t134",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7052127920032945,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 653,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is confirming the leave application submission."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8392602910171263,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 650,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "The employee is confirming the leave application request."
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.763380958000198,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 655,
+    "output": 51
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "acknowledgement",
+    "confidence": 1.0,
+    "reason": "The employee is confirming the leave application submission."
+   }
+  }
+ },
+ {
+  "id": "t135",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.099811124993721,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 60
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is providing the quantity requested by Ravi to complete the material request."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7218582500063349,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 48
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is providing the quantity requested by Ravi to complete the material request."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6229565409885254,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 613,
+    "output": 60
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is providing the quantity requested by Ravi to complete the material request."
+   }
+  }
+ },
+ {
+  "id": "t136",
+  "clean": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 1.3217041660100222,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 583,
+    "output": 62
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.7,
+    "reason": "The user is referring to a previous request but it is unclear which domain it belongs to."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.9303290840180125,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 58
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.7,
+    "reason": "The user is referring to a previous interaction but the context is unclear."
+   }
+  }
+ },
+ {
+  "id": "t137",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0070959169825073,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 568,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.9,
+    "reason": "The user is asking about quantity remaining, which relates to inventory stock."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8571441670064814,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 569,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.85,
+    "reason": "The user is asking about stock levels, which falls under inventory."
+   }
+  }
+ },
+ {
+  "id": "t138",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8159429579973221,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 608,
+    "output": 67
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at a different location, which is a follow-up to the previous inventory query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7387029159872327,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 608,
+    "output": 67
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at a different location, which is a follow-up to the previous inventory query."
+   }
+  }
+ },
+ {
+  "id": "t139",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.0954562920087483,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 76
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "The employee is asking for details regarding the status of their leave request, which is a follow-up to the previous interaction with Shruti."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7089049580099527,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 67
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "leave_question",
+    "confidence": 0.95,
+    "reason": "The employee is asking for details regarding their leave request status, which is within Shruti's domain."
+   }
+  }
+ },
+ {
+  "id": "t140",
+  "clean": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.78011658298783,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 50
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.8,
+    "reason": "The user is asking for help but has not specified the domain, so Maya should clarify."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.723734291997971,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 62
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.8,
+    "reason": "The user is asking for help but has not specified the domain, so Maya should clarify."
+   }
+  }
+ },
+ {
+  "id": "t141",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9297492499754298,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 583,
+    "output": 67
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.8,
+    "reason": "The user is asking for the status of a request, which is typically related to inventory material requests."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 1.1119100420037284,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 70
+   },
+   "decision": {
+    "decision": "clarify",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.8,
+    "reason": "The employee asked to check a request status but did not specify if it is for leave (HR) or material (Inventory)."
+   }
+  }
+ },
+ {
+  "id": "t142",
+  "clean": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.7625800000096206,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 66
+   },
+   "decision": {
+    "decision": "clarify",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.8,
+    "reason": "The user is asking for a status but it is unclear if they mean leave status or material request status."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.7591624580090865,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 66
+   },
+   "decision": {
+    "decision": "clarify",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.7,
+    "reason": "The employee is asking for a status but it is unclear if they mean leave status or material request status."
+   }
+  }
+ },
+ {
+  "id": "t143",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9841433749825228,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 598,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is providing details for the material request Ravi is currently processing."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9572387920052279,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "The employee is providing details for the material request Ravi is currently processing."
+   }
+  }
+ },
+ {
+  "id": "t144",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.086593834013911,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 581,
+    "output": 70
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.85,
+    "reason": "The user is asking about the status of a request, which is typically related to material requests in this context."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.004423999984283,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 582,
+    "output": 69
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.8,
+    "reason": "The user is asking about the status of a request, which is typically related to leave requests in this context."
+   }
+  }
+ },
+ {
+  "id": "t145",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.752058207988739,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 52
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking for a follow-up on the status of their leave request."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8440687089751009,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 62
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 1.0,
+    "reason": "The employee is asking for a follow-up on the status of their leave request."
+   }
+  }
+ },
+ {
+  "id": "t146",
+  "clean": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.722875290986849,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 65
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.7,
+    "reason": "The user is asking for clarification on a previous context that is not clear, so Maya should handle it."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.7305322079919279,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 65
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.8,
+    "reason": "The user is asking what happened in Odia, which is ambiguous and requires clarification from the general assistant."
+   }
+  },
+  "stt_od": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.8458852499898057,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 67
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.7,
+    "reason": "The user is asking for clarification on a previous context that is not clear, so the general assistant should handle it."
+   }
+  }
+ },
+ {
+  "id": "t147",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7153972079977393,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 632,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at other sites, which is a follow-up to the previous inventory query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0214702910161577,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 629,
+    "output": 68
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "The employee is asking for stock at another site, which is a follow-up to the previous inventory query."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.965111124998657,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 632,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 1.0,
+    "reason": "The user is asking for stock information at other sites, which is a follow-up to the previous inventory query."
+   }
+  }
+ },
+ {
+  "id": "t148",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7407373750174884,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.9,
+    "reason": "The user is asking for inventory stock, which is Ravi's domain."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7259516250051092,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 590,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.9,
+    "reason": "The user is asking for inventory stock first, which is Ravi's domain."
+   }
+  }
+ },
+ {
+  "id": "t149",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7109300410083961,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 578,
+    "output": 66
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.9,
+    "reason": "The user is asking for leave balance which is an HR task, despite also asking about inventory."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7536996669950895,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 579,
+    "output": 69
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.9,
+    "reason": "The user is asking for leave balance, which is an HR task. The inventory query will be handled after."
+   }
+  }
+ },
+ {
+  "id": "t150",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7713597500114702,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.95,
+    "reason": "The user wants to apply for leave, which is an HR task."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7641482500184793,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.95,
+    "reason": "The user wants to apply for leave, which is an HR task."
+   }
+  }
+ },
+ {
+  "id": "t151",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8332440000085626,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.9,
+    "reason": "The user is requesting to order cement, which is an inventory task."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9845037079940084,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 78
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.9,
+    "reason": "The user wants to apply for leave, which is an HR task. The cement request will need to be handled by Ravi after the leave request is processed."
+   }
+  }
+ },
+ {
+  "id": "t152",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9483407500083558,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 617,
+    "output": 72
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking for the status of a material request (MR-1001), which falls under inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.767428374994779,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 619,
+    "output": 72
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking for the status of a material request (MR 1001), which falls under inventory."
+   }
+  }
+ },
+ {
+  "id": "t153",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9753455000172835,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 592,
+    "output": 72
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.9,
+    "reason": "The user is asking about leave balance, which is an HR query. The inventory part will be handled after the HR part."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8287344999844208,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 593,
+    "output": 72
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.9,
+    "reason": "The user is asking about leave balance, which is an HR task. The inventory part will need to be handled by Ravi."
+   }
+  }
+ },
+ {
+  "id": "t154",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8492306249972899,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 70
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "The user explicitly asks to check the status of a leave request (LR-2001) first."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7419290830148384,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 616,
+    "output": 73
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "The user explicitly asks to check the status of a leave request (LR2001) before returning to inventory matters."
+   }
+  }
+ },
+ {
+  "id": "t155",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8593830830068327,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 624,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.9,
+    "reason": "The user is asking about leave balance, which is an HR query."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8550440419930965,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 76
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.9,
+    "reason": "The user is asking about leave balance and cement stock; since the leave balance is the primary query and requires HR, I am routing to HR."
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9121749170008115,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 626,
+    "output": 66
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.9,
+    "reason": "The user is asking about leave balance which is an HR query, despite also asking about inventory."
+   }
+  }
+ },
+ {
+  "id": "t156",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.8068291249801405,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 51
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 1.0,
+    "reason": "Salary inquiries are not handled by the team."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.8119522090128157,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 586,
+    "output": 51
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 1.0,
+    "reason": "Salary queries are not handled by the team."
+   }
+  }
+ },
+ {
+  "id": "t157",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.954706708987942,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 572,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "unsupported",
+    "confidence": 0.9,
+    "reason": "Attendance marking is not a supported feature for any colleague."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8789531669754069,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 571,
+    "output": 52
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.85,
+    "reason": "The user is asking to mark attendance, which is an HR-related task."
+   }
+  }
+ },
+ {
+  "id": "t158",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.911320874991361,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 68
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 1.0,
+    "reason": "The user is asking for the status of another material request/order, which falls under Ravi's inventory expertise."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9121672079782002,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 70
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "The user is asking for the status of a purchase order, which falls under the inventory specialist's domain."
+   }
+  }
+ },
+ {
+  "id": "t159",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.8360117500124034,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "The user is asking for IT support which is not handled by the team."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.8661175830056891,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "Password reset is an IT task which is unsupported by the team."
+   }
+  }
+ },
+ {
+  "id": "t160",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.7859412079851609,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 586,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "Travel booking is not supported by any colleague."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.8581945000041742,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 56
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "Booking travel is not a supported service by any colleague."
+   }
+  }
+ },
+ {
+  "id": "t161",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.8579642080003396,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.9,
+    "reason": "Leave policy document is not part of HR leave balance/application tasks, routing to general."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.78020008400199,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 66
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "leave_question",
+    "confidence": 0.95,
+    "reason": "The employee is asking for a document related to leave policy, which falls under HR's domain."
+   }
+  }
+ },
+ {
+  "id": "t162",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.8503151249897201,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "Salary slips are not handled by any colleague."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.7321156249963678,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "Salary slips are not handled by any colleague."
+   }
+  }
+ },
+ {
+  "id": "t163",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.859901040996192,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "The employee is asking about vendor invoice payments, which is not handled by HR or inventory."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.8305106670013629,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "The employee is asking about vendor invoice payments, which is not handled by HR or inventory."
+   }
+  }
+ },
+ {
+  "id": "t164",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8159591669973452,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.95,
+    "reason": "The employee is asking about their attendance or leave balance, which falls under HR."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7492173750069924,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.95,
+    "reason": "The employee is asking about their attendance/leave balance, which falls under HR."
+   }
+  }
+ },
+ {
+  "id": "t165",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.7597592079837341,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 599,
+    "output": 67
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "The employee is asking about a contractor bill, which is not handled by inventory, HR, or general assistant."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.8067635420011356,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "The employee is asking about bill processing, which is not handled by inventory or HR."
+   }
+  }
+ },
+ {
+  "id": "t166",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.8141051249986049,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 1.0,
+    "reason": "The user is asking about salary, which is not handled by any colleague."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.6681361250230111,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "The employee is asking about salary (darama), which is unsupported."
+   }
+  },
+  "stt_od": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.7533696659957059,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 1.0,
+    "reason": "The employee is asking about salary, which is not handled by any colleague."
+   }
+  }
+ },
+ {
+  "id": "t167",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.6749825410079211,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 654,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "The employee is reporting a laptop issue which is an IT request, not handled by HR."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.7295041670149658,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 642,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "The employee is reporting an IT issue which is not handled by HR or inventory."
+   }
+  },
+  "stt_od": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.900457333016675,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 658,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "The user is reporting an IT issue which is not handled by HR or Inventory."
+   }
+  }
+ },
+ {
+  "id": "t168",
+  "clean": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.8490199170191772,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 567,
+    "output": 51
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "greeting",
+    "confidence": 1.0,
+    "reason": "The employee is initiating a conversation with a greeting."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.8627083329774905,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 569,
+    "output": 51
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "greeting",
+    "confidence": 1.0,
+    "reason": "The employee is initiating a conversation with a greeting."
+   }
+  }
+ },
+ {
+  "id": "t169",
+  "clean": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.7076381249935366,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 569,
+    "output": 48
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "greeting",
+    "confidence": 1.0,
+    "reason": "The employee is greeting the assistant."
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.6963733749871608,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 571,
+    "output": 48
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "greeting",
+    "confidence": 1.0,
+    "reason": "The employee is greeting the assistant."
+   }
+  }
+ },
+ {
+  "id": "t170",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.2719846249965485,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 618,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "acknowledgement",
+    "confidence": 1.0,
+    "reason": "The employee is thanking the HR specialist for completing the leave request."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9694692089979071,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 619,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "acknowledgement",
+    "confidence": 1.0,
+    "reason": "The employee is thanking the HR specialist for completing the leave request."
+   }
+  }
+ },
+ {
+  "id": "t171",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7698361670190934,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 598,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "goodbye",
+    "confidence": 1.0,
+    "reason": "The employee is thanking the colleague and ending the conversation."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9232824170030653,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "goodbye",
+    "confidence": 1.0,
+    "reason": "The employee is closing the conversation with the inventory specialist."
+   }
+  }
+ },
+ {
+  "id": "t172",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8037178750091698,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 639,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "goodbye",
+    "confidence": 1.0,
+    "reason": "The employee is saying goodbye after receiving the requested information."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9259914169961121,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 636,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "goodbye",
+    "confidence": 1.0,
+    "reason": "The employee is saying goodbye and thanking the HR specialist."
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8038373749877792,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 640,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "goodbye",
+    "confidence": 1.0,
+    "reason": "The employee is saying goodbye after receiving the requested information."
+   }
+  }
+ },
+ {
+  "id": "t173",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9011327080079354,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 613,
+    "output": 43
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "goodbye",
+    "confidence": 1.0,
+    "reason": "The employee is ending the conversation with the current colleague."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7255920419993345,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 615,
+    "output": 51
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "goodbye",
+    "confidence": 1.0,
+    "reason": "The employee is ending the conversation with Ravi."
+   }
+  }
+ }
+]

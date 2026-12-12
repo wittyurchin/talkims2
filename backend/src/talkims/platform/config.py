@@ -72,6 +72,20 @@ class ApiSettings(LiveKitSettings):
     talkims_log_level: str = "INFO"
 
 
+class ColleagueSettings(BaseSettings):
+    """The AI colleagues' names, if not the defaults (talkims.colleagues). Both processes."""
+
+    model_config = SettingsConfigDict(env_file=_ENV_FILES, extra="ignore")
+
+    # JSON per capability, e.g. {"hr": {"name": "Priya"}}. Empty: Maya, Ravi, Shruti.
+    talkims_colleagues: dict[str, dict[str, str]] = Field(default_factory=dict)
+
+    @field_validator("talkims_colleagues", mode="before")
+    @classmethod
+    def _blank_is_default(cls, v: object) -> object:
+        return {} if isinstance(v, str) and not v.strip() else v
+
+
 ReasoningProvider = Literal["google", "anthropic"]
 SpeechProvider = Literal["sarvam"]
 
@@ -103,6 +117,10 @@ class WorkerSettings(LiveKitSettings):
     talkims_llm_model: str = "gemini-4-hydrogen"
     google_api_key: SecretStr | None = None
     anthropic_api_key: SecretStr | None = None
+    # The router (talkims.router): a small Gemini model that decides, every turn, which
+    # colleague answers. Always Google (GOOGLE_API_KEY), whatever the reasoning provider.
+    talkims_router_model: str = "gemini-3.5-flash-lite"
+    talkims_router_timeout_seconds: float = Field(default=1.5, ge=0.3, le=5.0)
 
     # Barge-in tuning. Seconds of user speech before the agent stops talking
     # (SDK default 0.5), and seconds at the start of the first agent reply during
@@ -125,8 +143,10 @@ class WorkerSettings(LiveKitSettings):
         missing: list[str] = []
         if self.talkims_speech_provider == "sarvam" and not self.sarvam_api_key:
             missing.append("SARVAM_API_KEY (required by TALKIMS_SPEECH_PROVIDER=sarvam)")
-        if self.talkims_llm_provider == "google" and not self.google_api_key:
-            missing.append("GOOGLE_API_KEY (required by TALKIMS_LLM_PROVIDER=google)")
+        if not self.google_api_key:
+            missing.append(
+                "GOOGLE_API_KEY (required by the router, and by TALKIMS_LLM_PROVIDER=google)"
+            )
         if self.talkims_llm_provider == "anthropic" and not self.anthropic_api_key:
             missing.append("ANTHROPIC_API_KEY (required by TALKIMS_LLM_PROVIDER=anthropic)")
         if missing:
@@ -174,3 +194,8 @@ def get_api_settings() -> ApiSettings:
 @lru_cache
 def get_worker_settings() -> WorkerSettings:
     return WorkerSettings()  # type: ignore[call-arg]
+
+
+@lru_cache
+def get_colleague_settings() -> ColleagueSettings:
+    return ColleagueSettings()

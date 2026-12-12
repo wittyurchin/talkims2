@@ -1,0 +1,389 @@
+{
+ "test_items": 173,
+ "systems": {
+  "baseline [stt]": {
+   "items": 173,
+   "answerer_accuracy": "164/173 (94.8%)",
+   "answerer_accuracy_95ci": [
+    0.904,
+    0.972
+   ],
+   "strict_accuracy (answerer + clarify/unsupported note)": "145/173 (83.8%)",
+   "false_handoff_rate": "1/74 (1.4%)",
+   "missed_handoff_rate": "6/99 (6.1%)",
+   "task_continuation_accuracy": "20/20 (100.0%)",
+   "schema_validity": "173/173 (100.0%)",
+   "latency_ms": {
+    "p50": 2146,
+    "p95": 4541
+   },
+   "llm_requests_to_decide": 1.23,
+   "lang:en": "72/74 (97.3%)",
+   "lang:hi": "32/33 (97.0%)",
+   "lang:hinglish": "36/40 (90.0%)",
+   "lang:od": "24/26 (92.3%)",
+   "category:ambiguous": "12/12 (100.0%)",
+   "category:chitchat": "6/6 (100.0%)",
+   "category:colleague_address": "10/15 (66.7%)",
+   "category:colleague_mention": "15/15 (100.0%)",
+   "category:explicit_department": "15/15 (100.0%)",
+   "category:followup": "19/20 (95.0%)",
+   "category:mid_workflow": "20/20 (100.0%)",
+   "category:multi_intent": "8/8 (100.0%)",
+   "category:no_department": "30/30 (100.0%)",
+   "category:topic_switch": "17/20 (85.0%)",
+   "category:unsupported": "12/12 (100.0%)"
+  },
+  "router-gemini-3.1-flash-lite@heldout [clean]": {
+   "items": 173,
+   "answerer_accuracy": "162/173 (93.6%)",
+   "answerer_accuracy_95ci": [
+    0.89,
+    0.964
+   ],
+   "strict_accuracy (answerer + clarify/unsupported note)": "162/173 (93.6%)",
+   "false_handoff_rate": "7/74 (9.5%)",
+   "missed_handoff_rate": "2/99 (2.0%)",
+   "task_continuation_accuracy": "20/20 (100.0%)",
+   "schema_validity": "173/173 (100.0%)",
+   "latency_ms": {
+    "p50": 816,
+    "p95": 1200
+   },
+   "clarify_precision": "4/4",
+   "clarify_recall": "4/7",
+   "intent_accuracy": "151/173 (87.3%)",
+   "tokens_per_request": {
+    "input": 602,
+    "output": 62
+   },
+   "usd_per_1000_requests": 0.2433,
+   "lang:en": "67/74 (90.5%)",
+   "lang:hi": "31/33 (93.9%)",
+   "lang:hinglish": "39/40 (97.5%)",
+   "lang:od": "25/26 (96.2%)",
+   "category:ambiguous": "9/12 (75.0%)",
+   "category:chitchat": "6/6 (100.0%)",
+   "category:colleague_address": "15/15 (100.0%)",
+   "category:colleague_mention": "15/15 (100.0%)",
+   "category:explicit_department": "15/15 (100.0%)",
+   "category:followup": "19/20 (95.0%)",
+   "category:mid_workflow": "20/20 (100.0%)",
+   "category:multi_intent": "6/8 (75.0%)",
+   "category:no_department": "28/30 (93.3%)",
+   "category:topic_switch": "19/20 (95.0%)",
+   "category:unsupported": "10/12 (83.3%)"
+  },
+  "router-gemini-3.1-flash-lite@heldout [stt]": {
+   "items": 173,
+   "answerer_accuracy": "161/173 (93.1%)",
+   "answerer_accuracy_95ci": [
+    0.883,
+    0.96
+   ],
+   "strict_accuracy (answerer + clarify/unsupported note)": "161/173 (93.1%)",
+   "false_handoff_rate": "6/74 (8.1%)",
+   "missed_handoff_rate": "4/99 (4.0%)",
+   "task_continuation_accuracy": "20/20 (100.0%)",
+   "schema_validity": "173/173 (100.0%)",
+   "latency_ms": {
+    "p50": 820,
+    "p95": 1189
+   },
+   "clarify_precision": "5/5",
+   "clarify_recall": "5/7",
+   "intent_accuracy": "152/173 (87.9%)",
+   "tokens_per_request": {
+    "input": 602,
+    "output": 62
+   },
+   "usd_per_1000_requests": 0.244,
+   "lang:en": "68/74 (91.9%)",
+   "lang:hi": "30/33 (90.9%)",
+   "lang:hinglish": "38/40 (95.0%)",
+   "lang:od": "25/26 (96.2%)",
+   "category:ambiguous": "10/12 (83.3%)",
+   "category:chitchat": "6/6 (100.0%)",
+   "category:colleague_address": "14/15 (93.3%)",
+   "category:colleague_mention": "15/15 (100.0%)",
+   "category:explicit_department": "15/15 (100.0%)",
+   "category:followup": "19/20 (95.0%)",
+   "category:mid_workflow": "20/20 (100.0%)",
+   "category:multi_intent": "7/8 (87.5%)",
+   "category:no_department": "28/30 (93.3%)",
+   "category:topic_switch": "19/20 (95.0%)",
+   "category:unsupported": "8/12 (66.7%)"
+  },
+  "router-gemini-3.1-flash-lite@heldout [stt_od]": {
+   "items": 26,
+   "answerer_accuracy": "25/26 (96.2%)",
+   "answerer_accuracy_95ci": [
+    0.811,
+    0.993
+   ],
+   "strict_accuracy (answerer + clarify/unsupported note)": "25/26 (96.2%)",
+   "false_handoff_rate": "0/10 (0.0%)",
+   "missed_handoff_rate": "0/16 (0.0%)",
+   "task_continuation_accuracy": "2/2 (100.0%)",
+   "schema_validity": "26/26 (100.0%)",
+   "latency_ms": {
+    "p50": 880,
+    "p95": 1194
+   },
+   "clarify_precision": "1/1",
+   "clarify_recall": "1/1",
+   "intent_accuracy": "23/26 (88.5%)",
+   "tokens_per_request": {
+    "input": 627,
+    "output": 62
+   },
+   "usd_per_1000_requests": 0.2502,
+   "lang:od": "25/26 (96.2%)",
+   "category:ambiguous": "2/2 (100.0%)",
+   "category:chitchat": "1/1 (100.0%)",
+   "category:colleague_address": "3/3 (100.0%)",
+   "category:colleague_mention": "2/2 (100.0%)",
+   "category:explicit_department": "2/2 (100.0%)",
+   "category:followup": "3/3 (100.0%)",
+   "category:mid_workflow": "2/2 (100.0%)",
+   "category:multi_intent": "1/1 (100.0%)",
+   "category:no_department": "4/5 (80.0%)",
+   "category:topic_switch": "3/3 (100.0%)",
+   "category:unsupported": "2/2 (100.0%)"
+  },
+  "router-gemini-3.5-flash-lite [clean]": {
+   "items": 173,
+   "answerer_accuracy": "169/173 (97.7%)",
+   "answerer_accuracy_95ci": [
+    0.942,
+    0.991
+   ],
+   "strict_accuracy (answerer + clarify/unsupported note)": "168/173 (97.1%)",
+   "false_handoff_rate": "2/74 (2.7%)",
+   "missed_handoff_rate": "2/99 (2.0%)",
+   "task_continuation_accuracy": "20/20 (100.0%)",
+   "schema_validity": "173/173 (100.0%)",
+   "latency_ms": {
+    "p50": 570,
+    "p95": 759
+   },
+   "clarify_precision": "5/5",
+   "clarify_recall": "5/7",
+   "intent_accuracy": "156/173 (90.2%)",
+   "tokens_per_request": {
+    "input": 620,
+    "output": 56
+   },
+   "usd_per_1000_requests": 0.3249,
+   "lang:en": "70/74 (94.6%)",
+   "lang:hi": "33/33 (100.0%)",
+   "lang:hinglish": "40/40 (100.0%)",
+   "lang:od": "26/26 (100.0%)",
+   "category:ambiguous": "11/12 (91.7%)",
+   "category:chitchat": "6/6 (100.0%)",
+   "category:colleague_address": "15/15 (100.0%)",
+   "category:colleague_mention": "15/15 (100.0%)",
+   "category:explicit_department": "15/15 (100.0%)",
+   "category:followup": "19/20 (95.0%)",
+   "category:mid_workflow": "20/20 (100.0%)",
+   "category:multi_intent": "8/8 (100.0%)",
+   "category:no_department": "30/30 (100.0%)",
+   "category:topic_switch": "20/20 (100.0%)",
+   "category:unsupported": "10/12 (83.3%)"
+  },
+  "router-gemini-3.5-flash-lite [stt]": {
+   "items": 173,
+   "answerer_accuracy": "169/173 (97.7%)",
+   "answerer_accuracy_95ci": [
+    0.942,
+    0.991
+   ],
+   "strict_accuracy (answerer + clarify/unsupported note)": "167/173 (96.5%)",
+   "false_handoff_rate": "2/74 (2.7%)",
+   "missed_handoff_rate": "2/99 (2.0%)",
+   "task_continuation_accuracy": "20/20 (100.0%)",
+   "schema_validity": "173/173 (100.0%)",
+   "latency_ms": {
+    "p50": 569,
+    "p95": 778
+   },
+   "clarify_precision": "4/4",
+   "clarify_recall": "4/7",
+   "intent_accuracy": "158/173 (91.3%)",
+   "tokens_per_request": {
+    "input": 620,
+    "output": 55
+   },
+   "usd_per_1000_requests": 0.3246,
+   "lang:en": "71/74 (95.9%)",
+   "lang:hi": "32/33 (97.0%)",
+   "lang:hinglish": "40/40 (100.0%)",
+   "lang:od": "26/26 (100.0%)",
+   "category:ambiguous": "11/12 (91.7%)",
+   "category:chitchat": "6/6 (100.0%)",
+   "category:colleague_address": "15/15 (100.0%)",
+   "category:colleague_mention": "15/15 (100.0%)",
+   "category:explicit_department": "15/15 (100.0%)",
+   "category:followup": "19/20 (95.0%)",
+   "category:mid_workflow": "20/20 (100.0%)",
+   "category:multi_intent": "8/8 (100.0%)",
+   "category:no_department": "30/30 (100.0%)",
+   "category:topic_switch": "20/20 (100.0%)",
+   "category:unsupported": "10/12 (83.3%)"
+  },
+  "router-gemini-3.5-flash-lite [stt_od]": {
+   "items": 26,
+   "answerer_accuracy": "26/26 (100.0%)",
+   "answerer_accuracy_95ci": [
+    0.871,
+    1.0
+   ],
+   "strict_accuracy (answerer + clarify/unsupported note)": "26/26 (100.0%)",
+   "false_handoff_rate": "0/10 (0.0%)",
+   "missed_handoff_rate": "0/16 (0.0%)",
+   "task_continuation_accuracy": "2/2 (100.0%)",
+   "schema_validity": "26/26 (100.0%)",
+   "latency_ms": {
+    "p50": 588,
+    "p95": 670
+   },
+   "clarify_precision": "1/1",
+   "clarify_recall": "1/1",
+   "intent_accuracy": "25/26 (96.2%)",
+   "tokens_per_request": {
+    "input": 645,
+    "output": 55
+   },
+   "usd_per_1000_requests": 0.3301,
+   "lang:od": "26/26 (100.0%)",
+   "category:ambiguous": "2/2 (100.0%)",
+   "category:chitchat": "1/1 (100.0%)",
+   "category:colleague_address": "3/3 (100.0%)",
+   "category:colleague_mention": "2/2 (100.0%)",
+   "category:explicit_department": "2/2 (100.0%)",
+   "category:followup": "3/3 (100.0%)",
+   "category:mid_workflow": "2/2 (100.0%)",
+   "category:multi_intent": "1/1 (100.0%)",
+   "category:no_department": "5/5 (100.0%)",
+   "category:topic_switch": "3/3 (100.0%)",
+   "category:unsupported": "2/2 (100.0%)"
+  },
+  "router-gemini-3.5-flash-lite@heldout [clean]": {
+   "items": 173,
+   "answerer_accuracy": "166/173 (96.0%)",
+   "answerer_accuracy_95ci": [
+    0.919,
+    0.98
+   ],
+   "strict_accuracy (answerer + clarify/unsupported note)": "165/173 (95.4%)",
+   "false_handoff_rate": "2/74 (2.7%)",
+   "missed_handoff_rate": "3/99 (3.0%)",
+   "task_continuation_accuracy": "20/20 (100.0%)",
+   "schema_validity": "173/173 (100.0%)",
+   "latency_ms": {
+    "p50": 639,
+    "p95": 827
+   },
+   "clarify_precision": "6/6",
+   "clarify_recall": "6/7",
+   "intent_accuracy": "156/173 (90.2%)",
+   "tokens_per_request": {
+    "input": 602,
+    "output": 54
+   },
+   "usd_per_1000_requests": 0.3164,
+   "lang:en": "70/74 (94.6%)",
+   "lang:hi": "33/33 (100.0%)",
+   "lang:hinglish": "38/40 (95.0%)",
+   "lang:od": "25/26 (96.2%)",
+   "category:ambiguous": "12/12 (100.0%)",
+   "category:chitchat": "6/6 (100.0%)",
+   "category:colleague_address": "14/15 (93.3%)",
+   "category:colleague_mention": "15/15 (100.0%)",
+   "category:explicit_department": "15/15 (100.0%)",
+   "category:followup": "19/20 (95.0%)",
+   "category:mid_workflow": "20/20 (100.0%)",
+   "category:multi_intent": "7/8 (87.5%)",
+   "category:no_department": "28/30 (93.3%)",
+   "category:topic_switch": "19/20 (95.0%)",
+   "category:unsupported": "11/12 (91.7%)"
+  },
+  "router-gemini-3.5-flash-lite@heldout [stt]": {
+   "items": 173,
+   "answerer_accuracy": "163/173 (94.2%)",
+   "answerer_accuracy_95ci": [
+    0.897,
+    0.968
+   ],
+   "strict_accuracy (answerer + clarify/unsupported note)": "161/173 (93.1%)",
+   "false_handoff_rate": "4/74 (5.4%)",
+   "missed_handoff_rate": "4/99 (4.0%)",
+   "task_continuation_accuracy": "20/20 (100.0%)",
+   "schema_validity": "173/173 (100.0%)",
+   "latency_ms": {
+    "p50": 635,
+    "p95": 764
+   },
+   "clarify_precision": "3/3",
+   "clarify_recall": "3/7",
+   "intent_accuracy": "152/173 (87.9%)",
+   "tokens_per_request": {
+    "input": 602,
+    "output": 54
+   },
+   "usd_per_1000_requests": 0.3163,
+   "lang:en": "68/74 (91.9%)",
+   "lang:hi": "32/33 (97.0%)",
+   "lang:hinglish": "38/40 (95.0%)",
+   "lang:od": "25/26 (96.2%)",
+   "category:ambiguous": "10/12 (83.3%)",
+   "category:chitchat": "6/6 (100.0%)",
+   "category:colleague_address": "14/15 (93.3%)",
+   "category:colleague_mention": "15/15 (100.0%)",
+   "category:explicit_department": "15/15 (100.0%)",
+   "category:followup": "19/20 (95.0%)",
+   "category:mid_workflow": "20/20 (100.0%)",
+   "category:multi_intent": "8/8 (100.0%)",
+   "category:no_department": "28/30 (93.3%)",
+   "category:topic_switch": "19/20 (95.0%)",
+   "category:unsupported": "9/12 (75.0%)"
+  },
+  "router-gemini-3.5-flash-lite@heldout [stt_od]": {
+   "items": 26,
+   "answerer_accuracy": "24/26 (92.3%)",
+   "answerer_accuracy_95ci": [
+    0.759,
+    0.979
+   ],
+   "strict_accuracy (answerer + clarify/unsupported note)": "24/26 (92.3%)",
+   "false_handoff_rate": "0/10 (0.0%)",
+   "missed_handoff_rate": "1/16 (6.2%)",
+   "task_continuation_accuracy": "2/2 (100.0%)",
+   "schema_validity": "26/26 (100.0%)",
+   "latency_ms": {
+    "p50": 647,
+    "p95": 759
+   },
+   "clarify_precision": "1/1",
+   "clarify_recall": "1/1",
+   "intent_accuracy": "23/26 (88.5%)",
+   "tokens_per_request": {
+    "input": 627,
+    "output": 55
+   },
+   "usd_per_1000_requests": 0.3266,
+   "lang:od": "24/26 (92.3%)",
+   "category:ambiguous": "2/2 (100.0%)",
+   "category:chitchat": "1/1 (100.0%)",
+   "category:colleague_address": "3/3 (100.0%)",
+   "category:colleague_mention": "2/2 (100.0%)",
+   "category:explicit_department": "2/2 (100.0%)",
+   "category:followup": "3/3 (100.0%)",
+   "category:mid_workflow": "2/2 (100.0%)",
+   "category:multi_intent": "1/1 (100.0%)",
+   "category:no_department": "4/5 (80.0%)",
+   "category:topic_switch": "2/3 (66.7%)",
+   "category:unsupported": "2/2 (100.0%)"
+  }
+ }
+}

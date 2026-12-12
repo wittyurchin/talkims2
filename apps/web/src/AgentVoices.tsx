@@ -6,11 +6,12 @@ import { type AgentVoicePicks, AGENT_VOICES_KEY, savedAgentVoices } from './voic
 
 interface Catalogue {
   agents: Record<string, string> // agent -> default person
+  names: Record<string, string> // agent -> colleague name (Maya, Ravi, Shruti)
   people: Record<string, string[]> // person -> languages they have a voice in
 }
 
 const AGENTS: [string, string][] = [
-  ['primary', 'TalkIMS'],
+  ['general', 'General'],
   ['inventory', 'Inventory'],
   ['hr', 'HR'],
 ]
@@ -85,7 +86,9 @@ export function AgentVoices({ onSave }: { onSave(picks: AgentVoicePicks): Promis
         const fallback = has.includes('en') ? 'en' : has[0] // as the agent falls back
         return (
           <label key={agent} className="voice-row">
-            <span>{label}</span>
+            <span>
+              {catalogue.names[agent]} ({label})
+            </span>
             <select
               value={person}
               onChange={(e) => {

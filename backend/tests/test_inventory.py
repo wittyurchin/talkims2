@@ -9,6 +9,7 @@ request it raises is a real purchase order, deleted afterwards.
 import asyncio
 import json
 import threading
+import time
 from pathlib import Path
 from unittest import mock
 
@@ -80,11 +81,43 @@ def api_url(client):  # noqa: F811  (seeded throwaway database)
     thread.join(5)
 
 
-def _said(result) -> tuple[list[str], str]:
-    """The tools called and the agent's reply in one turn."""
-    calls = [e.item.name for e in result.events if e.type == "function_call"]
-    reply = " ".join(e.item.text_content or "" for e in result.events if e.type == "message")
-    return calls, reply
+async def spoken(session, text: str) -> tuple[list[str], str]:
+    """One spoken turn, ended the way speech-to-text ends it (LiveKit's own end-of-turn
+    path), so on_user_turn_completed runs: voice recognition and routing. Text-mode
+    session.run() skips that hook. Returns the tools called, with "->capability" for a
+    handoff, and what the colleagues said."""
+    from livekit.agents.voice.audio_recognition import _EndOfTurnInfo, _EndOfTurnMetrics
+
+    calls: list[str] = []
+    said: list[str] = []
+
+    def on_item(ev):
+        if ev.item.type == "message" and ev.item.role == "assistant":
+            said.append(ev.item.text_content or "")
+
+    def on_tools(ev):
+        calls.extend(f.name for f in ev.function_calls)
+
+    session.on("conversation_item_added", on_item)
+    session.on("function_tools_executed", on_tools)
+    before, now = session.current_agent, time.time()
+    session._activity.on_end_of_turn(
+        _EndOfTurnInfo(False, text, 1.0, _EndOfTurnMetrics(now - 1, now, 0.0, 0.0))
+    )
+    quiet, deadline = 0, time.time() + 60
+    while quiet < 5 and time.time() < deadline:  # idle for 0.5 s: the reply is done
+        await asyncio.sleep(0.1)
+        turn = session._activity._user_turn_completed_atask
+        busy = session.current_speech is not None or (turn is not None and not turn.done())
+        # Every turn gets a reply: a colleague may first read its system (InvenTree's
+        # catalogue) or run a slow tool, with nothing scheduled to say in between.
+        busy |= not said
+        quiet = 0 if busy else quiet + 1
+    session.off("conversation_item_added", on_item)
+    session.off("function_tools_executed", on_tools)
+    if session.current_agent is not before:
+        calls.insert(0, f"->{session.current_agent.capability}")
+    return calls, " ".join(said)
 
 
 @pytest.mark.skipif(not ENV.get("GOOGLE_API_KEY"), reason="needs GOOGLE_API_KEY in .env")
@@ -107,7 +140,7 @@ def test_agent_checks_stock_and_raises_a_request(api_url, client, inventree, mon
 
     # Ravi's voice was recognised.
     ravi = client.ids["ACM-002"]
-    speaker = {"employee_id": ravi, "name": "Ravi Kumar", "site": "Govindpura Plant"}
+    speaker = {"employee_id": ravi, "code": "ACM-002", "name": "Ravi Kumar"}
     call = primary.Call(
         speaker=speaker,
         note="Voice recognition: the person speaking sounds like Ravi Kumar, Production "
@@ -122,28 +155,59 @@ def test_agent_checks_stock_and_raises_a_request(api_url, client, inventree, mon
                 "How much magenta ink do we have?",
                 "Order 25 kg more of it.",
                 "Yes, please go ahead.",
+                "My PIN is 602948.",
                 "What is the status of that request?",
             ]:
-                turns.append(_said(await session.run(user_input=text)))
+                turns.append(await spoken(session, text))
             return turns
 
-    stock, ask, confirm, status = asyncio.run(conversation())
+    mine = {"search": "Ravi Kumar"}
+    before = {o["pk"] for o in asyncio.run(rest("GET", "/api/order/po/", params=mine))}
+    try:
+        stock, ask, yes, confirm, status = asyncio.run(conversation())
+        new = [o for o in asyncio.run(rest("GET", "/api/order/po/", params=mine))
+               if o["pk"] not in before]  # fmt: skip
+        lines = [asyncio.run(rest("GET", "/api/order/po-line/", params={"order": o["pk"]}))
+                 for o in new]  # fmt: skip
+    finally:  # keep the demo data as seeded, even when an assertion below fails
+        for o in asyncio.run(rest("GET", "/api/order/po/", params=mine)):
+            if o["pk"] not in before:
+                asyncio.run(rest("DELETE", f"/api/order/po/{o['pk']}/"))
 
-    assert stock[0][:2] == ["inventory", "list_stock_items"] and "6" in stock[1], stock
+    assert stock[0][:2] == ["->inventory", "list_stock_items"] and "6" in stock[1], stock
     assert "raise_material_request" not in ask[0] and "25" in ask[1], ask  # summary first
-    assert confirm[0] == ["raise_material_request"] and "PO-" in confirm[1], confirm
+    assert "raise_material_request" not in yes[0] and "PIN" in yes[1].upper(), yes  # PIN first
+    assert confirm[0] == ["confirm_pin", "raise_material_request"], confirm
+    assert "PO-" in confirm[1], confirm
     assert "Paras" in confirm[1], confirm  # the supplier
     assert "list_purchase_orders" in status[0] and "ending" in status[1], status
 
-    # The request is a real purchase order to the ink's supplier, for its store, at its price.
-    newest = {"search": "Ravi Kumar", "ordering": "-reference"}
-    [order] = asyncio.run(rest("GET", "/api/order/po/", params=newest))[:1]
-    try:
-        assert order["reference"] in confirm[1] and order["status_text"] == "Pending"
-        assert order["destination"] == inventree[1]["Ink & Chemical Store"]
-        assert order["supplier_name"] == "Paras Products"
-        assert order["description"].startswith("25 kg of Magenta Ink for Ink & Chemical Store")
-        [line] = asyncio.run(rest("GET", "/api/order/po-line/", params={"order": order["pk"]}))
-        assert (line["quantity"], line["purchase_price"]) == (25, 580)
-    finally:
-        asyncio.run(rest("DELETE", f"/api/order/po/{order['pk']}/"))  # keep the demo clean
+    # One real purchase order to the ink's supplier, for its store, at its price, by the
+    # employee who gave the PIN.
+    [order] = new
+    assert order["reference"] in confirm[1] and order["status_text"] == "Pending"
+    assert order["destination"] == inventree[1]["Ink & Chemical Store"]
+    assert order["supplier_name"] == "Paras Products"
+    assert order["description"].startswith("25 kg of Magenta Ink for Ink & Chemical Store")
+    assert "by Ravi Kumar" in order["description"]
+    [[line]] = lines
+    assert (line["quantity"], line["purchase_price"]) == (25, 580)
+
+
+def test_a_write_needs_the_pin_of_the_person_speaking():
+    """Checked in code, whatever the LLM does: no PIN, or the PIN of someone else."""
+    from livekit.agents import ToolError
+
+    from talkims.agents import primary
+    from talkims.agents.inventory import InventoryAgent
+
+    ravi = {"employee_id": "r", "code": "ACM-002", "name": "Ravi Kumar"}
+    meera = {"employee_id": "m", "code": "ACM-003", "name": "Meera Iyer"}
+    agent = InventoryAgent(primary.Call(speaker=ravi))
+    with pytest.raises(ToolError):
+        agent._pinned()  # recognised by voice only
+    agent.call.pin_ok = ravi
+    assert agent._pinned()["name"] == "Ravi Kumar"
+    agent.call.speaker = meera  # now someone else is speaking
+    with pytest.raises(ToolError):
+        agent._pinned()

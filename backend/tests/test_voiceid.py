@@ -244,6 +244,7 @@ def test_agent_follows_whoever_is_speaking(monkeypatch):
 
     from livekit.agents import llm
 
+    from talkims import router
     from talkims.agents import primary
     from talkims.agents.hr import HRAgent
     from talkims.agents.inventory import InventoryAgent
@@ -251,6 +252,11 @@ def test_agent_follows_whoever_is_speaking(monkeypatch):
     room = mock.MagicMock()
     room.local_participant.set_attributes = mock.AsyncMock()
     monkeypatch.setattr(primary, "get_job_context", lambda: mock.MagicMock(room=room))
+
+    async def stay(self, text):  # routing is tested in test_routing.py: here, no decision
+        return router.Route(None, 0.0, error="not routed in this test")
+
+    monkeypatch.setattr(primary.VoiceAgent, "_route", stay)
 
     def person(name, employee_id, site):
         return {
@@ -317,7 +323,7 @@ def test_agent_follows_whoever_is_speaking(monkeypatch):
     assert "Meera Iyer" in notes and "never Ravi Kumar" in notes
     assert json.loads(shown)["name"] == "Meera Iyer"
     instructions = agent.update_instructions.await_args.args[0]
-    assert "Meera Iyer" in instructions and "Ravi" not in instructions
+    assert "Meera Iyer" in instructions and "Ravi Kumar" not in instructions
     assert "Chennai Site" in instructions
     # 5. The specialists share the same call, so they see Meera after a handoff...
     inventory, hr = InventoryAgent(agent.call), HRAgent(agent.call)

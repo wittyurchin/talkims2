@@ -11,38 +11,15 @@ from __future__ import annotations
 import json
 import logging
 from datetime import datetime
-from difflib import SequenceMatcher
 from zoneinfo import ZoneInfo
 
-import aiohttp
-from livekit.agents import NOT_GIVEN, Agent, ToolError, function_tool, mcp
+from livekit.agents import NOT_GIVEN, ToolError, function_tool, mcp
 
-from talkims.agents.primary import VOICE_RULES, Call, PrimaryAgent, VoiceAgent
+from talkims.agents.pin import PinCheck
+from talkims.agents.primary import VOICE_RULES, Call, VoiceAgent
 from talkims.horilla import HorillaMCP
-from talkims.platform.config import get_worker_settings
 
 logger = logging.getLogger("talkims.hr")
-
-
-async def call_api(method: str, path: str, **kwargs) -> dict | list:
-    """The api's answer, or a ToolError the LLM can relay (e.g. "Wrong PIN.")."""
-    url = f"{get_worker_settings().talkims_api_url}{path}"
-    try:
-        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=5)) as http:
-            async with http.request(method, url, **kwargs) as r:
-                body = await r.json(content_type=None)
-                if r.status == 200:
-                    return body
-                logger.warning("api %s %s answered %s", method, path, r.status)
-                detail = body.get("detail") if isinstance(body, dict) else None
-                if isinstance(detail, dict):  # identity errors: {code, message, ...}
-                    left = detail.get("attempts_left")
-                    more = f" {left} attempts left." if left is not None else ""
-                    raise ToolError(f"{detail.get('message', 'Refused.')}{more}")
-                raise ToolError(detail if isinstance(detail, str) else "The request was invalid.")
-    except (aiohttp.ClientError, TimeoutError, ValueError) as e:
-        logger.warning("api unreachable at %s: %s", url, type(e).__name__)
-        raise ToolError("The TalkIMS server is not reachable right now.") from e
 
 
 # The horilla-mcp tools the LLM calls, and the fields of each row it needs to answer.
@@ -98,27 +75,16 @@ Status of a request: call list_my_leave_requests; it lists their requests, newes
 "My last request" is the first one. Statuses: requested means waiting for approval.
 
 Say dates as weekday, day and month, like "Monday 14 December". Never read out a PIN.
-If the employee asks about something other than leave, call back_to_assistant.
 """
 
 
-class HRAgent(VoiceAgent):
-    persona = "hr"
+class HRAgent(PinCheck, VoiceAgent):
+    capability = "hr"
 
-    def __init__(self, call: Call | None = None, chat_ctx=NOT_GIVEN) -> None:
+    def __init__(self, call: Call | None = None, chat_ctx=NOT_GIVEN, note: str = "") -> None:
         self._horilla = HorillaMCP(self._who, allowed_tools=list(KEEP), tool_result_resolver=brief)
         tools = [mcp.MCPToolset(id="horilla", mcp_server=self._horilla)]
-        super().__init__(HR_INSTRUCTIONS, call, chat_ctx, tools=tools)
-
-    def _employee(self) -> dict | None:
-        """Who HR is speaking with: their PIN if they gave it (and are still speaking),
-        else their recognised voice. {employee_id, code, name}"""
-        speaker, pin = self.call.speaker, self.call.pin_ok
-        if pin and (speaker is None or str(speaker["employee_id"]) == pin["employee_id"]):
-            return pin
-        if speaker and speaker.get("code"):
-            return {"employee_id": str(speaker["employee_id"]), "code": speaker["code"]}
-        return None
+        super().__init__(HR_INSTRUCTIONS, call, chat_ctx, note, tools=tools)
 
     def _who(self) -> str | None:
         return (self._employee() or {}).get("code")
@@ -128,43 +94,7 @@ class HRAgent(VoiceAgent):
         today = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%A %d %B %Y")
         self._base_instructions += f"\nToday is {today}."
         await self.update_instructions(f"{self._base_instructions}\n{self.call.note}")
-        self.session.generate_reply()
-
-    @function_tool
-    async def confirm_pin(self, pin: str, employee_name: str | None = None) -> str:
-        """Check the employee's 6-digit PIN. Needed before applying for leave, and to know
-        who they are when their voice was not recognised.
-
-        Args:
-            pin: The 6 digits they said.
-            employee_name: Their name, only if you don't know who they are.
-        """
-        staff = await call_api("GET", "/api/identity/employees")
-        if employee_name:
-            said = employee_name.lower().strip()
-            score = lambda e: max(  # noqa: E731  "Ravi", "ravi kumar", "Ravee"
-                SequenceMatcher(None, said, n).ratio()
-                for n in [e["name"].lower(), *e["name"].lower().split()]
-            )
-            best = sorted(staff, key=score, reverse=True)
-            if not best or score(best[0]) < 0.7:
-                raise ToolError(f"No employee is called '{employee_name}'. Ask their full name.")
-            person = best[0]
-        elif (who := self._employee()) is not None:
-            person = next(e for e in staff if str(e["id"]) == who["employee_id"])
-        else:
-            raise ToolError("You don't know who they are: ask their name too.")
-        digits = "".join(c for c in pin if c.isdigit())
-        device = f"talkims-voice-{self.call.room or 'call'}"
-        login = {"employee_id": str(person["id"]), "pin": digits, "device_id": device}
-        await call_api("POST", "/api/identity/login", json=login)  # ToolError if wrong
-        self.call.pin_ok = {
-            "employee_id": str(person["id"]),
-            "code": person["code"],
-            "name": person["name"],
-        }
-        logger.info("PIN confirmed for %s", person["code"])
-        return f"PIN confirmed: you are speaking with {person['name']}."
+        await super().on_enter()
 
     @function_tool
     async def apply_for_leave(
@@ -179,9 +109,7 @@ class HRAgent(VoiceAgent):
             last_day: Last day of leave, as YYYY-MM-DD (the same as first_day for one day).
             reason: The reason, in a few words.
         """
-        who, pin = self._employee(), self.call.pin_ok
-        if who is None or pin is None or pin["employee_id"] != who["employee_id"]:
-            raise ToolError("Ask for their 6-digit PIN and call confirm_pin first.")
+        who = self._pinned()
         types = await self._horilla.call("list_leave_types", {})
         wanted = leave_type.lower().replace("leave", "").strip()
         found = [t for t in types if wanted and wanted in t["name"].lower()]
@@ -191,9 +119,3 @@ class HRAgent(VoiceAgent):
         created = await self._horilla.call("apply_leave", args | {"description": reason})
         logger.info("leave request %s applied for %s", created.get("id"), who["code"])
         return json.dumps({k: created.get(k) for k in ("id", "requested_days", "status")})
-
-    @function_tool
-    async def back_to_assistant(self) -> Agent:
-        """Hand back to the general assistant for anything that is not about leave."""
-        logger.info("handoff: hr -> primary")
-        return PrimaryAgent(self.call, self.handoff_context())

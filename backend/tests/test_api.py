@@ -88,7 +88,8 @@ def test_picks_reach_the_agent_with_the_session(client):
     meta = json.loads(_decode(r.json()["participant_token"]).room_config.agents[0].metadata)
     assert meta["agent_voices"] == {"hr": "ritu"}
     catalogue = client.get("/api/agent-voices").json()
-    assert catalogue["agents"] == {"primary": "simran", "inventory": "shubh", "hr": "shalini"}
+    assert catalogue["agents"] == {"general": "simran", "inventory": "shubh", "hr": "shalini"}
+    assert catalogue["names"] == {"general": "Maya", "inventory": "Ravi", "hr": "Shruti"}
     assert catalogue["people"]["ritu"] == ["en", "hi", "mr"]
 
 

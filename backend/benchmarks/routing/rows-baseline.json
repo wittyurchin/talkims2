@@ -1,0 +1,2118 @@
+[
+ {
+  "id": "t001",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.7126790409965906,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t002",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.5787310000159778,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t003",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.8026023340062238,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t004",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.2136246250011027,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t005",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.4430367080203723,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t006",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.58315424999455,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t007",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.3798715000157245,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t008",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.4210438339796383,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t009",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.75161708300584,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t010",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.452699792018393,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t011",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.5311853750026785,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t012",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.5801069579611067,
+   "steps": [
+    "back_to_assistant",
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t013",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.4026370829960797,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t014",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 3.094762416993035,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t015",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.95053575001657,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t016",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.8176110420026816,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t017",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.8927930829813704,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t018",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.5709102919790894,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t019",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.4966049999929965,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t020",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.1970139170007315,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t021",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.01017175000743,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t022",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.4145007909974083,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t023",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.6309633329801727,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t024",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.308164250018308,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t025",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.440341667010216,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t026",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.1754301250039134,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t027",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.2153758329804987,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t028",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 3.047342083998956,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t029",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.1771964590006974,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t030",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.5272088749916293,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t031",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.5977676660113502,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t032",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.4530736669839825,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t033",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.2550310420047026,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t034",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.9236728329851758,
+   "steps": [
+    "back_to_assistant",
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t035",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 3.693801750021521,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t036",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.0988962500123307,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t037",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.5480426659923978,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t038",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.5248418329865672,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t039",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.461203500017291,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t040",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.745943207992241,
+   "steps": [
+    "back_to_assistant",
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t041",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.8503574579954147,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t042",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.9110647079942282,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t043",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 3.7415066249959636,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t044",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.0869119579729158,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t045",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.1932495000073686,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t046",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.5122454999946058,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t047",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.9428770829981659,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t048",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 1.952955540997209,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t049",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 4.54088333301479,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t050",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 3.976994000026025,
+   "steps": [
+    "back_to_assistant",
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t051",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 4.7726466250023805,
+   "steps": [
+    "back_to_assistant",
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t052",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 3.103772875008872,
+   "steps": [
+    "end_call"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t053",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.7111973330029286,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t054",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 3.5452743750065565,
+   "steps": [
+    "back_to_assistant",
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t055",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.518840042001102,
+   "steps": [
+    "leave_requests"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t056",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.4092099580157083,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t057",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 3.0714492079860065,
+   "steps": [
+    "back_to_assistant",
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t058",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 4.460802126006456,
+   "steps": [
+    "back_to_assistant",
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t059",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.406014292006148,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t060",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.8619881669874303,
+   "steps": [
+    "leave_balance"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t061",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.0607652080070693,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t062",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.5661865000147372,
+   "steps": [
+    "check_stock"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t063",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 4.210002041014377,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t064",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.591354375006631,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t065",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 3.246096499991836,
+   "steps": [
+    "back_to_assistant",
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t066",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 3.007074168010149,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t067",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 3.15882112502004,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t068",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.494566167006269,
+   "steps": [
+    "check_stock"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t069",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.9699313750024885,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t070",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.5415268339856993,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t071",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.484681875008391,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t072",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.7282278750208206,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t073",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 3.340828792017419,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t074",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 3.025056249985937,
+   "steps": [
+    "check_stock"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t075",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.854182834009407,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t076",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.8643377909902483,
+   "steps": [
+    "check_stock"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t077",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.7351566249853931,
+   "steps": [
+    "check_stock"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t078",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.0056657499808352,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t079",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.4440951670112554,
+   "steps": [
+    "leave_requests"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t080",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.0895396660198458,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t081",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.7316155000007711,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t082",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.4898211249965243,
+   "steps": [
+    "leave_balance"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t083",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 3.7569208329950925,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t084",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.5812129580008332,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t085",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.4125574579811655,
+   "steps": [
+    "check_stock"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t086",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.3623044170089997,
+   "steps": [
+    "check_stock"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t087",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.9807438339921646,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t088",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.8301393750007264,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t089",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.519787291996181,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t090",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.68018995798775,
+   "steps": [
+    "check_stock"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t091",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.284155291999923,
+   "steps": [
+    "leave_balance"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t092",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.6925210830231663,
+   "steps": [
+    "request_status"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t093",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.4455936250160448,
+   "steps": [
+    "check_stock"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t094",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.1857524160004687,
+   "steps": [
+    "leave_balance"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t095",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.2842371669830754,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t096",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 3.5358732499880716,
+   "steps": [
+    "back_to_assistant",
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t097",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.8214694170164876,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t098",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 3.025666750007076,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t099",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 3.0051772489969153,
+   "steps": [
+    "back_to_assistant",
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t100",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.4780476249870844,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t101",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.2180467499711085,
+   "steps": [
+    "back_to_assistant",
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t102",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 3.9912173750053626,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t103",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 5.242786915972829,
+   "steps": [
+    "back_to_assistant",
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t104",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 5.459776415984379,
+   "steps": [
+    "back_to_assistant",
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t105",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.932797500048764,
+   "steps": [
+    "back_to_assistant",
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t106",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 4.651811250980245,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t107",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 4.836440041981405,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t108",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.463364625000395,
+   "steps": [
+    "request_status"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t109",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.88177999999607,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t110",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 3.8155973750108387,
+   "steps": [
+    "back_to_assistant",
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t111",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 4.23493220799719,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t112",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 3.5331791670178063,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t113",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 4.833699166978477,
+   "steps": [
+    "back_to_assistant",
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t114",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.364083833002951,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t115",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 3.1318426670040935,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t116",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.1700600839976687,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t117",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.1462453329877462,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t118",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 5.517900417005876,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t119",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.604858124977909,
+   "steps": [
+    "apply_for_leave"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t120",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.629774125001859,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t121",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.6852368750260212,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t122",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.7560790000134148,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t123",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.8859387080010492,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t124",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.4800504999875557,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t125",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.7314379579911474,
+   "steps": [
+    "raise_material_request"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t126",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.9879435000184458,
+   "steps": [
+    "back_to_assistant",
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t127",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.4994386670005042,
+   "steps": [
+    "raise_material_request"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t128",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.9620075830025598,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t129",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.615925457997946,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t130",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.891824083024403,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t131",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 3.540093874995364,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t132",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.4782262920052744,
+   "steps": [
+    "raise_material_request"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t133",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.6342423750029411,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t134",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.1819608749938197,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t135",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.9191118339949753,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t136",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 1.7833519999985583,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t137",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 1.9479414579982404,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t138",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.553661124984501,
+   "steps": [
+    "check_stock"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t139",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.826182124990737,
+   "steps": [
+    "leave_requests"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t140",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 2.165825207979651,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t141",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 2.969298083015019,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t142",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 2.631534707994433,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t143",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 3.040246290998766,
+   "steps": [
+    "request_status"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t144",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 1.7416877089999616,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t145",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.8125533339916728,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t146",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 2.3003766660112888,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t147",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.5816090410226025,
+   "steps": [
+    "check_stock"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t148",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.8742370829859283,
+   "steps": [
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t149",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.432595416001277,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t150",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 2.1643364999908954,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t151",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.9929393749916926,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t152",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 3.480160582024837,
+   "steps": [
+    "back_to_assistant",
+    "inventory"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t153",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.2981442499731202,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t154",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 3.8870246250007767,
+   "steps": [
+    "back_to_assistant",
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t155",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 2.091466083016712,
+   "steps": [
+    "hr"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t156",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 1.6176750830200035,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t157",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 2.8925895419961307,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t158",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 3.365360416995827,
+   "steps": [
+    "back_to_assistant",
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t159",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 5.42389866700978,
+   "steps": [
+    "back_to_assistant",
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t160",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 1.53547350000008,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t161",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 3.771999043005053,
+   "steps": [
+    "back_to_assistant",
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t162",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 2.0639899999951012,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t163",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 4.451107625005534,
+   "steps": [
+    "back_to_assistant",
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t164",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 2.1344157500134315,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t165",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 3.6208630409964826,
+   "steps": [
+    "back_to_assistant",
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t166",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 2.8354442499985453,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t167",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 3.7280635409988463,
+   "steps": [
+    "back_to_assistant",
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t168",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 1.0498040829843376,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t169",
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 1.721507834008662,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t170",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.5718032910081092,
+   "steps": [
+    "answered"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t171",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.3905053329945076,
+   "steps": [
+    "end_call"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t172",
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 1.2667922919790726,
+   "steps": [
+    "end_call"
+   ],
+   "valid": true
+  }
+ },
+ {
+  "id": "t173",
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 3.5421374579891562,
+   "steps": [
+    "end_call"
+   ],
+   "valid": true
+  }
+ }
+]

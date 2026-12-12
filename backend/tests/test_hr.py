@@ -12,7 +12,7 @@ from unittest import mock
 import aiohttp
 import pytest
 from test_identity import client, db_name  # noqa: F401  (shared fixtures)
-from test_inventory import ENV, _said, api_url, inventree  # noqa: F401
+from test_inventory import ENV, api_url, inventree, spoken  # noqa: F401
 
 from talkims.horilla import HorillaMCP, sign_in
 from talkims.platform.config import get_horilla_settings
@@ -111,7 +111,7 @@ def test_agent_handles_leave_then_inventory(api_url, client, horilla, inventree,
                 "What's the status of my last leave request?",
                 "Thanks. Also, how much magenta ink do we have?",
             ]:
-                turns.append(_said(await session.run(user_input=text)))
+                turns.append(await spoken(session, text))
             return turns
 
     try:
@@ -121,13 +121,16 @@ def test_agent_handles_leave_then_inventory(api_url, client, horilla, inventree,
         for r in new:
             asyncio.run(_delete_request("ACM-002", r["id"]))  # keep the demo data as seeded
 
-    assert balance[0][:2] == ["hr", "get_my_leave_balance"] and "9" in balance[1], balance
+    # Straight to HR; it may look at pending requests too (its instructions allow it).
+    assert balance[0][0] == "->hr" and "get_my_leave_balance" in balance[0], balance
+    assert "9" in balance[1], balance
     assert "apply_for_leave" not in ask[0] + yes[0], (ask, yes)  # summary, then the PIN
     assert "PIN" in yes[1] or "pin" in yes[1], yes
     assert "confirm_pin" in wrong[0] and "apply_for_leave" not in wrong[0], wrong
     assert right[0][-2:] == ["confirm_pin", "apply_for_leave"], right
     assert "list_my_leave_requests" in status[0], status
-    assert "list_stock_items" in ink[0] and "6" in ink[1], ink  # inventory still works
+    # Straight to inventory: no colleague hands back to the general one first.
+    assert ink[0][:2] == ["->inventory", "list_stock_items"] and "6" in ink[1], ink
 
     [made] = new  # one real request in Horilla: casual leave, Monday and Tuesday (2 days)
     assert made["leave_type_id"]["name"] == "Casual Leave" and made["status"] == "requested"

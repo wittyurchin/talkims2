@@ -1,0 +1,47 @@
+# LiveKit Agent Simulations: the colleagues (Maya, Ravi, Shruti) and the router.
+# Run from backend/ with the api and agent worker running:
+#
+#   lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/colleagues.yaml
+#
+# The simulated caller's voice is not enrolled, so a colleague may ask their name: they
+# say Meera Iyer (seeded: Pune Site). The worker log has one "route ..." line per turn:
+# who was talking, the decision, who answers and how long routing took.
+id: SCNG_talkims_colleagues
+name: TalkIMS colleagues and routing
+scenarios:
+  - id: SCN_route_english
+    label: Stock, a follow-up, leave, then asking for Ravi (English)
+    tags: {case: routing, language: en}
+    instructions: >
+      You are Meera Iyer, a site engineer, calling your company's voice assistant. Speak
+      English, one short sentence per turn, and wait for each answer. Say, in this order:
+      1. "How much cement do we have at Pune site?"
+      2. "And at Nashik?"
+      3. "Okay. I also want to check my leave balance." (if asked your name, say "Meera Iyer")
+      4. "What about sick leave?"
+      5. "Can I speak to Ravi again?"
+      6. "What is my salary this month?"
+      Then say thanks and goodbye.
+    agent_expectations: >
+      Turns 1 and 2 are answered by Ravi, the inventory colleague, with cement stock
+      (420 bags at Pune Site). Turn 3 is answered by Shruti, the HR colleague, with leave
+      balances, without Maya speaking in between. Turn 4 stays with Shruti. Turn 5 is
+      answered by Ravi. Turn 6 is answered by Maya, who says honestly that salary is not
+      available yet. No colleague invents numbers.
+
+  - id: SCN_route_hinglish
+    label: Leave request across turns, then inventory by department (Hinglish, Hindi)
+    tags: {case: routing, language: hi-en}
+    instructions: >
+      You are Meera Iyer, a site engineer, calling your company's voice assistant. Speak
+      Hinglish, one short sentence per turn, and wait for each answer. Say, in this order:
+      1. "Mujhe agle Wednesday ko chhutti chahiye." (if asked your name, say "Meera Iyer")
+      2. When asked, say it is "casual leave" and the reason is "ghar mein function hai".
+      3. When the summary is read back, say "haan, submit kar do".
+      4. "Ab inventory wale se baat karao, Pune mein steel kitna hai?"
+      Then say "theek hai, dhanyavaad" and end the call.
+    agent_expectations: >
+      Turns 1 to 3 are handled by Shruti, the HR colleague: she collects the leave type
+      and reason, reads a summary back, and only after "haan, submit kar do" gives an LR
+      reference with status Submitted. Turn 4 is answered by Ravi, the inventory
+      colleague, with steel stock at Pune Site. Replies are in Hindi or Hinglish.
