@@ -1,0 +1,126 @@
+{"text": "Shruti, how many leaves do I have?", "lang": "en", "kind": "named", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "Ravi, how much cement is available at Pune?", "lang": "en", "kind": "named", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "Maya, can you help me with something?", "lang": "en", "kind": "named", "ctx": "primary", "addr": "primary", "route": "primary"}
+{"text": "Shruti how many casual leaves are left", "lang": "en", "kind": "named", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "Ravi check the steel stock at Chakan", "lang": "en", "kind": "named", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "Hi Shruti, I want to apply for leave next week.", "lang": "en", "kind": "named", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "Hey Ravi, raise a material request for 50 bags of cement.", "lang": "en", "kind": "named", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "Hello Maya, what can you do?", "lang": "en", "kind": "named", "ctx": "primary", "addr": "primary", "route": "primary"}
+{"text": "What's the status of my leave request, Shruti?", "lang": "en", "kind": "named", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "How much sand do we have at Mumbai, Ravi?", "lang": "en", "kind": "named", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "Okay, Shruti, check my sick leave.", "lang": "en", "kind": "named", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "Shruthi, my earned leave balance please.", "lang": "en", "kind": "named", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "Ravi?", "lang": "en", "kind": "named", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "Shruti ji, can I take Friday off?", "lang": "en", "kind": "named", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "Good morning Ravi, any cement at Bangalore?", "lang": "en", "kind": "named", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "Ravi, how much cement do we have at Pune?", "lang": "en", "kind": "switch", "ctx": "hr", "addr": "inventory", "route": "inventory"}
+{"text": "Shruti, how many leaves do I have?", "lang": "en", "kind": "switch", "ctx": "inventory", "addr": "hr", "route": "hr"}
+{"text": "Maya, what can you help me with?", "lang": "en", "kind": "switch", "ctx": "inventory", "addr": "primary", "route": "primary"}
+{"text": "Maya, thanks, that's all for leave.", "lang": "en", "kind": "switch", "ctx": "hr", "addr": "primary", "route": "primary"}
+{"text": "Shruti, apply casual leave for Monday.", "lang": "en", "kind": "switch", "ctx": "inventory", "addr": "hr", "route": "hr"}
+{"text": "Ravi, what's the status of MR-1001?", "lang": "en", "kind": "switch", "ctx": "hr", "addr": "inventory", "route": "inventory"}
+{"text": "HR, I want to apply for leave.", "lang": "en", "kind": "title", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "Inventory, check the stock at Bangalore.", "lang": "en", "kind": "title", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "HR, what's my leave balance?", "lang": "en", "kind": "title", "ctx": "inventory", "addr": "hr", "route": "hr"}
+{"text": "Inventory, how much steel is at Pune?", "lang": "en", "kind": "title", "ctx": "hr", "addr": "inventory", "route": "inventory"}
+{"text": "Hey HR I need two days off", "lang": "en", "kind": "title", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "Assistant, what can you do?", "lang": "en", "kind": "title", "ctx": "hr", "addr": "primary", "route": "primary"}
+{"text": "Human resources, I need my leave status.", "lang": "en", "kind": "title", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "Ravi told me to apply for leave.", "lang": "en", "kind": "mention", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "Shruti said cement is low at Pune, can you check?", "lang": "en", "kind": "mention", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "I spoke to Ravi about the steel order.", "lang": "en", "kind": "mention", "ctx": "primary", "addr": null, "route": "primary"}
+{"text": "Ravi Kumar needs leave from Monday.", "lang": "en", "kind": "mention", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "Ravi here, how much cement is left at Pune?", "lang": "en", "kind": "mention", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "Maya is my manager's name, anyway, what's my leave balance?", "lang": "en", "kind": "mention", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "Can you ask Shruti to approve my leave?", "lang": "en", "kind": "mention", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "Is Ravi the one who handles stock?", "lang": "en", "kind": "mention", "ctx": "primary", "addr": null, "route": "primary"}
+{"text": "My colleague Shruti is on leave today, what's the cement stock?", "lang": "en", "kind": "mention", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "Inventory report for this month, can you show it?", "lang": "en", "kind": "mention", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "HR policy on overtime, what does it say?", "lang": "en", "kind": "mention", "ctx": "primary", "addr": null, "route": "primary"}
+{"text": "How many leaves do I have?", "lang": "en", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "What's our stock of cement at Pune?", "lang": "en", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "I need leave from Monday to Wednesday.", "lang": "en", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "Raise a request for 20 tonnes of steel at Chakan.", "lang": "en", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "What's the status of MR-1002?", "lang": "en", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "Did my leave request get approved?", "lang": "en", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "What's my salary this month?", "lang": "en", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "primary"}
+{"text": "Good morning!", "lang": "en", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "primary"}
+{"text": "Is the Bangalore site running low on anything?", "lang": "en", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "Can I take sick leave tomorrow?", "lang": "en", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "Can I apply for three days?", "lang": "en", "kind": "followup", "ctx": "hr", "addr": null, "route": "hr"}
+{"text": "And what about Bangalore?", "lang": "en", "kind": "followup", "ctx": "inventory", "addr": null, "route": "inventory"}
+{"text": "Yes, submit it.", "lang": "en", "kind": "followup", "ctx": "hr", "addr": null, "route": "hr"}
+{"text": "Make it 30 bags instead.", "lang": "en", "kind": "followup", "ctx": "inventory", "addr": null, "route": "inventory"}
+{"text": "And sick leave?", "lang": "en", "kind": "followup", "ctx": "hr", "addr": null, "route": "hr"}
+{"text": "What about steel?", "lang": "en", "kind": "followup", "ctx": "inventory", "addr": null, "route": "inventory"}
+{"text": "Also, how much cement is at Pune?", "lang": "en", "kind": "followup", "ctx": "hr", "addr": null, "route": "inventory"}
+{"text": "And my leave balance?", "lang": "en", "kind": "followup", "ctx": "inventory", "addr": null, "route": "hr"}
+{"text": "Thanks, what else can you do?", "lang": "en", "kind": "followup", "ctx": "hr", "addr": null, "route": "primary"}
+{"text": "Can you help me?", "lang": "en", "kind": "ambiguous", "ctx": "primary", "addr": null, "route": "primary"}
+{"text": "I have a question.", "lang": "en", "kind": "ambiguous", "ctx": "primary", "addr": null, "route": "primary"}
+{"text": "Check it for me.", "lang": "en", "kind": "ambiguous", "ctx": "primary", "addr": null, "route": "primary"}
+{"text": "Who should I talk to about my request?", "lang": "en", "kind": "ambiguous", "ctx": "primary", "addr": null, "route": "primary"}
+{"text": "श्रुति, मेरी कितनी छुट्टियाँ बची हैं?", "lang": "hi", "kind": "named", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "रवि, पुणे में कितना सीमेंट है?", "lang": "hi", "kind": "named", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "माया, आप मेरी क्या मदद कर सकती हैं?", "lang": "hi", "kind": "named", "ctx": "primary", "addr": "primary", "route": "primary"}
+{"text": "नमस्ते श्रुति, मुझे छुट्टी के लिए आवेदन करना है।", "lang": "hi", "kind": "named", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "रवि, बेंगलुरु में स्टील कितना है?", "lang": "hi", "kind": "switch", "ctx": "hr", "addr": "inventory", "route": "inventory"}
+{"text": "श्रुति, मेरी बीमारी की छुट्टी कितनी है?", "lang": "hi", "kind": "switch", "ctx": "inventory", "addr": "hr", "route": "hr"}
+{"text": "एचआर, मुझे छुट्टी चाहिए।", "lang": "hi", "kind": "title", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "रवि ने कहा था कि मैं छुट्टी ले लूँ।", "lang": "hi", "kind": "mention", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "श्रुति को बोलो मेरी छुट्टी मंज़ूर करे।", "lang": "hi", "kind": "mention", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "रविवार को सीमेंट का स्टॉक कितना था?", "lang": "hi", "kind": "mention", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "मेरी कितनी छुट्टियाँ बची हैं?", "lang": "hi", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "पुणे साइट पर सीमेंट कितना है?", "lang": "hi", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "मुझे सोमवार से बुधवार तक छुट्टी चाहिए।", "lang": "hi", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "मेरी तनख्वाह कब आएगी?", "lang": "hi", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "primary"}
+{"text": "क्या मैं तीन दिन की छुट्टी ले सकता हूँ?", "lang": "hi", "kind": "followup", "ctx": "hr", "addr": null, "route": "hr"}
+{"text": "और बेंगलुरु में?", "lang": "hi", "kind": "followup", "ctx": "inventory", "addr": null, "route": "inventory"}
+{"text": "हाँ, जमा कर दो।", "lang": "hi", "kind": "followup", "ctx": "hr", "addr": null, "route": "hr"}
+{"text": "आप मेरी मदद कर सकते हैं?", "lang": "hi", "kind": "ambiguous", "ctx": "primary", "addr": null, "route": "primary"}
+{"text": "Shruti, meri kitni leaves bachi hain?", "lang": "hinglish", "kind": "named", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "Ravi, Pune mein cement kitna hai?", "lang": "hinglish", "kind": "named", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "Maya, tum kya kya kar sakti ho?", "lang": "hinglish", "kind": "named", "ctx": "primary", "addr": "primary", "route": "primary"}
+{"text": "Shruti meri casual leave kitni bachi hai", "lang": "hinglish", "kind": "named", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "Arre Ravi, steel ka stock check karo Chakan mein.", "lang": "hinglish", "kind": "named", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "श्रुति, मेरी casual leave कितनी बची है?", "lang": "hinglish", "kind": "named", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "रवि, Pune site पर cement कितना है?", "lang": "hinglish", "kind": "named", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "Ravi, Bangalore mein cement kitna hai?", "lang": "hinglish", "kind": "switch", "ctx": "hr", "addr": "inventory", "route": "inventory"}
+{"text": "Shruti, mujhe Monday ko leave chahiye.", "lang": "hinglish", "kind": "switch", "ctx": "inventory", "addr": "hr", "route": "hr"}
+{"text": "Maya, bas itna hi, thank you.", "lang": "hinglish", "kind": "switch", "ctx": "hr", "addr": "primary", "route": "primary"}
+{"text": "HR, meri leave ka status kya hai?", "lang": "hinglish", "kind": "title", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "Inventory, Pune ka stock batao.", "lang": "hinglish", "kind": "title", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "Ravi ne bola tha leave apply kar do.", "lang": "hinglish", "kind": "mention", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "Shruti ko bolo meri leave approve kare.", "lang": "hinglish", "kind": "mention", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "Ravi Kumar ki leave kitni bachi hai?", "lang": "hinglish", "kind": "mention", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "Inventory report dikhao is mahine ka.", "lang": "hinglish", "kind": "mention", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "Meri leave kitni bachi hai?", "lang": "hinglish", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "Pune mein cement kitna hai?", "lang": "hinglish", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "मुझे Monday से Wednesday तक leave चाहिए।", "lang": "hinglish", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "50 bags cement ka request raise karo Pune ke liye.", "lang": "hinglish", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "Kya main teen din ki leave le sakta hoon?", "lang": "hinglish", "kind": "followup", "ctx": "hr", "addr": null, "route": "hr"}
+{"text": "Aur Bangalore mein?", "lang": "hinglish", "kind": "followup", "ctx": "inventory", "addr": null, "route": "inventory"}
+{"text": "Haan, submit kar do.", "lang": "hinglish", "kind": "followup", "ctx": "hr", "addr": null, "route": "hr"}
+{"text": "Aur meri leave kitni hai?", "lang": "hinglish", "kind": "followup", "ctx": "inventory", "addr": null, "route": "hr"}
+{"text": "Mujhe kuch help chahiye.", "lang": "hinglish", "kind": "ambiguous", "ctx": "primary", "addr": null, "route": "primary"}
+{"text": "ଶ୍ରୁତି, ମୋର କେତେ ଛୁଟି ବାକି ଅଛି?", "lang": "od", "kind": "named", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "ରବି, ପୁଣେରେ କେତେ ସିମେଣ୍ଟ ଅଛି?", "lang": "od", "kind": "named", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "ମାୟା, ତୁମେ ମୋତେ କଣ ସାହାଯ୍ୟ କରିପାରିବ?", "lang": "od", "kind": "named", "ctx": "primary", "addr": "primary", "route": "primary"}
+{"text": "ରବି କହିଲେ ଛୁଟି ପାଇଁ ଆବେଦନ କର।", "lang": "od", "kind": "mention", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "ମୋର କେତେ ଛୁଟି ବାକି ଅଛି?", "lang": "od", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "ପୁଣେରେ କେତେ ସିମେଣ୍ଟ ଅଛି?", "lang": "od", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "ଆଉ ବେଙ୍ଗାଲୁରୁରେ?", "lang": "od", "kind": "followup", "ctx": "inventory", "addr": null, "route": "inventory"}
+{"text": "Thanks Shruti.", "lang": "en", "kind": "named", "ctx": "hr", "addr": "hr", "route": "hr"}
+{"text": "Can I talk to Ravi?", "lang": "en", "kind": "mention", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "Connect me to HR please.", "lang": "en", "kind": "mention", "ctx": "primary", "addr": null, "route": "hr"}
+{"text": "Ravi bhai, cement kitna hai?", "lang": "hinglish", "kind": "named", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "Maya didi, help karo na.", "lang": "hinglish", "kind": "named", "ctx": "hr", "addr": "primary", "route": "primary"}
+{"text": "Stock check karo Pune ka.", "lang": "hinglish", "kind": "unnamed", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "Hey, is HR open today?", "lang": "en", "kind": "mention", "ctx": "primary", "addr": null, "route": "primary"}
+{"text": "Ravi, Shruti told me to ask you about cement.", "lang": "en", "kind": "switch", "ctx": "hr", "addr": "inventory", "route": "inventory"}
+{"text": "रवि जी, सीमेंट कितना है?", "lang": "hi", "kind": "named", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "Hello? Hello? Shruti?", "lang": "en", "kind": "named", "ctx": "primary", "addr": "hr", "route": "hr"}
+{"text": "Shruti and Ravi, are you both there?", "lang": "en", "kind": "ambiguous", "ctx": "primary", "addr": null, "route": "primary"}
+{"text": "Please Ravi, check the steel at Chakan.", "lang": "en", "kind": "named", "ctx": "primary", "addr": "inventory", "route": "inventory"}
+{"text": "Maya ne kaha tha ki tum stock dekhte ho.", "lang": "hinglish", "kind": "mention", "ctx": "primary", "addr": null, "route": "inventory"}
+{"text": "Thank you Ravi, bye.", "lang": "en", "kind": "named", "ctx": "inventory", "addr": "inventory", "route": "inventory"}

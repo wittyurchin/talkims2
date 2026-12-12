@@ -117,6 +117,9 @@ class WorkerSettings(LiveKitSettings):
 
     talkims_log_level: str = "INFO"
 
+    # Agents' names, if not Maya, Ravi and Shruti (JSON; see talkims.colleagues).
+    talkims_colleagues: dict[str, dict] = Field(default_factory=dict)
+
     # The api, for voice recognition (/api/voices/identify). The worker never sees the DB.
     talkims_api_url: str = "http://localhost:8000"
 

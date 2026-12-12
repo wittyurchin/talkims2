@@ -135,6 +135,13 @@ Ask about leave and the primary agent hands the call to the HR specialist (`back
 - Requests are saved in `leave_requests` with a reference (LR-2001, …), working days (Monday to Friday), status `Submitted`, and the call's room. No approval step. A request longer than the days left is refused.
 - Tests: `tests/test_hr.py` (api, plus a real-LLM conversation: balance, apply, confirm, status, then an inventory question in the same call). Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/hr.yaml`.
 
+## Named colleagues: Maya, Ravi, Shruti
+
+The agents have names: Maya (primary), Ravi (inventory), Shruti (HR), each in its own voice. Speak to one by name or title ("Shruti, how many leaves do I have?", "Ravi, cement at Pune?", "HR, I need leave", "माया, …") and it takes over at once, without an LLM call. Follow-ups stay with whoever is answering; questions without a name are routed by the LLM as before. Mentions are not handoffs ("Ravi told me to apply for leave").
+
+- Names, aliases (Devanagari and Odia spellings, mishearings) and titles: `backend/src/talkims/colleagues.py`. Rename for a deployment with `TALKIMS_COLLEAGUES` (see `.env.example`); a name used by two agents stops the worker.
+- Tests: `tests/test_colleagues.py`. Routing benchmark (126 utterances; deterministic vs Sarvam Prism vs the LLM, live): `uv run python benchmarks/routing.py` from `backend/`, results in `benchmarks/routing-results.json`.
+
 ## Barge-in testing
 
 Interruption is tested with LiveKit's own tooling. The only custom code is the timing

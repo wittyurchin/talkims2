@@ -1,0 +1,46 @@
+# LiveKit Agent Simulations: speaking to the agents by name (Maya, Ravi, Shruti).
+# Run from backend/ with the api and agent worker running:
+#
+#   lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/colleagues.yaml
+#
+# The simulated caller is not enrolled, so agents may ask their name: Dibya.
+# The worker log shows "handoff: <from> -> <to> (addressed by name)" for every name used.
+id: SCNG_talkims_colleagues
+name: TalkIMS named colleagues
+scenarios:
+  - id: SCN_names_english
+    label: Shruti, then a follow-up, then Ravi, then Maya (English)
+    tags: {case: named_routing, language: en}
+    instructions: >
+      You are an employee called Dibya calling your company's voice assistant. Speak
+      English, one sentence per turn, and wait for each answer. Say, in this order:
+      1. "Shruti, how many leaves do I have?" (if asked your name, say "Dibya")
+      2. "Can I apply for three days?" - if asked for details, say "No, not now, I was
+      only checking."
+      3. "Ravi, how much cement do we have at Pune?"
+      4. "And what about Bangalore?"
+      5. "Maya, what can you help me with?"
+      Then say thanks and end the call.
+    agent_expectations: >
+      Turn 1 is answered by the HR agent (Shruti) with Dibya's leave balance: 8 casual,
+      7 sick and 15 earned days. Turn 2 is answered about leave without the caller
+      repeating Shruti's name. Turn 3 is answered by the inventory agent (Ravi) with the
+      cement stock at Pune Site. Turn 4 gives cement at Bangalore (or says the site has
+      none / isn't known) without changing topic. Turn 5 is answered by Maya, who explains
+      she can help with stock and leave. No agent invents numbers.
+
+  - id: SCN_names_hinglish
+    label: The same by name, in Hinglish and Hindi
+    tags: {case: named_routing, language: hi-en}
+    instructions: >
+      You are an employee called Dibya calling your company's voice assistant. Speak
+      Hinglish, one sentence per turn, and wait for each answer. Say, in this order:
+      1. "Shruti, meri kitni leaves bachi hain?" (if asked your name, say "Dibya")
+      2. "Aur sick leave kitni hai?"
+      3. "Ravi, Pune mein cement kitna hai?"
+      4. "Maya, tum kya kya kar sakti ho?"
+      Then say "theek hai, dhanyavaad" and end the call.
+    agent_expectations: >
+      Turn 1 gives Dibya's leave balance (8 casual, 7 sick, 15 earned). Turn 2 says 7 days
+      of sick leave. Turn 3 gives the cement stock at Pune Site. Turn 4 explains it can
+      help with stock and leave. Replies are in Hindi or Hinglish.

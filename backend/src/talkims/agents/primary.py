@@ -4,7 +4,8 @@ Voice recognition is familiarity, not sign-in. A copy of the audio going to spee
 is kept; at the end of every turn its speech (cut out by the session's VAD) goes to the api's
 /api/voices/identify, and the LLM is told whenever the person speaking changes.
 Specialists (agents.inventory, agents.hr) are VoiceAgents too, sharing the call's state
-(Call, including the recognised speaker) on handoff.
+(Call, including the recognised speaker) on handoff. Each agent has a name (colleagues.py):
+an employee who speaks to one by name ("Shruti, …") is handed to it without an LLM call.
 """
 
 from __future__ import annotations
@@ -18,10 +19,18 @@ from datetime import UTC, datetime
 
 import aiohttp
 from livekit import rtc
-from livekit.agents import NOT_GIVEN, Agent, function_tool, get_job_context, llm, stt
+from livekit.agents import (
+    NOT_GIVEN,
+    Agent,
+    StopResponse,
+    function_tool,
+    get_job_context,
+    llm,
+    stt,
+)
 from livekit.agents.voice.events import FunctionToolsExecutedEvent, UserStateChangedEvent
 
-from talkims import agent_voices
+from talkims import agent_voices, colleagues
 from talkims.agents.ending import end_call_tool
 from talkims.platform.config import get_worker_settings
 
@@ -100,7 +109,10 @@ If they say only an acknowledgement after you finished, do not repeat your answe
 with at most a few words, or stay brief and ask if they need anything else.
 """
 
-GREETING = "Hello, this is TalkIMS. How can I help?"
+
+def greeting() -> str:
+    # A fixed greeting (no LLM call) proves the TTS path immediately on join.
+    return f"Hello, this is {colleagues.name('primary')} from TalkIMS. How can I help?"
 
 
 @dataclass
@@ -151,6 +163,7 @@ class VoiceAgent(Agent):
 
     def __init__(self, instructions: str, call: Call | None = None, chat_ctx=NOT_GIVEN) -> None:
         self.call = call or Call()
+        instructions = f"{instructions}\n{colleagues.introduction(self.persona)}"
         self._base_instructions = instructions
         super().__init__(
             instructions=f"{instructions}\n{self.call.note}".strip(),
@@ -213,6 +226,27 @@ class VoiceAgent(Agent):
     async def on_user_turn_completed(
         self, turn_ctx: llm.ChatContext, new_message: llm.ChatMessage
     ) -> None:
+        """Recognise the voice; then, if the employee speaks to another agent by name or
+        title, hand the turn to that agent. Otherwise this agent answers, as before."""
+        await self._recognise(turn_ctx)
+        target = colleagues.addressed(new_message.text_content or "")
+        if target is None or target == self.persona:
+            return
+        logger.info("handoff: %s -> %s (addressed by name)", self.persona, target)
+        # The same handoff a tool makes (session.update_agent), with this turn's message:
+        # the new agent's on_enter answers it. The session never adds a stopped turn's
+        # message, so it's saved and shown here.
+        chat_ctx = turn_ctx.copy(
+            exclude_instructions=True, exclude_function_call=True, exclude_handoff=True
+        )
+        chat_ctx.insert(new_message)
+        self.session.update_agent(colleague(target, self.call, chat_ctx))
+        if self.call.room is not None:
+            self._save_line(self.call.room, new_message)
+        self._show_latency(new_message)
+        raise StopResponse()
+
+    async def _recognise(self, turn_ctx: llm.ChatContext) -> None:
         """Recognise the voice on every turn with enough speech; when the person speaking
         changes, tell the LLM (this reply and from now on) and the web app."""
         pcm = self.call.turn_speech()
@@ -360,8 +394,7 @@ class PrimaryAgent(VoiceAgent):
         self.session.on("conversation_item_added", lambda ev: self._show_latency(ev.item))
         self.session.on("function_tools_executed", self._time_tools)
         self.session.on("user_state_changed", self.call.mark_speech)
-        # A fixed greeting (no LLM call) proves the TTS path immediately on join.
-        self.session.say(GREETING, allow_interruptions=True)
+        self.session.say(greeting(), allow_interruptions=True)
 
     @function_tool
     async def inventory(self) -> Agent:
@@ -380,3 +413,12 @@ class PrimaryAgent(VoiceAgent):
 
         logger.info("handoff: primary -> hr")
         return HRAgent(self.call, self.handoff_context())
+
+
+def colleague(agent: str, call: Call, chat_ctx: llm.ChatContext) -> VoiceAgent:
+    """A new agent by ID, taking over the call."""
+    from talkims.agents.hr import HRAgent
+    from talkims.agents.inventory import InventoryAgent
+
+    kinds = {"primary": PrimaryAgent, "inventory": InventoryAgent, "hr": HRAgent}
+    return kinds[agent](call, chat_ctx)

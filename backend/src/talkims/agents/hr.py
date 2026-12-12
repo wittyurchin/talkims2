@@ -63,7 +63,7 @@ class HRAgent(VoiceAgent):
     async def on_enter(self) -> None:
         """Know today's date (for "next Monday"), then answer the request that brought us in."""
         today = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%A %d %B %Y")
-        self._base_instructions = f"{HR_INSTRUCTIONS}\nToday is {today}."
+        self._base_instructions += f"\nToday is {today}."
         await self.update_instructions(f"{self._base_instructions}\n{self.call.note}")
         self.session.generate_reply()
 

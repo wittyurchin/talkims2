@@ -34,7 +34,7 @@ from livekit.agents.voice.events import (
 )
 from livekit.plugins import noise_cancellation, silero
 
-from talkims import agent_voices
+from talkims import agent_voices, colleagues
 from talkims.agents.bargein import BargeInProbe, aec_warmup, interruption_options, stop_speech
 from talkims.agents.ending import SILENCE_SECONDS, SilenceWatch
 from talkims.agents.primary import Call, PrimaryAgent
@@ -48,6 +48,7 @@ RPC_INTERRUPT = "talkims.interrupt"
 RPC_AGENT_VOICES = "talkims.agent_voices"
 
 settings = get_worker_settings()
+colleagues.configure(settings.talkims_colleagues)  # refuses names used twice
 
 
 def prewarm(proc: JobProcess) -> None:

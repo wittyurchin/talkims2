@@ -76,9 +76,7 @@ class InventoryAgent(VoiceAgent):
             catalogue = {"items": [], "sites": []}  # the tools will say what's wrong
         items = "; ".join(f"{i['name']} (in {i['unit']})" for i in catalogue["items"])
         # The employee's own site comes with the voice-recognition note (call.note).
-        self._base_instructions = (
-            f"{INVENTORY_INSTRUCTIONS}\nItems: {items}.\nSites: {', '.join(catalogue['sites'])}."
-        )
+        self._base_instructions += f"\nItems: {items}.\nSites: {', '.join(catalogue['sites'])}."
         await self.update_instructions(f"{self._base_instructions}\n{self.call.note}")
         self.session.generate_reply()
 

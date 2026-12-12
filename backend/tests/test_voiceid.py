@@ -316,7 +316,7 @@ def test_agent_follows_whoever_is_speaking(monkeypatch):
     assert "Meera Iyer" in notes and "never Ravi Kumar" in notes
     assert json.loads(shown)["name"] == "Meera Iyer"
     instructions = agent.update_instructions.await_args.args[0]
-    assert "Meera Iyer" in instructions and "Ravi" not in instructions
+    assert "Meera Iyer" in instructions and "Ravi Kumar" not in instructions
     assert "Chennai Site" in instructions
     # 5. The specialists share the same call, so they see Meera after a handoff...
     inventory, hr = InventoryAgent(agent.call), HRAgent(agent.call)

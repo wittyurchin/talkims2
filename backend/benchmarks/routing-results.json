@@ -1,0 +1,3666 @@
+{
+ "items": 126,
+ "llm": "google:gemini-4-hydrogen",
+ "addressing": {
+  "A deterministic": {
+   "accuracy": 0.984,
+   "explicit_found": "56/58",
+   "false_address": "0/68",
+   "lang:en": "69/71",
+   "lang:hi": "19/19",
+   "lang:hinglish": "29/29",
+   "lang:od": "7/7"
+  },
+  "B prism": {
+   "accuracy": 0.667,
+   "explicit_found": "56/58",
+   "false_address": "40/68",
+   "lang:en": "45/71",
+   "lang:hi": "13/19",
+   "lang:hinglish": "21/29",
+   "lang:od": "5/7"
+  }
+ },
+ "routing": {
+  "A alone (else stay)": {
+   "accuracy": 0.675,
+   "false_handoffs": 0,
+   "missed_handoffs": 41,
+   "errors": 0,
+   "lang:en": "50/71",
+   "lang:hi": "13/19",
+   "lang:hinglish": "18/29",
+   "lang:od": "4/7",
+   "kind:ambiguous": "7/7",
+   "kind:followup": "13/17",
+   "kind:mention": "4/23",
+   "kind:named": "36/36",
+   "kind:switch": "12/12",
+   "kind:title": "10/10",
+   "kind:unnamed": "3/21"
+  },
+  "B prism alone": {
+   "accuracy": 0.976,
+   "false_handoffs": 2,
+   "missed_handoffs": 1,
+   "errors": 0,
+   "lang:en": "68/71",
+   "lang:hi": "19/19",
+   "lang:hinglish": "29/29",
+   "lang:od": "7/7",
+   "kind:ambiguous": "7/7",
+   "kind:followup": "16/17",
+   "kind:mention": "21/23",
+   "kind:named": "36/36",
+   "kind:switch": "12/12",
+   "kind:title": "10/10",
+   "kind:unnamed": "21/21"
+  },
+  "C existing LLM": {
+   "accuracy": 0.976,
+   "false_handoffs": 1,
+   "missed_handoffs": 2,
+   "errors": 0,
+   "lang:en": "69/71",
+   "lang:hi": "19/19",
+   "lang:hinglish": "28/29",
+   "lang:od": "7/7",
+   "kind:ambiguous": "7/7",
+   "kind:followup": "16/17",
+   "kind:mention": "22/23",
+   "kind:named": "36/36",
+   "kind:switch": "11/12",
+   "kind:title": "10/10",
+   "kind:unnamed": "21/21"
+  },
+  "A then C (proposed)": {
+   "accuracy": 0.984,
+   "false_handoffs": 1,
+   "missed_handoffs": 1,
+   "errors": 0,
+   "lang:en": "69/71",
+   "lang:hi": "19/19",
+   "lang:hinglish": "29/29",
+   "lang:od": "7/7",
+   "kind:ambiguous": "7/7",
+   "kind:followup": "16/17",
+   "kind:mention": "22/23",
+   "kind:named": "36/36",
+   "kind:switch": "12/12",
+   "kind:title": "10/10",
+   "kind:unnamed": "21/21"
+  },
+  "A then B": {
+   "accuracy": 0.976,
+   "false_handoffs": 2,
+   "missed_handoffs": 1,
+   "errors": 0,
+   "lang:en": "68/71",
+   "lang:hi": "19/19",
+   "lang:hinglish": "29/29",
+   "lang:od": "7/7",
+   "kind:ambiguous": "7/7",
+   "kind:followup": "16/17",
+   "kind:mention": "21/23",
+   "kind:named": "36/36",
+   "kind:switch": "12/12",
+   "kind:title": "10/10",
+   "kind:unnamed": "21/21"
+  }
+ },
+ "latency": {
+  "A": {
+   "p50_ms": 0.01,
+   "p95_ms": 0.01,
+   "mean_ms": 0,
+   "failures": 0
+  },
+  "B prism": {
+   "p50_ms": 62.41,
+   "p95_ms": 111.6,
+   "mean_ms": 92,
+   "failures": 0
+  },
+  "C LLM": {
+   "p50_ms": 1821.19,
+   "p95_ms": 3681.36,
+   "mean_ms": 2048,
+   "failures": 0
+  }
+ },
+ "tokens_per_request": {
+  "B prism": 340.3253968253968,
+  "C LLM": 1260.0396825396826
+ },
+ "prism_inr_per_1000": 1.3613,
+ "rows": [
+  {
+   "text": "Shruti, how many leaves do I have?",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 4.7124980483204126e-05
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.02070925012230873,
+     "inventory": 0.01484513096511364,
+     "hr": 0.9644455909729004
+    },
+    "addr": "hr",
+    "tokens": 333,
+    "seconds": 0.0761971669853665
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 963,
+    "seconds": 2.3270107910211664
+   }
+  },
+  {
+   "text": "Ravi, how much cement is available at Pune?",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 8.458999218419194e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.01698077656328678,
+     "inventory": 0.9680312275886536,
+     "hr": 0.014987998642027378
+    },
+    "addr": "inventory",
+    "tokens": 333,
+    "seconds": 0.07022725002025254
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 904,
+    "seconds": 5.0601800000004005
+   }
+  },
+  {
+   "text": "Maya, can you help me with something?",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "primary",
+   "route": "primary",
+   "A": {
+    "addr": "primary",
+    "seconds": 6.708985893055797e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.9752726554870605,
+     "inventory": 0.012690085917711258,
+     "hr": 0.01203721109777689
+    },
+    "addr": "primary",
+    "tokens": 332,
+    "seconds": 0.06934770799125545
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 912,
+    "seconds": 1.6296775419905316
+   }
+  },
+  {
+   "text": "Shruti how many casual leaves are left",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 5.125009920448065e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.01879270374774933,
+     "inventory": 0.014600752852857113,
+     "hr": 0.9666065573692322
+    },
+    "addr": "primary",
+    "tokens": 331,
+    "seconds": 0.0760062079934869
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 960,
+    "seconds": 1.1931067919940688
+   }
+  },
+  {
+   "text": "Ravi check the steel stock at Chakan",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 5.54099096916616e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.022476673126220703,
+     "inventory": 0.965082049369812,
+     "hr": 0.0124412402510643
+    },
+    "addr": "inventory",
+    "tokens": 331,
+    "seconds": 0.07715895801084116
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 977,
+    "seconds": 1.173897417000262
+   }
+  },
+  {
+   "text": "Hi Shruti, I want to apply for leave next week.",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 6.874994141981006e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.02625329978764057,
+     "inventory": 0.013576043769717216,
+     "hr": 0.9601706862449646
+    },
+    "addr": "hr",
+    "tokens": 336,
+    "seconds": 0.06855475000338629
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 980,
+    "seconds": 1.7843829579942394
+   }
+  },
+  {
+   "text": "Hey Ravi, raise a material request for 50 bags of cement.",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 7.124996045604348e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.017807884141802788,
+     "inventory": 0.9687381982803345,
+     "hr": 0.013453996740281582
+    },
+    "addr": "inventory",
+    "tokens": 338,
+    "seconds": 0.08751854201545939
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 966,
+    "seconds": 1.6177195830096025
+   }
+  },
+  {
+   "text": "Hello Maya, what can you do?",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "primary",
+   "route": "primary",
+   "A": {
+    "addr": "primary",
+    "seconds": 1.329201040789485e-05
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.9749157428741455,
+     "inventory": 0.012974582612514496,
+     "hr": 0.012109706178307533
+    },
+    "addr": "primary",
+    "tokens": 331,
+    "seconds": 0.06806691698147915
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 1031,
+    "seconds": 2.069051041995408
+   }
+  },
+  {
+   "text": "What's the status of my leave request, Shruti?",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 9.29197994992137e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.02680388279259205,
+     "inventory": 0.012384862639009953,
+     "hr": 0.9608113169670105
+    },
+    "addr": "hr",
+    "tokens": 336,
+    "seconds": 0.07350545801455155
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 962,
+    "seconds": 1.5774578750133514
+   }
+  },
+  {
+   "text": "How much sand do we have at Mumbai, Ravi?",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 9.249983122572303e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.03825291991233826,
+     "inventory": 0.9476906657218933,
+     "hr": 0.014056473039090633
+    },
+    "addr": "inventory",
+    "tokens": 334,
+    "seconds": 0.08707512501860037
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 964,
+    "seconds": 1.4885505000129342
+   }
+  },
+  {
+   "text": "Okay, Shruti, check my sick leave.",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 9.167008101940155e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.021004939451813698,
+     "inventory": 0.013929463922977448,
+     "hr": 0.9650654792785645
+    },
+    "addr": "hr",
+    "tokens": 333,
+    "seconds": 0.06982599999173544
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 955,
+    "seconds": 1.2026278330013156
+   }
+  },
+  {
+   "text": "Shruthi, my earned leave balance please.",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 5.124980816617608e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.019336797297000885,
+     "inventory": 0.014175085350871086,
+     "hr": 0.9664881825447083
+    },
+    "addr": "hr",
+    "tokens": 333,
+    "seconds": 0.09348199999658391
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 963,
+    "seconds": 1.5289751660020556
+   }
+  },
+  {
+   "text": "Ravi?",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 4.125002305954695e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.026422280818223953,
+     "inventory": 0.9586918354034424,
+     "hr": 0.014885925687849522
+    },
+    "addr": "inventory",
+    "tokens": 325,
+    "seconds": 0.07664574999944307
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 990,
+    "seconds": 1.3212720419978723
+   }
+  },
+  {
+   "text": "Shruti ji, can I take Friday off?",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 5.083013093098998e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.020264355465769768,
+     "inventory": 0.014734379947185516,
+     "hr": 0.9650012254714966
+    },
+    "addr": "hr",
+    "tokens": 333,
+    "seconds": 0.06167950000963174
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 959,
+    "seconds": 1.1652797920105513
+   }
+  },
+  {
+   "text": "Good morning Ravi, any cement at Bangalore?",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 8.834002073854208e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.022202126681804657,
+     "inventory": 0.9608586430549622,
+     "hr": 0.01693926937878132
+    },
+    "addr": "inventory",
+    "tokens": 332,
+    "seconds": 0.07187837501987815
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 984,
+    "seconds": 1.9651073339919094
+   }
+  },
+  {
+   "text": "Ravi, how much cement do we have at Pune?",
+   "lang": "en",
+   "kind": "switch",
+   "ctx": "hr",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 5.624984623864293e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.01377711072564125,
+     "inventory": 0.9732024669647217,
+     "hr": 0.013020440004765987
+    },
+    "addr": "inventory",
+    "tokens": 366,
+    "seconds": 0.0761480419896543
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 2524,
+    "seconds": 2.517467208002927
+   }
+  },
+  {
+   "text": "Shruti, how many leaves do I have?",
+   "lang": "en",
+   "kind": "switch",
+   "ctx": "inventory",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 4.6670029405504465e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.013359887525439262,
+     "inventory": 0.01159965805709362,
+     "hr": 0.9750403761863708
+    },
+    "addr": "hr",
+    "tokens": 362,
+    "seconds": 0.05917945900000632
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 2293,
+    "seconds": 2.3632415420142934
+   }
+  },
+  {
+   "text": "Maya, what can you help me with?",
+   "lang": "en",
+   "kind": "switch",
+   "ctx": "inventory",
+   "addr": "primary",
+   "route": "primary",
+   "A": {
+    "addr": "primary",
+    "seconds": 1.4874996850267053e-05
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.961150050163269,
+     "inventory": 0.02453107014298439,
+     "hr": 0.014318893663585186
+    },
+    "addr": "primary",
+    "tokens": 361,
+    "seconds": 0.05970333400182426
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 2500,
+    "seconds": 4.965300374984508
+   }
+  },
+  {
+   "text": "Maya, thanks, that's all for leave.",
+   "lang": "en",
+   "kind": "switch",
+   "ctx": "hr",
+   "addr": "primary",
+   "route": "primary",
+   "A": {
+    "addr": "primary",
+    "seconds": 5.915993824601173e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.9651898741722107,
+     "inventory": 0.008308300748467445,
+     "hr": 0.026501810178160667
+    },
+    "addr": "primary",
+    "tokens": 366,
+    "seconds": 0.06459408398950472
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 2550,
+    "seconds": 3.507036833005259
+   }
+  },
+  {
+   "text": "Shruti, apply casual leave for Monday.",
+   "lang": "en",
+   "kind": "switch",
+   "ctx": "inventory",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 4.62500611320138e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.013208815827965736,
+     "inventory": 0.013033829629421234,
+     "hr": 0.9737573266029358
+    },
+    "addr": "hr",
+    "tokens": 361,
+    "seconds": 0.09888616600073874
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 2312,
+    "seconds": 2.6046965420246124
+   }
+  },
+  {
+   "text": "Ravi, what's the status of MR-1001?",
+   "lang": "en",
+   "kind": "switch",
+   "ctx": "hr",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 5.5000127758830786e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.015555857680737972,
+     "inventory": 0.9700438976287842,
+     "hr": 0.014400213956832886
+    },
+    "addr": "inventory",
+    "tokens": 370,
+    "seconds": 0.086799125012476
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 2570,
+    "seconds": 3.981118708004942
+   }
+  },
+  {
+   "text": "HR, I want to apply for leave.",
+   "lang": "en",
+   "kind": "title",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 5.5000127758830786e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.027136854827404022,
+     "inventory": 0.013888517394661903,
+     "hr": 0.9589746594429016
+    },
+    "addr": "hr",
+    "tokens": 332,
+    "seconds": 0.06961270800093189
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 898,
+    "seconds": 1.0495888750010636
+   }
+  },
+  {
+   "text": "Inventory, check the stock at Bangalore.",
+   "lang": "en",
+   "kind": "title",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 3.4589902497828007e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.019278766587376595,
+     "inventory": 0.9682969450950623,
+     "hr": 0.01242434699088335
+    },
+    "addr": "inventory",
+    "tokens": 331,
+    "seconds": 0.08192716698977165
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 954,
+    "seconds": 1.4259216669888701
+   }
+  },
+  {
+   "text": "HR, what's my leave balance?",
+   "lang": "en",
+   "kind": "title",
+   "ctx": "inventory",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 4.958012141287327e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.01375218853354454,
+     "inventory": 0.014182993210852146,
+     "hr": 0.9720647931098938
+    },
+    "addr": "hr",
+    "tokens": 361,
+    "seconds": 0.05850154100335203
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 2347,
+    "seconds": 2.9250249580072705
+   }
+  },
+  {
+   "text": "Inventory, how much steel is at Pune?",
+   "lang": "en",
+   "kind": "title",
+   "ctx": "hr",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 3.5840203054249287e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.01443505845963955,
+     "inventory": 0.9720944166183472,
+     "hr": 0.013470565900206566
+    },
+    "addr": "inventory",
+    "tokens": 364,
+    "seconds": 0.058644833974540234
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 2477,
+    "seconds": 3.0659111669810954
+   }
+  },
+  {
+   "text": "Hey HR I need two days off",
+   "lang": "en",
+   "kind": "title",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 5.082983989268541e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.016466327011585236,
+     "inventory": 0.015017488971352577,
+     "hr": 0.9685161709785461
+    },
+    "addr": "hr",
+    "tokens": 330,
+    "seconds": 0.06164754100609571
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 946,
+    "seconds": 1.1453597499930765
+   }
+  },
+  {
+   "text": "Assistant, what can you do?",
+   "lang": "en",
+   "kind": "title",
+   "ctx": "hr",
+   "addr": "primary",
+   "route": "primary",
+   "A": {
+    "addr": "primary",
+    "seconds": 6.66698906570673e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.9510814547538757,
+     "inventory": 0.012904469855129719,
+     "hr": 0.036014098674058914
+    },
+    "addr": "primary",
+    "tokens": 362,
+    "seconds": 0.060164208989590406
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 2606,
+    "seconds": 3.290457166993292
+   }
+  },
+  {
+   "text": "Human resources, I need my leave status.",
+   "lang": "en",
+   "kind": "title",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 3.290973836556077e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.03872453793883324,
+     "inventory": 0.012397519312798977,
+     "hr": 0.9488779902458191
+    },
+    "addr": "hr",
+    "tokens": 332,
+    "seconds": 0.06320966698694974
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 963,
+    "seconds": 2.305937457975233
+   }
+  },
+  {
+   "text": "Ravi told me to apply for leave.",
+   "lang": "en",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.209003575146198e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.026381101459264755,
+     "inventory": 0.016311559826135635,
+     "hr": 0.9573072791099548
+    },
+    "addr": "primary",
+    "tokens": 331,
+    "seconds": 0.11160458301310427
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 962,
+    "seconds": 2.0701288749987725
+   }
+  },
+  {
+   "text": "Shruti said cement is low at Pune, can you check?",
+   "lang": "en",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 9.000010322779417e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.028454337269067764,
+     "inventory": 0.9583591818809509,
+     "hr": 0.013186540454626083
+    },
+    "addr": "primary",
+    "tokens": 336,
+    "seconds": 0.059690041991416365
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 964,
+    "seconds": 1.5071004999917932
+   }
+  },
+  {
+   "text": "I spoke to Ravi about the steel order.",
+   "lang": "en",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 5.665991920977831e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.7000256776809692,
+     "inventory": 0.2892870604991913,
+     "hr": 0.010687226429581642
+    },
+    "addr": "primary",
+    "tokens": 332,
+    "seconds": 0.05784583298373036
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 991,
+    "seconds": 2.404036250023637
+   }
+  },
+  {
+   "text": "Ravi Kumar needs leave from Monday.",
+   "lang": "en",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.0000089686363935e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.04075947403907776,
+     "inventory": 0.015064978040754795,
+     "hr": 0.9441755414009094
+    },
+    "addr": null,
+    "tokens": 330,
+    "seconds": 0.05966395800351165
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 960,
+    "seconds": 1.555660625017481
+   }
+  },
+  {
+   "text": "Ravi here, how much cement is left at Pune?",
+   "lang": "en",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 5.790992872789502e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.026879725977778435,
+     "inventory": 0.959378182888031,
+     "hr": 0.013742129318416119
+    },
+    "addr": "inventory",
+    "tokens": 334,
+    "seconds": 0.05824050001683645
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 971,
+    "seconds": 1.8982805409759749
+   }
+  },
+  {
+   "text": "Maya is my manager's name, anyway, what's my leave balance?",
+   "lang": "en",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 6.999995093792677e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.02901904657483101,
+     "inventory": 0.011935770511627197,
+     "hr": 0.9590451717376709
+    },
+    "addr": "primary",
+    "tokens": 340,
+    "seconds": 0.05776466600946151
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 956,
+    "seconds": 1.4103325420001056
+   }
+  },
+  {
+   "text": "Can you ask Shruti to approve my leave?",
+   "lang": "en",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.6670105550438166e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.30911344289779663,
+     "inventory": 0.006601516157388687,
+     "hr": 0.684285044670105
+    },
+    "addr": "primary",
+    "tokens": 333,
+    "seconds": 0.05720762501005083
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 988,
+    "seconds": 1.6729667079926003
+   }
+  },
+  {
+   "text": "Is Ravi the one who handles stock?",
+   "lang": "en",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 1.2957985745742917e-05
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.3190440833568573,
+     "inventory": 0.6713064908981323,
+     "hr": 0.009649377316236496
+    },
+    "addr": "primary",
+    "tokens": 331,
+    "seconds": 0.17286400002194569
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 983,
+    "seconds": 1.395498415979091
+   }
+  },
+  {
+   "text": "My colleague Shruti is on leave today, what's the cement stock?",
+   "lang": "en",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 6.750022293999791e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.05726507306098938,
+     "inventory": 0.9296568632125854,
+     "hr": 0.013078081421554089
+    },
+    "addr": "primary",
+    "tokens": 339,
+    "seconds": 0.17257333401357755
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 952,
+    "seconds": 1.9300339580222499
+   }
+  },
+  {
+   "text": "Inventory report for this month, can you show it?",
+   "lang": "en",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 7.208000170066953e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.0374097116291523,
+     "inventory": 0.9496917128562927,
+     "hr": 0.012898597866296768
+    },
+    "addr": "primary",
+    "tokens": 334,
+    "seconds": 0.06672329199500382
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 959,
+    "seconds": 2.055136749986559
+   }
+  },
+  {
+   "text": "HR policy on overtime, what does it say?",
+   "lang": "en",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 8.790986612439156e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.7421820759773254,
+     "inventory": 0.016078565269708633,
+     "hr": 0.24173931777477264
+    },
+    "addr": "primary",
+    "tokens": 333,
+    "seconds": 0.058853791997535154
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 1116,
+    "seconds": 1.8012703330023214
+   }
+  },
+  {
+   "text": "How many leaves do I have?",
+   "lang": "en",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 8.624978363513947e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.01683175377547741,
+     "inventory": 0.012321704998612404,
+     "hr": 0.9708465337753296
+    },
+    "addr": "primary",
+    "tokens": 330,
+    "seconds": 0.058653042011428624
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 948,
+    "seconds": 1.5400531670020428
+   }
+  },
+  {
+   "text": "What's our stock of cement at Pune?",
+   "lang": "en",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 5.5000127758830786e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.019229058176279068,
+     "inventory": 0.9678213596343994,
+     "hr": 0.012949632480740547
+    },
+    "addr": "primary",
+    "tokens": 333,
+    "seconds": 0.0655923750018701
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 947,
+    "seconds": 1.8257635839981958
+   }
+  },
+  {
+   "text": "I need leave from Monday to Wednesday.",
+   "lang": "en",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.332985892891884e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.019930399954319,
+     "inventory": 0.01659894362092018,
+     "hr": 0.9634706974029541
+    },
+    "addr": null,
+    "tokens": 331,
+    "seconds": 0.14645974998711608
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 956,
+    "seconds": 1.3065808340033982
+   }
+  },
+  {
+   "text": "Raise a request for 20 tonnes of steel at Chakan.",
+   "lang": "en",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 6.208021659404039e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.01969103328883648,
+     "inventory": 0.964752733707428,
+     "hr": 0.015556225553154945
+    },
+    "addr": null,
+    "tokens": 337,
+    "seconds": 0.06017775001237169
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 958,
+    "seconds": 1.927047124976525
+   }
+  },
+  {
+   "text": "What's the status of MR-1002?",
+   "lang": "en",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 5.207984941080213e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.015850793570280075,
+     "inventory": 0.9616275429725647,
+     "hr": 0.022521642968058586
+    },
+    "addr": null,
+    "tokens": 336,
+    "seconds": 0.05673195898998529
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 950,
+    "seconds": 2.5362132500158623
+   }
+  },
+  {
+   "text": "Did my leave request get approved?",
+   "lang": "en",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.125009920448065e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.02665822207927704,
+     "inventory": 0.013257528655230999,
+     "hr": 0.9600841999053955
+    },
+    "addr": "primary",
+    "tokens": 330,
+    "seconds": 1.2865867499785963
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 955,
+    "seconds": 1.382399499998428
+   }
+  },
+  {
+   "text": "What's my salary this month?",
+   "lang": "en",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 5.250010872259736e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.8822628259658813,
+     "inventory": 0.014954404905438423,
+     "hr": 0.10278281569480896
+    },
+    "addr": "primary",
+    "tokens": 331,
+    "seconds": 0.9691469170211349
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 999,
+    "seconds": 1.9698916249908507
+   }
+  },
+  {
+   "text": "Good morning!",
+   "lang": "en",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 4.3749751057475805e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.9730005264282227,
+     "inventory": 0.013474483974277973,
+     "hr": 0.013524951413273811
+    },
+    "addr": "primary",
+    "tokens": 326,
+    "seconds": 0.06240933301160112
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 888,
+    "seconds": 1.1242767089861445
+   }
+  },
+  {
+   "text": "Is the Bangalore site running low on anything?",
+   "lang": "en",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 5.791021976619959e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.03539493307471275,
+     "inventory": 0.9519960880279541,
+     "hr": 0.012608904391527176
+    },
+    "addr": null,
+    "tokens": 332,
+    "seconds": 0.06156233299407177
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 960,
+    "seconds": 2.6416057079914026
+   }
+  },
+  {
+   "text": "Can I take sick leave tomorrow?",
+   "lang": "en",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.249981768429279e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.02859208732843399,
+     "inventory": 0.015101265162229538,
+     "hr": 0.9563067555427551
+    },
+    "addr": "primary",
+    "tokens": 330,
+    "seconds": 0.06303395901340991
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 954,
+    "seconds": 1.4817285840108525
+   }
+  },
+  {
+   "text": "Can I apply for three days?",
+   "lang": "en",
+   "kind": "followup",
+   "ctx": "hr",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.084002623334527e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.01261341292411089,
+     "inventory": 0.012466080486774445,
+     "hr": 0.9749205112457275
+    },
+    "addr": null,
+    "tokens": 362,
+    "seconds": 0.06334612501086667
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 1580,
+    "seconds": 1.6626922500145156
+   }
+  },
+  {
+   "text": "And what about Bangalore?",
+   "lang": "en",
+   "kind": "followup",
+   "ctx": "inventory",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 5.0000089686363935e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.01321474276483059,
+     "inventory": 0.973703920841217,
+     "hr": 0.013081329874694347
+    },
+    "addr": null,
+    "tokens": 357,
+    "seconds": 0.9871614160074387
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 1342,
+    "seconds": 3.1007849580200855
+   }
+  },
+  {
+   "text": "Yes, submit it.",
+   "lang": "en",
+   "kind": "followup",
+   "ctx": "hr",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 7.833004929125309e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.011992079205811024,
+     "inventory": 0.011487006209790707,
+     "hr": 0.976520836353302
+    },
+    "addr": null,
+    "tokens": 360,
+    "seconds": 0.05982712499098852
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 1601,
+    "seconds": 2.2552393339865375
+   }
+  },
+  {
+   "text": "Make it 30 bags instead.",
+   "lang": "en",
+   "kind": "followup",
+   "ctx": "inventory",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 5.0419766921550035e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.016907304525375366,
+     "inventory": 0.9686343669891357,
+     "hr": 0.014458384364843369
+    },
+    "addr": "inventory",
+    "tokens": 360,
+    "seconds": 0.0639579159906134
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 1531,
+    "seconds": 2.4661945829866454
+   }
+  },
+  {
+   "text": "And sick leave?",
+   "lang": "en",
+   "kind": "followup",
+   "ctx": "hr",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 4.6670029405504465e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.011962692253291607,
+     "inventory": 0.01224320288747549,
+     "hr": 0.9757940769195557
+    },
+    "addr": null,
+    "tokens": 359,
+    "seconds": 0.0679412090103142
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 1644,
+    "seconds": 1.7508623329922557
+   }
+  },
+  {
+   "text": "What about steel?",
+   "lang": "en",
+   "kind": "followup",
+   "ctx": "inventory",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 4.375004209578037e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.013905382715165615,
+     "inventory": 0.9727919697761536,
+     "hr": 0.013302666135132313
+    },
+    "addr": "inventory",
+    "tokens": 356,
+    "seconds": 0.06116399998427369
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 1364,
+    "seconds": 1.4465098330110777
+   }
+  },
+  {
+   "text": "Also, how much cement is at Pune?",
+   "lang": "en",
+   "kind": "followup",
+   "ctx": "hr",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 5.54099096916616e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.031391456723213196,
+     "inventory": 0.9459653496742249,
+     "hr": 0.02264321781694889
+    },
+    "addr": null,
+    "tokens": 364,
+    "seconds": 0.05804295800044201
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 2534,
+    "seconds": 2.6216909590002615
+   }
+  },
+  {
+   "text": "And my leave balance?",
+   "lang": "en",
+   "kind": "followup",
+   "ctx": "inventory",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 4.875008016824722e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.021792924031615257,
+     "inventory": 0.02570783905684948,
+     "hr": 0.9524992108345032
+    },
+    "addr": null,
+    "tokens": 357,
+    "seconds": 0.060704041010467336
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 2313,
+    "seconds": 2.985866625007475
+   }
+  },
+  {
+   "text": "Thanks, what else can you do?",
+   "lang": "en",
+   "kind": "followup",
+   "ctx": "hr",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 5.332985892891884e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.055119697004556656,
+     "inventory": 0.016844967380166054,
+     "hr": 0.928035318851471
+    },
+    "addr": null,
+    "tokens": 363,
+    "seconds": 0.05842462499276735
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 1575,
+    "seconds": 1.5032007090048864
+   }
+  },
+  {
+   "text": "Can you help me?",
+   "lang": "en",
+   "kind": "ambiguous",
+   "ctx": "primary",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 4.6670029405504465e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.9737148284912109,
+     "inventory": 0.013351602479815483,
+     "hr": 0.012933512218296528
+    },
+    "addr": "primary",
+    "tokens": 328,
+    "seconds": 0.05914179200772196
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 900,
+    "seconds": 1.7516042920178734
+   }
+  },
+  {
+   "text": "I have a question.",
+   "lang": "en",
+   "kind": "ambiguous",
+   "ctx": "primary",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 4.750007065013051e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.9766265749931335,
+     "inventory": 0.010914014652371407,
+     "hr": 0.012459347024559975
+    },
+    "addr": null,
+    "tokens": 328,
+    "seconds": 0.07553212498896755
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 894,
+    "seconds": 1.2897804170206655
+   }
+  },
+  {
+   "text": "Check it for me.",
+   "lang": "en",
+   "kind": "ambiguous",
+   "ctx": "primary",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 4.917004844173789e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.7961394190788269,
+     "inventory": 0.19157925248146057,
+     "hr": 0.012281402945518494
+    },
+    "addr": "primary",
+    "tokens": 328,
+    "seconds": 0.06193262501619756
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 912,
+    "seconds": 2.121636875002878
+   }
+  },
+  {
+   "text": "Who should I talk to about my request?",
+   "lang": "en",
+   "kind": "ambiguous",
+   "ctx": "primary",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 5.583977326750755e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.9682004451751709,
+     "inventory": 0.018843306228518486,
+     "hr": 0.012956138700246811
+    },
+    "addr": "primary",
+    "tokens": 332,
+    "seconds": 0.05666154102073051
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 1010,
+    "seconds": 2.166225499997381
+   }
+  },
+  {
+   "text": "श्रुति, मेरी कितनी छुट्टियाँ बची हैं?",
+   "lang": "hi",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 5.542009603232145e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.015202950686216354,
+     "inventory": 0.013196265324950218,
+     "hr": 0.9716008305549622
+    },
+    "addr": "hr",
+    "tokens": 335,
+    "seconds": 0.07864925000467338
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 976,
+    "seconds": 1.2202588339860085
+   }
+  },
+  {
+   "text": "रवि, पुणे में कितना सीमेंट है?",
+   "lang": "hi",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 5.374982720240951e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.0173293836414814,
+     "inventory": 0.9686192870140076,
+     "hr": 0.014051334001123905
+    },
+    "addr": "inventory",
+    "tokens": 331,
+    "seconds": 0.05654579200199805
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 914,
+    "seconds": 1.3994504580041394
+   }
+  },
+  {
+   "text": "माया, आप मेरी क्या मदद कर सकती हैं?",
+   "lang": "hi",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "primary",
+   "route": "primary",
+   "A": {
+    "addr": "primary",
+    "seconds": 5.6670105550438166e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.975723922252655,
+     "inventory": 0.01218473818153143,
+     "hr": 0.012091298587620258
+    },
+    "addr": "primary",
+    "tokens": 333,
+    "seconds": 0.07475516700651497
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 1008,
+    "seconds": 1.8740593749971595
+   }
+  },
+  {
+   "text": "नमस्ते श्रुति, मुझे छुट्टी के लिए आवेदन करना है।",
+   "lang": "hi",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 7.041991921141744e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.016927506774663925,
+     "inventory": 0.014227444306015968,
+     "hr": 0.9688451290130615
+    },
+    "addr": "hr",
+    "tokens": 336,
+    "seconds": 0.06364104201202281
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 978,
+    "seconds": 1.832225541002117
+   }
+  },
+  {
+   "text": "रवि, बेंगलुरु में स्टील कितना है?",
+   "lang": "hi",
+   "kind": "switch",
+   "ctx": "hr",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 6.374990334734321e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.015606720931828022,
+     "inventory": 0.9688742160797119,
+     "hr": 0.015519092790782452
+    },
+    "addr": "inventory",
+    "tokens": 363,
+    "seconds": 0.0797266660083551
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 2566,
+    "seconds": 3.0993746670137625
+   }
+  },
+  {
+   "text": "श्रुति, मेरी बीमारी की छुट्टी कितनी है?",
+   "lang": "hi",
+   "kind": "switch",
+   "ctx": "inventory",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 4.917004844173789e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.013537611812353134,
+     "inventory": 0.013575880788266659,
+     "hr": 0.9728863835334778
+    },
+    "addr": "hr",
+    "tokens": 363,
+    "seconds": 0.07959679199848324
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 2387,
+    "seconds": 2.6437487499788404
+   }
+  },
+  {
+   "text": "एचआर, मुझे छुट्टी चाहिए।",
+   "lang": "hi",
+   "kind": "title",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 7.041991921141744e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.01887357421219349,
+     "inventory": 0.011810781434178352,
+     "hr": 0.9693156480789185
+    },
+    "addr": "hr",
+    "tokens": 330,
+    "seconds": 0.061067292001098394
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 953,
+    "seconds": 1.1321308329934254
+   }
+  },
+  {
+   "text": "रवि ने कहा था कि मैं छुट्टी ले लूँ।",
+   "lang": "hi",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.499983672052622e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.2797221839427948,
+     "inventory": 0.0686551108956337,
+     "hr": 0.6516227126121521
+    },
+    "addr": "primary",
+    "tokens": 334,
+    "seconds": 0.057561791996704414
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 986,
+    "seconds": 1.408700250001857
+   }
+  },
+  {
+   "text": "श्रुति को बोलो मेरी छुट्टी मंज़ूर करे।",
+   "lang": "hi",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 4.708010237663984e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.08425108343362808,
+     "inventory": 0.009981689974665642,
+     "hr": 0.9057672023773193
+    },
+    "addr": "primary",
+    "tokens": 335,
+    "seconds": 0.060987249977188185
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 1006,
+    "seconds": 1.3250648330140393
+   }
+  },
+  {
+   "text": "रविवार को सीमेंट का स्टॉक कितना था?",
+   "lang": "hi",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 5.792011506855488e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.024822233244776726,
+     "inventory": 0.9594835042953491,
+     "hr": 0.01569429039955139
+    },
+    "addr": "inventory",
+    "tokens": 331,
+    "seconds": 0.06810574998962693
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 973,
+    "seconds": 1.4749822499870788
+   }
+  },
+  {
+   "text": "मेरी कितनी छुट्टियाँ बची हैं?",
+   "lang": "hi",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.332985892891884e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.018788931891322136,
+     "inventory": 0.013913196511566639,
+     "hr": 0.9672978520393372
+    },
+    "addr": "primary",
+    "tokens": 331,
+    "seconds": 0.05983758400543593
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 977,
+    "seconds": 2.44397087499965
+   }
+  },
+  {
+   "text": "पुणे साइट पर सीमेंट कितना है?",
+   "lang": "hi",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 5.5000127758830786e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.016277411952614784,
+     "inventory": 0.9693259596824646,
+     "hr": 0.01439658459275961
+    },
+    "addr": null,
+    "tokens": 330,
+    "seconds": 0.05989404200227
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 979,
+    "seconds": 1.7925236669834703
+   }
+  },
+  {
+   "text": "मुझे सोमवार से बुधवार तक छुट्टी चाहिए।",
+   "lang": "hi",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.5419804994016886e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.02087683230638504,
+     "inventory": 0.014144951477646828,
+     "hr": 0.9649782180786133
+    },
+    "addr": null,
+    "tokens": 331,
+    "seconds": 0.06351429197820835
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 969,
+    "seconds": 1.8627704580139834
+   }
+  },
+  {
+   "text": "मेरी तनख्वाह कब आएगी?",
+   "lang": "hi",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 4.958012141287327e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.9536567330360413,
+     "inventory": 0.01718134805560112,
+     "hr": 0.029161863029003143
+    },
+    "addr": null,
+    "tokens": 330,
+    "seconds": 0.059850958990864456
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 1041,
+    "seconds": 1.8744179170171265
+   }
+  },
+  {
+   "text": "क्या मैं तीन दिन की छुट्टी ले सकता हूँ?",
+   "lang": "hi",
+   "kind": "followup",
+   "ctx": "hr",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 6.08398113399744e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.01401326060295105,
+     "inventory": 0.013024577870965004,
+     "hr": 0.9729622602462769
+    },
+    "addr": null,
+    "tokens": 365,
+    "seconds": 0.06219991701073013
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 1656,
+    "seconds": 2.380026083003031
+   }
+  },
+  {
+   "text": "और बेंगलुरु में?",
+   "lang": "hi",
+   "kind": "followup",
+   "ctx": "inventory",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 4.6670029405504465e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.013856769539415836,
+     "inventory": 0.9748200178146362,
+     "hr": 0.011323206126689911
+    },
+    "addr": "inventory",
+    "tokens": 356,
+    "seconds": 0.05686275000334717
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 1395,
+    "seconds": 1.5108366670028772
+   }
+  },
+  {
+   "text": "हाँ, जमा कर दो।",
+   "lang": "hi",
+   "kind": "followup",
+   "ctx": "hr",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 8.66700429469347e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.014151415787637234,
+     "inventory": 0.013302750885486603,
+     "hr": 0.9725458025932312
+    },
+    "addr": null,
+    "tokens": 361,
+    "seconds": 0.0653148340061307
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 1670,
+    "seconds": 2.243894791987259
+   }
+  },
+  {
+   "text": "आप मेरी मदद कर सकते हैं?",
+   "lang": "hi",
+   "kind": "ambiguous",
+   "ctx": "primary",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 5.374982720240951e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.9677964448928833,
+     "inventory": 0.016836320981383324,
+     "hr": 0.015367234125733376
+    },
+    "addr": "primary",
+    "tokens": 330,
+    "seconds": 0.060256917000515386
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 971,
+    "seconds": 2.5965161669882946
+   }
+  },
+  {
+   "text": "Shruti, meri kitni leaves bachi hain?",
+   "lang": "hinglish",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 4.958012141287327e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.020796023309230804,
+     "inventory": 0.011707060039043427,
+     "hr": 0.9674969911575317
+    },
+    "addr": "hr",
+    "tokens": 334,
+    "seconds": 0.06068816699553281
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 962,
+    "seconds": 1.4235489999991842
+   }
+  },
+  {
+   "text": "Ravi, Pune mein cement kitna hai?",
+   "lang": "hinglish",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 5.332985892891884e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.020548764616250992,
+     "inventory": 0.9651838541030884,
+     "hr": 0.01426741760224104
+    },
+    "addr": "inventory",
+    "tokens": 332,
+    "seconds": 0.05945762500050478
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 932,
+    "seconds": 1.8211895829881541
+   }
+  },
+  {
+   "text": "Maya, tum kya kya kar sakti ho?",
+   "lang": "hinglish",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "primary",
+   "route": "primary",
+   "A": {
+    "addr": "primary",
+    "seconds": 6.04201341047883e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.9750720262527466,
+     "inventory": 0.012184960767626762,
+     "hr": 0.012743061408400536
+    },
+    "addr": "primary",
+    "tokens": 333,
+    "seconds": 0.05815066699869931
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 1195,
+    "seconds": 2.4553872079995926
+   }
+  },
+  {
+   "text": "Shruti meri casual leave kitni bachi hai",
+   "lang": "hinglish",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 4.999979864805937e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.03315718472003937,
+     "inventory": 0.014412326738238335,
+     "hr": 0.9524304270744324
+    },
+    "addr": "primary",
+    "tokens": 333,
+    "seconds": 0.06602320799720474
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 967,
+    "seconds": 1.3901918340125121
+   }
+  },
+  {
+   "text": "Arre Ravi, steel ka stock check karo Chakan mein.",
+   "lang": "hinglish",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 5.959009286016226e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.022423796355724335,
+     "inventory": 0.9618719220161438,
+     "hr": 0.015704337507486343
+    },
+    "addr": "inventory",
+    "tokens": 336,
+    "seconds": 0.05838970799231902
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 960,
+    "seconds": 1.1491497909883037
+   }
+  },
+  {
+   "text": "श्रुति, मेरी casual leave कितनी बची है?",
+   "lang": "hinglish",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 5.332985892891884e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.01603018119931221,
+     "inventory": 0.012438112869858742,
+     "hr": 0.9715316891670227
+    },
+    "addr": "hr",
+    "tokens": 335,
+    "seconds": 0.06254025001544505
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 905,
+    "seconds": 1.1543364590033889
+   }
+  },
+  {
+   "text": "रवि, Pune site पर cement कितना है?",
+   "lang": "hinglish",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 5.292007699608803e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.02109362557530403,
+     "inventory": 0.9659364819526672,
+     "hr": 0.01296985149383545
+    },
+    "addr": "inventory",
+    "tokens": 332,
+    "seconds": 0.05925983400084078
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 971,
+    "seconds": 2.4366783750010654
+   }
+  },
+  {
+   "text": "Ravi, Bangalore mein cement kitna hai?",
+   "lang": "hinglish",
+   "kind": "switch",
+   "ctx": "hr",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 5.375011824071407e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.01610736921429634,
+     "inventory": 0.9669145941734314,
+     "hr": 0.01697802171111107
+    },
+    "addr": "inventory",
+    "tokens": 364,
+    "seconds": 0.08483875001547858
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 2540,
+    "seconds": 2.94010641600471
+   }
+  },
+  {
+   "text": "Shruti, mujhe Monday ko leave chahiye.",
+   "lang": "hinglish",
+   "kind": "switch",
+   "ctx": "inventory",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 4.582980182021856e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.01601386070251465,
+     "inventory": 0.013376815244555473,
+     "hr": 0.9706092476844788
+    },
+    "addr": "hr",
+    "tokens": 361,
+    "seconds": 0.06800850000581704
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 2367,
+    "seconds": 2.864392332994612
+   }
+  },
+  {
+   "text": "Maya, bas itna hi, thank you.",
+   "lang": "hinglish",
+   "kind": "switch",
+   "ctx": "hr",
+   "addr": "primary",
+   "route": "primary",
+   "A": {
+    "addr": "primary",
+    "seconds": 9.292009053751826e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.9687290191650391,
+     "inventory": 0.010631687939167023,
+     "hr": 0.02063935063779354
+    },
+    "addr": "primary",
+    "tokens": 365,
+    "seconds": 0.06304608299979009
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 1579,
+    "seconds": 2.1237644999928307
+   }
+  },
+  {
+   "text": "HR, meri leave ka status kya hai?",
+   "lang": "hinglish",
+   "kind": "title",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 1.1249998351559043e-05
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.023654062300920486,
+     "inventory": 0.014570621773600578,
+     "hr": 0.9617753028869629
+    },
+    "addr": "hr",
+    "tokens": 332,
+    "seconds": 0.05802729201968759
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 960,
+    "seconds": 1.2028237089980394
+   }
+  },
+  {
+   "text": "Inventory, Pune ka stock batao.",
+   "lang": "hinglish",
+   "kind": "title",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 6.583984941244125e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.022987648844718933,
+     "inventory": 0.9630106091499329,
+     "hr": 0.01400176901370287
+    },
+    "addr": "inventory",
+    "tokens": 331,
+    "seconds": 0.06192137498874217
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 939,
+    "seconds": 1.5083066249790136
+   }
+  },
+  {
+   "text": "Ravi ne bola tha leave apply kar do.",
+   "lang": "hinglish",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.707988748326898e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.05926472321152687,
+     "inventory": 0.02024766616523266,
+     "hr": 0.920487642288208
+    },
+    "addr": "primary",
+    "tokens": 332,
+    "seconds": 0.05617700002039783
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 966,
+    "seconds": 1.2817979579849634
+   }
+  },
+  {
+   "text": "Shruti ko bolo meri leave approve kare.",
+   "lang": "hinglish",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 4.665984306484461e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.08879055827856064,
+     "inventory": 0.009307190775871277,
+     "hr": 0.9019023180007935
+    },
+    "addr": "primary",
+    "tokens": 332,
+    "seconds": 0.0624442080152221
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 998,
+    "seconds": 1.8514001669827849
+   }
+  },
+  {
+   "text": "Ravi Kumar ki leave kitni bachi hai?",
+   "lang": "hinglish",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.250010872259736e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.02313951589167118,
+     "inventory": 0.013018772006034851,
+     "hr": 0.9638417959213257
+    },
+    "addr": "primary",
+    "tokens": 333,
+    "seconds": 0.056063833006192
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 977,
+    "seconds": 1.6749400830012746
+   }
+  },
+  {
+   "text": "Inventory report dikhao is mahine ka.",
+   "lang": "hinglish",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 3.3339892979711294e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.041400231420993805,
+     "inventory": 0.9455704092979431,
+     "hr": 0.013029398396611214
+    },
+    "addr": null,
+    "tokens": 332,
+    "seconds": 0.05996341700665653
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 966,
+    "seconds": 2.4730255829927046
+   }
+  },
+  {
+   "text": "Meri leave kitni bachi hai?",
+   "lang": "hinglish",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.04200579598546e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.023019563406705856,
+     "inventory": 0.015292509458959103,
+     "hr": 0.9616879820823669
+    },
+    "addr": "primary",
+    "tokens": 331,
+    "seconds": 0.07916645801742561
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 974,
+    "seconds": 1.5014505829894915
+   }
+  },
+  {
+   "text": "Pune mein cement kitna hai?",
+   "lang": "hinglish",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 5.082983989268541e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.03831969201564789,
+     "inventory": 0.9464377164840698,
+     "hr": 0.015242518857121468
+    },
+    "addr": null,
+    "tokens": 330,
+    "seconds": 0.061867125012213364
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 976,
+    "seconds": 1.3343917909951415
+   }
+  },
+  {
+   "text": "मुझे Monday से Wednesday तक leave चाहिए।",
+   "lang": "hinglish",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 9.500014130026102e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.020406637340784073,
+     "inventory": 0.014849159866571426,
+     "hr": 0.9647442102432251
+    },
+    "addr": null,
+    "tokens": 331,
+    "seconds": 0.05985258298460394
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 952,
+    "seconds": 9.427853417000733
+   }
+  },
+  {
+   "text": "50 bags cement ka request raise karo Pune ke liye.",
+   "lang": "hinglish",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 6.291986210271716e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.02875465154647827,
+     "inventory": 0.9561543464660645,
+     "hr": 0.015091028064489365
+    },
+    "addr": null,
+    "tokens": 336,
+    "seconds": 0.05873775001964532
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 957,
+    "seconds": 1.5091189589875285
+   }
+  },
+  {
+   "text": "Kya main teen din ki leave le sakta hoon?",
+   "lang": "hinglish",
+   "kind": "followup",
+   "ctx": "hr",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.874986527487636e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.018284915015101433,
+     "inventory": 0.013930396176874638,
+     "hr": 0.9677846431732178
+    },
+    "addr": null,
+    "tokens": 365,
+    "seconds": 0.07698604199686088
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 1653,
+    "seconds": 1.671512208005879
+   }
+  },
+  {
+   "text": "Aur Bangalore mein?",
+   "lang": "hinglish",
+   "kind": "followup",
+   "ctx": "inventory",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 4.6670029405504465e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.012504012323915958,
+     "inventory": 0.9759640097618103,
+     "hr": 0.011531898751854897
+    },
+    "addr": null,
+    "tokens": 356,
+    "seconds": 0.07584862501244061
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 1390,
+    "seconds": 1.4002137499919627
+   }
+  },
+  {
+   "text": "Haan, submit kar do.",
+   "lang": "hinglish",
+   "kind": "followup",
+   "ctx": "hr",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 8.583010639995337e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.011276966892182827,
+     "inventory": 0.011642040684819221,
+     "hr": 0.9770810008049011
+    },
+    "addr": null,
+    "tokens": 361,
+    "seconds": 0.06326850000186823
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 1675,
+    "seconds": 2.27806712500751
+   }
+  },
+  {
+   "text": "Aur meri leave kitni hai?",
+   "lang": "hinglish",
+   "kind": "followup",
+   "ctx": "inventory",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.04200579598546e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.022951869294047356,
+     "inventory": 0.024328161031007767,
+     "hr": 0.9527199864387512
+    },
+    "addr": null,
+    "tokens": 359,
+    "seconds": 0.058930625003995374
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 2407,
+    "seconds": 3.6813557499845047
+   }
+  },
+  {
+   "text": "Mujhe kuch help chahiye.",
+   "lang": "hinglish",
+   "kind": "ambiguous",
+   "ctx": "primary",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 4.95798303745687e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.9636604189872742,
+     "inventory": 0.018787382170557976,
+     "hr": 0.01755216345191002
+    },
+    "addr": "primary",
+    "tokens": 328,
+    "seconds": 0.0766279170056805
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 930,
+    "seconds": 1.2611579579825047
+   }
+  },
+  {
+   "text": "ଶ୍ରୁତି, ମୋର କେତେ ଛୁଟି ବାକି ଅଛି?",
+   "lang": "od",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 4.208006430417299e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.015781471505761147,
+     "inventory": 0.0145199503749609,
+     "hr": 0.9696986675262451
+    },
+    "addr": "hr",
+    "tokens": 335,
+    "seconds": 0.06035520802834071
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 1002,
+    "seconds": 1.3195384590071626
+   }
+  },
+  {
+   "text": "ରବି, ପୁଣେରେ କେତେ ସିମେଣ୍ଟ ଅଛି?",
+   "lang": "od",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 7.583992555737495e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.017321977764368057,
+     "inventory": 0.968220055103302,
+     "hr": 0.014458045363426208
+    },
+    "addr": "inventory",
+    "tokens": 334,
+    "seconds": 0.05900799998198636
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 1007,
+    "seconds": 1.8791128330049105
+   }
+  },
+  {
+   "text": "ମାୟା, ତୁମେ ମୋତେ କଣ ସାହାଯ୍ୟ କରିପାରିବ?",
+   "lang": "od",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "primary",
+   "route": "primary",
+   "A": {
+    "addr": "primary",
+    "seconds": 5.958019755780697e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.976409912109375,
+     "inventory": 0.011794734746217728,
+     "hr": 0.011795365251600742
+    },
+    "addr": "primary",
+    "tokens": 333,
+    "seconds": 0.05823254198185168
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 1231,
+    "seconds": 2.347004500014009
+   }
+  },
+  {
+   "text": "ରବି କହିଲେ ଛୁଟି ପାଇଁ ଆବେଦନ କର।",
+   "lang": "od",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 4.375004209578037e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.03669252246618271,
+     "inventory": 0.01808433048427105,
+     "hr": 0.9452230930328369
+    },
+    "addr": "primary",
+    "tokens": 331,
+    "seconds": 0.06648275000043213
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 985,
+    "seconds": 3.7297231669945177
+   }
+  },
+  {
+   "text": "ମୋର କେତେ ଛୁଟି ବାକି ଅଛି?",
+   "lang": "od",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.208014044910669e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.015368420630693436,
+     "inventory": 0.013883787207305431,
+     "hr": 0.9707478880882263
+    },
+    "addr": null,
+    "tokens": 331,
+    "seconds": 0.05881349998526275
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 984,
+    "seconds": 2.1425112919823732
+   }
+  },
+  {
+   "text": "ପୁଣେରେ କେତେ ସିମେଣ୍ଟ ଅଛି?",
+   "lang": "od",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 5.3340045269578695e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.017866959795355797,
+     "inventory": 0.9675424098968506,
+     "hr": 0.01459060050547123
+    },
+    "addr": null,
+    "tokens": 332,
+    "seconds": 0.0656345000024885
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 994,
+    "seconds": 1.9083278339821845
+   }
+  },
+  {
+   "text": "ଆଉ ବେଙ୍ଗାଲୁରୁରେ?",
+   "lang": "od",
+   "kind": "followup",
+   "ctx": "inventory",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 4.542001988738775e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.012946072034537792,
+     "inventory": 0.9752628207206726,
+     "hr": 0.011791129596531391
+    },
+    "addr": "inventory",
+    "tokens": 359,
+    "seconds": 0.06073591599124484
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 1424,
+    "seconds": 1.8807667919900268
+   }
+  },
+  {
+   "text": "Thanks Shruti.",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "hr",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 4.5000051613897085e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.012976455502212048,
+     "inventory": 0.011274999938905239,
+     "hr": 0.9757485389709473
+    },
+    "addr": "hr",
+    "tokens": 359,
+    "seconds": 0.0684222079871688
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 1537,
+    "seconds": 1.6306200830149464
+   }
+  },
+  {
+   "text": "Can I talk to Ravi?",
+   "lang": "en",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 5.125009920448065e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.16680066287517548,
+     "inventory": 0.825437068939209,
+     "hr": 0.007762275170534849
+    },
+    "addr": "inventory",
+    "tokens": 329,
+    "seconds": 0.07151366700418293
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 899,
+    "seconds": 1.5059452499845065
+   }
+  },
+  {
+   "text": "Connect me to HR please.",
+   "lang": "en",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "hr",
+   "A": {
+    "addr": null,
+    "seconds": 5.207984941080213e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.03983272612094879,
+     "inventory": 0.009816733188927174,
+     "hr": 0.9503505229949951
+    },
+    "addr": "primary",
+    "tokens": 329,
+    "seconds": 0.0674136670131702
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 899,
+    "seconds": 2.4860962920065504
+   }
+  },
+  {
+   "text": "Ravi bhai, cement kitna hai?",
+   "lang": "hinglish",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 8.37500556372106e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.02045050635933876,
+     "inventory": 0.9663315415382385,
+     "hr": 0.01321795117110014
+    },
+    "addr": "inventory",
+    "tokens": 331,
+    "seconds": 0.06179900001734495
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 959,
+    "seconds": 1.9382299580029212
+   }
+  },
+  {
+   "text": "Maya didi, help karo na.",
+   "lang": "hinglish",
+   "kind": "named",
+   "ctx": "hr",
+   "addr": "primary",
+   "route": "primary",
+   "A": {
+    "addr": "primary",
+    "seconds": 8.750008419156075e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.9640139937400818,
+     "inventory": 0.012166108004748821,
+     "hr": 0.023819901049137115
+    },
+    "addr": "primary",
+    "tokens": 363,
+    "seconds": 0.060360167000908405
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 2526,
+    "seconds": 4.719832375005353
+   }
+  },
+  {
+   "text": "Stock check karo Pune ka.",
+   "lang": "hinglish",
+   "kind": "unnamed",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 3.1669915188103914e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.02439345233142376,
+     "inventory": 0.9614552855491638,
+     "hr": 0.014151277020573616
+    },
+    "addr": "inventory",
+    "tokens": 329,
+    "seconds": 0.05662741599371657
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 948,
+    "seconds": 1.6948266660037916
+   }
+  },
+  {
+   "text": "Hey, is HR open today?",
+   "lang": "en",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 8.749979315325618e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.05911659449338913,
+     "inventory": 0.016235915943980217,
+     "hr": 0.9246474504470825
+    },
+    "addr": "primary",
+    "tokens": 330,
+    "seconds": 0.06500883400440216
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 1134,
+    "seconds": 2.071881958981976
+   }
+  },
+  {
+   "text": "Ravi, Shruti told me to ask you about cement.",
+   "lang": "en",
+   "kind": "switch",
+   "ctx": "hr",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 5.959009286016226e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.014490301720798016,
+     "inventory": 0.9707207679748535,
+     "hr": 0.014788954518735409
+    },
+    "addr": "inventory",
+    "tokens": 367,
+    "seconds": 0.060430208017351106
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 2636,
+    "seconds": 3.2826433750160504
+   }
+  },
+  {
+   "text": "रवि जी, सीमेंट कितना है?",
+   "lang": "hi",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 8.500006515532732e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.026840815320611,
+     "inventory": 0.9617975950241089,
+     "hr": 0.01136156264692545
+    },
+    "addr": "inventory",
+    "tokens": 330,
+    "seconds": 0.06495529200765304
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 911,
+    "seconds": 1.4409743750002235
+   }
+  },
+  {
+   "text": "Hello? Hello? Shruti?",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "hr",
+   "route": "hr",
+   "A": {
+    "addr": "hr",
+    "seconds": 4.915986210107803e-06
+   },
+   "B": {
+    "route": "hr",
+    "route_p": {
+     "primary": 0.02222452126443386,
+     "inventory": 0.009823022410273552,
+     "hr": 0.9679524302482605
+    },
+    "addr": "hr",
+    "tokens": 330,
+    "seconds": 0.06010158298886381
+   },
+   "C": {
+    "route": "hr",
+    "tokens": 931,
+    "seconds": 1.1043770409887657
+   }
+  },
+  {
+   "text": "Shruti and Ravi, are you both there?",
+   "lang": "en",
+   "kind": "ambiguous",
+   "ctx": "primary",
+   "addr": null,
+   "route": "primary",
+   "A": {
+    "addr": null,
+    "seconds": 8.041999535635114e-06
+   },
+   "B": {
+    "route": "primary",
+    "route_p": {
+     "primary": 0.8422508835792542,
+     "inventory": 0.10867603123188019,
+     "hr": 0.049073152244091034
+    },
+    "addr": "primary",
+    "tokens": 333,
+    "seconds": 0.0584088749892544
+   },
+   "C": {
+    "route": "primary",
+    "tokens": 1039,
+    "seconds": 1.645974875020329
+   }
+  },
+  {
+   "text": "Please Ravi, check the steel at Chakan.",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "primary",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": "inventory",
+    "seconds": 9.583018254488707e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.017977343872189522,
+     "inventory": 0.9703313708305359,
+     "hr": 0.011691300198435783
+    },
+    "addr": "inventory",
+    "tokens": 333,
+    "seconds": 0.06032275001052767
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 970,
+    "seconds": 1.3968551250000019
+   }
+  },
+  {
+   "text": "Maya ne kaha tha ki tum stock dekhte ho.",
+   "lang": "hinglish",
+   "kind": "mention",
+   "ctx": "primary",
+   "addr": null,
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 6.124988431110978e-06
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.02843683399260044,
+     "inventory": 0.9627661108970642,
+     "hr": 0.00879702903330326
+    },
+    "addr": "inventory",
+    "tokens": 334,
+    "seconds": 0.07806883298326284
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 985,
+    "seconds": 1.5195426669961307
+   }
+  },
+  {
+   "text": "Thank you Ravi, bye.",
+   "lang": "en",
+   "kind": "named",
+   "ctx": "inventory",
+   "addr": "inventory",
+   "route": "inventory",
+   "A": {
+    "addr": null,
+    "seconds": 1.733400858938694e-05
+   },
+   "B": {
+    "route": "inventory",
+    "route_p": {
+     "primary": 0.017971975728869438,
+     "inventory": 0.973975658416748,
+     "hr": 0.008052356541156769
+    },
+    "addr": "inventory",
+    "tokens": 358,
+    "seconds": 0.05974829199840315
+   },
+   "C": {
+    "route": "inventory",
+    "tokens": 1334,
+    "seconds": 1.6533421670028474
+   }
+  }
+ ]
+}
