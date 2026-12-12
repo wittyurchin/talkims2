@@ -47,9 +47,11 @@ if [[ ! -f .env.deploy ]]; then
   printf 'TALKIMS_ACCESS_CODE=%s\nPOSTGRES_PASSWORD=%s\n' \
     "$(openssl rand -hex 4)" "$(openssl rand -hex 16)" > .env.deploy
 fi
+grep -q '^INVENTREE_PASSWORD=' .env.deploy ||
+  printf 'INVENTREE_PASSWORD=%s\n' "$(openssl rand -hex 8)" >> .env.deploy
 SERVER_ENV=$(mktemp)
 trap 'rm -f "$SERVER_ENV"' EXIT
-OVERRIDES='TALKIMS_ACCESS_CODE|POSTGRES_PASSWORD|TALKIMS_AGENT_NAME|TALKIMS_CORS_ORIGINS|SITE_HOST|TALKIMS_DATABASE_NAME'
+OVERRIDES='TALKIMS_ACCESS_CODE|POSTGRES_PASSWORD|INVENTREE_PASSWORD|INVENTREE_URL|TALKIMS_AGENT_NAME|TALKIMS_CORS_ORIGINS|SITE_HOST|TALKIMS_DATABASE_NAME'
 {
   grep -vE "^($OVERRIDES)=" .env || true
   cat .env.deploy
@@ -69,3 +71,4 @@ ssh_vm 'chmod 600 /opt/talkims/.env && cd /opt/talkims &&
 
 echo
 echo "TalkIMS: https://$SITE_HOST  (access code in .env.deploy)"
+echo "InvenTree: https://inventree.$SITE_HOST  (user talkims, INVENTREE_PASSWORD in .env.deploy)"

@@ -1,0 +1,49 @@
+# InvenTree, the inventory system the inventory agent talks to (over its MCP plugin).
+# One container, SQLite, demo credentials. Local development:
+#
+#   docker compose -f deploy/inventree/docker-compose.yml up -d --build
+#   uv run --directory backend python -m talkims.inventree
+#
+# UI and API at http://localhost:8090 (login talkims / talkims-demo).
+name: talkims-inventree
+
+services:
+  inventree:
+    build: .
+    # The image's own start command, after collecting the web UI's files (~20 s): without
+    # them /web shows only "INVE-E1". The server reads them once, at start.
+    command:
+      - sh
+      - -c
+      - >-
+        invoke static &&
+        exec gunicorn -c ./gunicorn.conf.py InvenTree.wsgi
+        -b $${INVENTREE_WEB_ADDR}:$${INVENTREE_WEB_PORT}
+        --chdir $${INVENTREE_BACKEND_DIR}/InvenTree
+    environment:
+      INVENTREE_DB_ENGINE: sqlite3
+      INVENTREE_DB_NAME: /home/inventree/data/inventree.sqlite3
+      INVENTREE_AUTO_UPDATE: "True" # migrate on start
+      INVENTREE_PLUGINS_ENABLED: "True"
+      INVENTREE_PLUGINS_MANDATORY: inventree-mcp # always active, no admin clicks
+      INVENTREE_GLOBAL_SETTINGS: '{"ENABLE_PLUGINS_URL": true}' # serves /plugin/inventree-mcp/mcp/
+      INVENTREE_ADMIN_USER: talkims
+      INVENTREE_ADMIN_PASSWORD: talkims-demo # demo only
+      INVENTREE_ADMIN_EMAIL: talkims@example.com
+      INVENTREE_SITE_URL: ${INVENTREE_SITE_URL:-http://localhost:8090}
+      INVENTREE_ALLOWED_HOSTS: "*"
+      INVENTREE_TIMEZONE: Asia/Kolkata
+      INVENTREE_GUNICORN_WORKERS: "2" # demo load; saves memory
+    ports:
+      - "${INVENTREE_PORT:-8090}:8000"
+    volumes:
+      - inventree-data:/home/inventree/data
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 30 # first start migrates for a minute or two
+    restart: unless-stopped
+
+volumes:
+  inventree-data:

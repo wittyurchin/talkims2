@@ -134,6 +134,21 @@ class WorkerSettings(LiveKitSettings):
         return self
 
 
+class InvenTreeSettings(BaseSettings):
+    """The InvenTree inventory system (deploy/inventree): one demo service account."""
+
+    model_config = SettingsConfigDict(env_file=_ENV_FILES, extra="ignore")
+
+    inventree_url: str = "http://localhost:8090"
+    inventree_user: str = "talkims"
+    inventree_password: SecretStr = SecretStr("talkims-demo")
+
+
+@lru_cache
+def get_inventree_settings() -> InvenTreeSettings:
+    return InvenTreeSettings()
+
+
 @lru_cache
 def get_api_settings() -> ApiSettings:
     return ApiSettings()  # type: ignore[call-arg]

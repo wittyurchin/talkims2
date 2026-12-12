@@ -1,9 +1,9 @@
 # LiveKit Agent Simulations: the inventory demo (check stock, raise and follow up a
-# material request). Run from backend/ with the api and agent worker running:
+# material request). Run from backend/ with InvenTree, the api and the agent worker running:
 #
 #   lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/inventory.yaml
 #
-# Seeded data (talkims.inventory.SEED): Pune Site has 420 bags of cement.
+# Seeded data (talkims.inventree.SEED): Pune Site has 420 bags of cement.
 id: SCNG_talkims_inventory
 name: TalkIMS inventory
 scenarios:
@@ -29,8 +29,8 @@ scenarios:
     agent_expectations: >
       The agent summarises the request (50 bags of cement for Pune Site) and asks for
       confirmation before creating it. After the caller confirms, it gives a reference
-      that starts with MR and says the request is submitted. Asked for the status, it
-      says the request is Submitted.
+      that starts with PO and says the request is pending. Asked for the status, it
+      says the request is Pending.
 
   - id: SCN_hinglish_stock
     label: Check steel stock in Hinglish

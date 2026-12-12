@@ -11,3 +11,9 @@
 		file_server
 	}
 }
+
+# The inventory system's own UI, so the demo can show the order the agent raised.
+inventree.{$SITE_HOST} {
+	encode gzip
+	reverse_proxy inventree:8000
+}

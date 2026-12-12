@@ -12,12 +12,31 @@ import logging
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+import aiohttp
 from livekit.agents import NOT_GIVEN, Agent, ToolError, function_tool
 
-from talkims.agents.inventory import call_api
 from talkims.agents.primary import VOICE_RULES, Call, PrimaryAgent, VoiceAgent
+from talkims.platform.config import get_worker_settings
 
 logger = logging.getLogger("talkims.hr")
+
+
+async def call_api(method: str, path: str, **kwargs) -> dict | list:
+    """The api's answer, or a ToolError the LLM can relay (e.g. "No employee matches…")."""
+    url = f"{get_worker_settings().talkims_api_url}{path}"
+    try:
+        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=5)) as http:
+            async with http.request(method, url, **kwargs) as r:
+                body = await r.json(content_type=None)
+                if r.status == 200:
+                    return body
+                logger.warning("api %s %s answered %s", method, path, r.status)
+                detail = body.get("detail") if isinstance(body, dict) else None
+                raise ToolError(detail if isinstance(detail, str) else "The request was invalid.")
+    except (aiohttp.ClientError, TimeoutError, ValueError) as e:
+        logger.warning("api unreachable at %s: %s", url, type(e).__name__)
+        raise ToolError("The TalkIMS server is not reachable right now.") from e
+
 
 HR_INSTRUCTIONS = f"""\
 You are TalkIMS's HR specialist, now speaking with the employee about their leave.

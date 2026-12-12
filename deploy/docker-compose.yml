@@ -1,4 +1,5 @@
 # Local application containers. Realtime infrastructure is LiveKit Cloud (not run here).
+# InvenTree runs on its own first (deploy/inventree/docker-compose.yml, port 8090).
 #
 #   docker compose -f deploy/docker-compose.yml --env-file .env up --build
 #
@@ -13,6 +14,7 @@ x-api-env: &api-env
     PGUSER: talkims
     PGPASSWORD: talkims # local development only
     TALKIMS_DATABASE_NAME: talkims
+    INVENTREE_URL: http://host.docker.internal:8090
 
 services:
   postgres:
@@ -63,6 +65,7 @@ services:
     env_file: ../.env
     environment:
       TALKIMS_API_URL: http://api:8000 # voice recognition
+      INVENTREE_URL: http://host.docker.internal:8090
     command: ["python", "-m", "talkims.agent_worker", "start"]
     restart: unless-stopped
     # Outbound only: connects to LiveKit Cloud and the speech/LLM providers.

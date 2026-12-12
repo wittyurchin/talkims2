@@ -149,13 +149,16 @@ class VoiceAgent(Agent):
 
     persona: str  # which agent this is, for its voice (agent_voices.py)
 
-    def __init__(self, instructions: str, call: Call | None = None, chat_ctx=NOT_GIVEN) -> None:
+    def __init__(
+        self, instructions: str, call: Call | None = None, chat_ctx=NOT_GIVEN, tools=()
+    ) -> None:
         self.call = call or Call()
         self._base_instructions = instructions
         super().__init__(
             instructions=f"{instructions}\n{self.call.note}".strip(),
             chat_ctx=chat_ctx,
-            tools=[end_call_tool()],  # any agent can hang up on goodbye (ending.py)
+            # any agent can hang up on goodbye (ending.py); plus e.g. an MCP toolset
+            tools=[end_call_tool(), *tools],
         )
 
     def handoff_context(self) -> llm.ChatContext:
