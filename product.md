@@ -24,6 +24,15 @@ The intended interaction is straightforward:
 
 The conversation should feel continuous and familiar, not like filling out a form or operating a command-line interface.
 
+### Who uses it: hands-free, voice only
+
+The primary users are floor workers (store, production, site) whose hands are busy. The device may be a general, shared one rather than a personal phone. So:
+
+- **Everything works through voice.** No step may require signing in, tapping or typing first. There is no sign-in screen in the path to talking.
+- **Voice recognition decides who the agent is talking to** and is enough for everyday work: greeting by name, and operations that only need to know who is speaking.
+- **Sensitive operations ask for the employee's PIN in the conversation.** Applying for leave is one example. The employee can say the PIN, or type it on the keypad when TalkIMS is open on a mobile. Typing is optional, never required. The backend checks the PIN, never the LLM.
+- If the voice is not recognised, the agent asks who they are, and a PIN confirms it before anything sensitive.
+
 ## 3. Voice and language are central
 
 TalkIMS is being built for Indian workplaces. Employees may speak:

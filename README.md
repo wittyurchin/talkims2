@@ -107,7 +107,7 @@ cd apps/web && npm run build && npm run lint
 
 ## Identity: employee sign-in
 
-Pick your name, enter a 6-digit PIN on the keypad. Voice sessions still run as guests; linking them to sign-in is the next step.
+Pick your name, enter a 6-digit PIN on the keypad. Talking never needs sign-in (product.md: hands-free floor workers). The voice says who is speaking, and writes (leave, material requests) ask for this PIN in the conversation. Today it is said aloud; typing it on the keypad during a call is not built yet.
 
 ```bash
 cd backend && uv run python -m talkims.identity.seed
@@ -141,7 +141,7 @@ uv run --directory backend python -m talkims.inventree_seed
 
 (`python -m talkims.identity.seed` loads it too when InvenTree is running; so does the VM's seed job.) The UI is at http://localhost:8090 (`talkims` / `talkims-demo`): **Purchasing → Purchase Orders** shows the requests the agent raised.
 
-Try: "How much magenta ink do we have?" (6 kg, below its 10 kg minimum), "Syahi kitni bachi hai?", "What's running low?", "Half kg cake box kitne ready hain?", then "Order 25 kg of magenta ink", confirm with "yes", and ask "What's the status of that request?".
+Try: "How much magenta ink do we have?" (6 kg, below its 10 kg minimum), "Syahi kitni bachi hai?", "What's running low?", "Half kg cake box kitne ready hain?", then "Order 25 kg of magenta ink", confirm with "yes", say your PIN (Ravi: 602948), and ask "What's the status of that request?".
 
 - Demo data (`inventree_seed.py`, built from the company's real customer POs and SKU/BOM sheets, with errors corrected): 27 raw materials (FBB board, kraft and duplex reels, inks, chemicals) with their suppliers and prices, 15 finished cartons with bills of materials, stock in four stores (Paper Godown, Ink & Chemical Store, Finished Goods Store, Dispatch Bay), the customers' POs as sales orders, build orders and restock purchase orders. The docstring lists what was corrected or invented.
 - A request is a purchase order (PO-0005, …) with status Pending, to the item's preferred supplier at its price, delivered to the item's store. Its description names the item, quantity, store and the recognised caller (context only, not verified). The agent uses one InvenTree service account; employees aren't InvenTree users.

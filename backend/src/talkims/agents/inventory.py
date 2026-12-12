@@ -4,7 +4,8 @@ material requests.
 The inventory lives in InvenTree (talkims/inventree.py). Every read goes through InvenTree's
 MCP plugin, live: the LLM calls four of its tools directly. The one write, raising a material
 request, is a purchase order made through InvenTree's REST API (the MCP plugin is read-only).
-The recognised caller is context for the conversation, never authorisation.
+The recognised caller is context for the conversation, never authorisation: raising a
+request needs the employee's PIN (agents/pin.py).
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ import logging
 import aiohttp
 from livekit.agents import NOT_GIVEN, ToolError, function_tool, mcp
 
+from talkims.agents.pin import PinCheck
 from talkims.agents.primary import VOICE_RULES, Call, VoiceAgent
 from talkims.inventree import auth_header, rest
 from talkims.platform.config import get_inventree_settings
@@ -72,14 +74,18 @@ Raising a material request (buying more of a material from its supplier):
 employee names another. Ask for anything missing, one question at a time.
 2. Before creating it, say a one-sentence summary (quantity, unit, item) and ask the \
 employee to confirm.
-3. Only after they clearly say yes, call raise_material_request. If they change \
-something, summarise again and wait for a yes.
-4. Then tell them the reference (like PO-0007), the supplier, and that its status is \
-Pending.
+3. After they clearly say yes, ask for their 6-digit PIN (unless they already gave it in \
+this call) and call confirm_pin. If you don't know who they are, ask their name too. If \
+the PIN is wrong, say so and ask again.
+4. Then call raise_material_request. If they change something, summarise again and wait \
+for a yes.
+5. Tell them the reference (like PO-0007), the supplier, and that its status is Pending.
 
 Status of a request: call list_purchase_orders with filters {{"search": "<the reference>"}} \
 if they give one, otherwise {{"search": "<the employee's full name>"}}, with ordering \
 "-creation_date" and limit 3. An order's description says what was requested.
+
+Never read out a PIN.
 
 """
 
@@ -92,7 +98,7 @@ def inventree_tools() -> mcp.MCPToolset:
     return mcp.MCPToolset(id="inventree", mcp_server=server)
 
 
-class InventoryAgent(VoiceAgent):
+class InventoryAgent(PinCheck, VoiceAgent):
     capability = "inventory"
 
     def __init__(self, call: Call | None = None, chat_ctx=NOT_GIVEN, note: str = "") -> None:
@@ -133,14 +139,15 @@ class InventoryAgent(VoiceAgent):
         self, part_id: int, quantity: float, location_id: int | None = None
     ) -> str:
         """Create a material request: a purchase order to the item's supplier, delivered to
-        its store. Only call this after the employee has confirmed your summary of it with a
-        clear yes.
+        its store. Only after the employee confirmed your summary of it with a clear yes, and
+        confirm_pin succeeded in this call.
 
         Args:
             part_id: The item's part id, from the item list.
             quantity: How much, in the item's unit.
             location_id: Only if the employee named a store: its location id.
         """
+        who = self._pinned()["name"]  # the PIN, not the voice, says who asked
         if part_id not in self._parts or (location_id and location_id not in self._stores):
             await self._read_catalogue()  # added in InvenTree during the call?
         part = self._parts.get(part_id)
@@ -149,7 +156,6 @@ class InventoryAgent(VoiceAgent):
             raise ToolError("Unknown item or store: use the ids from the lists.")
         if quantity <= 0:
             raise ToolError("The quantity must be more than zero.")
-        who = (self.call.speaker or {}).get("name") or "an unrecognised caller"
         what = f"{quantity:g} {part['units']} of {part['name']} for {self._stores[store]}"
         try:
             supplier_part = (await rest("GET", "/api/company/part/", params={

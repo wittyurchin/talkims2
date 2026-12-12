@@ -140,7 +140,7 @@ def test_agent_checks_stock_and_raises_a_request(api_url, client, inventree, mon
 
     # Ravi's voice was recognised.
     ravi = client.ids["ACM-002"]
-    speaker = {"employee_id": ravi, "name": "Ravi Kumar", "site": "Govindpura Plant"}
+    speaker = {"employee_id": ravi, "code": "ACM-002", "name": "Ravi Kumar"}
     call = primary.Call(
         speaker=speaker,
         note="Voice recognition: the person speaking sounds like Ravi Kumar, Production "
@@ -155,28 +155,59 @@ def test_agent_checks_stock_and_raises_a_request(api_url, client, inventree, mon
                 "How much magenta ink do we have?",
                 "Order 25 kg more of it.",
                 "Yes, please go ahead.",
+                "My PIN is 602948.",
                 "What is the status of that request?",
             ]:
                 turns.append(await spoken(session, text))
             return turns
 
-    stock, ask, confirm, status = asyncio.run(conversation())
+    mine = {"search": "Ravi Kumar"}
+    before = {o["pk"] for o in asyncio.run(rest("GET", "/api/order/po/", params=mine))}
+    try:
+        stock, ask, yes, confirm, status = asyncio.run(conversation())
+        new = [o for o in asyncio.run(rest("GET", "/api/order/po/", params=mine))
+               if o["pk"] not in before]  # fmt: skip
+        lines = [asyncio.run(rest("GET", "/api/order/po-line/", params={"order": o["pk"]}))
+                 for o in new]  # fmt: skip
+    finally:  # keep the demo data as seeded, even when an assertion below fails
+        for o in asyncio.run(rest("GET", "/api/order/po/", params=mine)):
+            if o["pk"] not in before:
+                asyncio.run(rest("DELETE", f"/api/order/po/{o['pk']}/"))
 
     assert stock[0][:2] == ["->inventory", "list_stock_items"] and "6" in stock[1], stock
     assert "raise_material_request" not in ask[0] and "25" in ask[1], ask  # summary first
-    assert confirm[0] == ["raise_material_request"] and "PO-" in confirm[1], confirm
+    assert "raise_material_request" not in yes[0] and "PIN" in yes[1].upper(), yes  # PIN first
+    assert confirm[0] == ["confirm_pin", "raise_material_request"], confirm
+    assert "PO-" in confirm[1], confirm
     assert "Paras" in confirm[1], confirm  # the supplier
     assert "list_purchase_orders" in status[0] and "ending" in status[1], status
 
-    # The request is a real purchase order to the ink's supplier, for its store, at its price.
-    newest = {"search": "Ravi Kumar", "ordering": "-reference"}
-    [order] = asyncio.run(rest("GET", "/api/order/po/", params=newest))[:1]
-    try:
-        assert order["reference"] in confirm[1] and order["status_text"] == "Pending"
-        assert order["destination"] == inventree[1]["Ink & Chemical Store"]
-        assert order["supplier_name"] == "Paras Products"
-        assert order["description"].startswith("25 kg of Magenta Ink for Ink & Chemical Store")
-        [line] = asyncio.run(rest("GET", "/api/order/po-line/", params={"order": order["pk"]}))
-        assert (line["quantity"], line["purchase_price"]) == (25, 580)
-    finally:
-        asyncio.run(rest("DELETE", f"/api/order/po/{order['pk']}/"))  # keep the demo clean
+    # One real purchase order to the ink's supplier, for its store, at its price, by the
+    # employee who gave the PIN.
+    [order] = new
+    assert order["reference"] in confirm[1] and order["status_text"] == "Pending"
+    assert order["destination"] == inventree[1]["Ink & Chemical Store"]
+    assert order["supplier_name"] == "Paras Products"
+    assert order["description"].startswith("25 kg of Magenta Ink for Ink & Chemical Store")
+    assert "by Ravi Kumar" in order["description"]
+    [[line]] = lines
+    assert (line["quantity"], line["purchase_price"]) == (25, 580)
+
+
+def test_a_write_needs_the_pin_of_the_person_speaking():
+    """Checked in code, whatever the LLM does: no PIN, or the PIN of someone else."""
+    from livekit.agents import ToolError
+
+    from talkims.agents import primary
+    from talkims.agents.inventory import InventoryAgent
+
+    ravi = {"employee_id": "r", "code": "ACM-002", "name": "Ravi Kumar"}
+    meera = {"employee_id": "m", "code": "ACM-003", "name": "Meera Iyer"}
+    agent = InventoryAgent(primary.Call(speaker=ravi))
+    with pytest.raises(ToolError):
+        agent._pinned()  # recognised by voice only
+    agent.call.pin_ok = ravi
+    assert agent._pinned()["name"] == "Ravi Kumar"
+    agent.call.speaker = meera  # now someone else is speaking
+    with pytest.raises(ToolError):
+        agent._pinned()
