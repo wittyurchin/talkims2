@@ -1,0 +1,13 @@
+# SITE_HOST is <ip>.sslip.io (set by deploy.sh), so Caddy gets a Let's Encrypt
+# certificate without a domain. Phones need HTTPS for the microphone.
+{$SITE_HOST} {
+	encode gzip
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

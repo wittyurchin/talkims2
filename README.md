@@ -30,6 +30,7 @@ What P1 does **not** include: sign-in, voice identification, specialists, busine
 | `backend/src/talkims/platform/config.py` | both | Environment settings and validation |
 | `apps/web/` | web | React + Vite mobile-first client (`livekit-client`) |
 | `deploy/docker-compose.yml` | — | api, agent-worker and web containers (LiveKit is Cloud) |
+| `deploy/deploy.sh` | — | deploys everything to one Google Cloud VM (`compose.server.yml`, Caddy for HTTPS) |
 
 ## Setup
 
@@ -48,6 +49,26 @@ docker compose -f deploy/docker-compose.yml --env-file .env up --build
 ```
 
 Open https://localhost:5173 and accept the self-signed certificate. From a phone on the same network, use https://<your-computer-LAN-IP>:5173 instead. Set `TALKIMS_ACCESS_CODE` before exposing the app on a LAN.
+
+## Deploy to a server
+
+`deploy/deploy.sh` puts the whole app on one Google Compute Engine VM in the `procurable-dev` project. The VM is an e2-standard-2 (2 vCPU, 8 GB) in Mumbai, running Docker Compose. Run it from the repo root with the same `.env`; re-run it to ship new code:
+
+```bash
+deploy/deploy.sh
+```
+
+- **First run:** creates a static IP, a firewall rule for ports 80 and 443, and the VM, then installs Docker on the VM.
+- **Every run:**
+  - copies the working tree to the VM (ignored files such as `.env` are never copied; the server gets its own env file);
+  - writes the server's env;
+  - runs `docker compose -f deploy/compose.server.yml up -d --build`.
+- **The app is served at `https://<ip>.sslip.io`.** Caddy gets a Let's Encrypt certificate for that name, so no domain is needed. Phones need HTTPS for the microphone.
+- **Access code and database password:** generated into `.env.deploy` (gitignored) on the first run. Share the access code with demo users.
+- **Agent name:** the server worker uses its own, `talkims-agent-talkims`, so local dev workers never take its calls.
+- **Overrides:** `PROJECT`, `ZONE`, `VM` and `MACHINE`. For example, `MACHINE=e2-medium` gives 4 GB at about half the cost, but its shared CPU can make voice stutter.
+
+Logs: `gcloud compute ssh talkims --zone asia-south1-a --project procurable-dev --command "cd /opt/talkims && sudo docker compose -f deploy/compose.server.yml logs -f"`.
 
 ## Run without Docker (three terminals)
 
