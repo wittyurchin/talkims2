@@ -253,6 +253,8 @@ function Timings({ latency: l }: { latency: Latency }) {
           <dd>{ms(l.stt)}</dd>
           <dt>Speaker recognition</dt>
           <dd>{ms(l.recognition)}</dd>
+          <dt>Routing (at the same time)</dt>
+          <dd>{ms(l.routing)}</dd>
           {l.tools?.map((t, i) => (
             <div key={i}>
               <dt>Tool {t.name}</dt>

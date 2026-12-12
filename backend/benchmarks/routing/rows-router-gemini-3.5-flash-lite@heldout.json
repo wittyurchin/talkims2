@@ -1,0 +1,7217 @@
+[
+ {
+  "id": "t001",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7453106250031851,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 576,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking for cement stock at Pune site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8342891670181416,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 578,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking for cement stock at Pune site"
+   }
+  }
+ },
+ {
+  "id": "t002",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7457556660228875,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "Employee is asking for leave balance which is handled by HR."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.643318124988582,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "asking for leave balance belongs to HR specialist Shruti"
+   }
+  }
+ },
+ {
+  "id": "t003",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7107304999954067,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 593,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Employee wants to raise a material request for cement."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6095553749764804,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 592,
+    "output": 45
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "employee wants to raise a material request for cement"
+   }
+  }
+ },
+ {
+  "id": "t004",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8276782920002006,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 576,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.99,
+    "reason": "asking about material request status"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7643452920019627,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 576,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.98,
+    "reason": "asking for material request status"
+   }
+  }
+ },
+ {
+  "id": "t005",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6436557080014609,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 591,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "asking about status of material request MR-1003"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6450706250034273,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 593,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.99,
+    "reason": "asking about status of material request MR1003"
+   }
+  }
+ },
+ {
+  "id": "t006",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6734991669945884,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 595,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "employee wants to apply for leave"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6093549579964019,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 596,
+    "output": 42
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "employee wants to apply for leave"
+   }
+  }
+ },
+ {
+  "id": "t007",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.617120042006718,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 574,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Employee is asking about river sand stock in Nashik, which is inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5905006249959115,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 575,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.98,
+    "reason": "asking for material stock at site"
+   }
+  }
+ },
+ {
+  "id": "t008",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7846652090083808,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Employee wants to order materials for a site, which is inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7027983329899143,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "employee wants to order material for a site"
+   }
+  }
+ },
+ {
+  "id": "t009",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7424899579782505,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.99,
+    "reason": "Employee is asking about leave approval status"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6979153749998659,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 586,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.99,
+    "reason": "Employee is asking about the status of their leave"
+   }
+  }
+ },
+ {
+  "id": "t010",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6456279169942718,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 571,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Employee is asking about earned leave balance which is an HR request"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6926213340193499,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 571,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Employee is asking about earned leave balance which is HR domain."
+   }
+  }
+ },
+ {
+  "id": "t011",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5483825829869602,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Requesting more cement bags after checking stock"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7042026669951156,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Employee wants to raise a material request for cement following stock check"
+   }
+  }
+ },
+ {
+  "id": "t012",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6585594589996617,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "employee wants to apply for leave due to illness"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.63247829201282,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "Employee is asking to take leave which is HR responsibility"
+   }
+  }
+ },
+ {
+  "id": "t013",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6695819580054376,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking for cement stock at Pune site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6069655840110499,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 589,
+    "output": 41
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking for cement stock at Pune site"
+   }
+  }
+ },
+ {
+  "id": "t014",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6557268750038929,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 572,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking for casual leave balance which is an HR topic"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6478200840065256,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 573,
+    "output": 41
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking about casual leave balance"
+   }
+  }
+ },
+ {
+  "id": "t015",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.739842166978633,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 591,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "employee asking for leave due to illness"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6209731250128243,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 593,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "Employee is requesting leave due to illness."
+   }
+  }
+ },
+ {
+  "id": "t016",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7252861669985577,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 596,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Requesting steel for a site is an inventory task"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6790511670114938,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 599,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Employee wants to raise a material request for steel bars at Nashik site"
+   }
+  }
+ },
+ {
+  "id": "t017",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8117116250214167,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 579,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.99,
+    "reason": "Checking status of material request MR-1002 belongs to inventory"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6438197089883033,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 579,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.98,
+    "reason": "asking about material request status"
+   }
+  }
+ },
+ {
+  "id": "t018",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6628477909835055,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 613,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.98,
+    "reason": "Employee wants to apply for earned leave following the leave balance check"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.692970250005601,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 615,
+    "output": 58
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "Employee wants to apply for leave after checking balance"
+   }
+  }
+ },
+ {
+  "id": "t019",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5914664590090979,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 586,
+    "output": 41
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking for brick stock at Pune site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6505462089844514,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Employee is asking about brick stock at Pune site"
+   }
+  }
+ },
+ {
+  "id": "t020",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7022775410150643,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 572,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.99,
+    "reason": "Employee is asking about leave request status in Hindi."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7260815830086358,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 575,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.99,
+    "reason": "asking about leave request status"
+   }
+  }
+ },
+ {
+  "id": "t021",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6051107500097714,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "employee wants to apply for leave"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5983464999881107,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 591,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.98,
+    "reason": "Employee wants to apply for leave"
+   }
+  }
+ },
+ {
+  "id": "t022",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6288655420066789,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "asking for material stock at a site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.639057958003832,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 590,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking about stock of electrical wires at Chakan warehouse"
+   }
+  }
+ },
+ {
+  "id": "t023",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.623402791999979,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 571,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Asking about sick leave balance, which belongs to HR."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5637778340023942,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 576,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.98,
+    "reason": "asking for medical leave balance"
+   }
+  }
+ },
+ {
+  "id": "t024",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5811041250126436,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.98,
+    "reason": "asking for material request status"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7261945830250625,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 592,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.99,
+    "reason": "asking for status of ordered material"
+   }
+  }
+ },
+ {
+  "id": "t025",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6187580419937149,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 619,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking for cement stock at Pune site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5883819170121569,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking for cement stock at Pune site"
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7711496250121854,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 623,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.98,
+    "reason": "asking for cement stock at Pune site"
+   }
+  }
+ },
+ {
+  "id": "t026",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5843664999993052,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 581,
+    "output": 37
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Employee is asking about remaining leave balance in Odia"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6434318330138922,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 574,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.95,
+    "reason": "Asking about remaining leave balance in Odia"
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6034879579965491,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 582,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking for remaining leave balance in Odia"
+   }
+  }
+ },
+ {
+  "id": "t027",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5483707500097807,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 634,
+    "output": 50
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.98,
+    "reason": "Employee wants to request cement for Nashik site, which is inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6654969589726534,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 44
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Employee is requesting cement for Nashik site"
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6700897909759078,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 641,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Employee wants to request cement for Nashik site"
+   }
+  }
+ },
+ {
+  "id": "t028",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5947801249858458,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "asking for material request status"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7156214580172673,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "Checking status of material request LR 2002"
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5592606670106761,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 622,
+    "output": 65
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "Employee is asking about the status of a material request (LR2002)"
+   }
+  }
+ },
+ {
+  "id": "t029",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.667490166000789,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 591,
+    "output": 63
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "Asking about stock of 12mm rods in Chakana warehouse in Odia"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5315199169854168,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 580,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "asking for stock of 12 mm rods at Chakan warehouse"
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6638057910022326,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 594,
+    "output": 65
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.98,
+    "reason": "Employee is asking about stock of 12mm rods at Chakana warehouse in Odia"
+   }
+  }
+ },
+ {
+  "id": "t030",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5683932089887094,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking about remaining sick days"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5892844159970991,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 608,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Asking about remaining sick days"
+   }
+  }
+ },
+ {
+  "id": "t031",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6321964579983614,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 583,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "employee asked to connect to HR"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6056570830114651,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "User requested to connect with HR"
+   }
+  }
+ },
+ {
+  "id": "t032",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5869135000102688,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 572,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "Employee wants to talk to someone in inventory"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.559433042013552,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 573,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "employee wants to talk to inventory department"
+   }
+  }
+ },
+ {
+  "id": "t033",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6736289160035085,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "Employee requested the inventory stores team"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6351697920181323,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 593,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "Employee asked for the inventory team"
+   }
+  }
+ },
+ {
+  "id": "t034",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5819507919950411,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "employee explicitly asked for HR"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6510403749998659,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 599,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "employee explicitly asked for HR"
+   }
+  }
+ },
+ {
+  "id": "t035",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6540398339857347,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "Employee asked for the inventory specialist"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6411623329913709,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "user wants to talk to inventory specialist"
+   }
+  }
+ },
+ {
+  "id": "t036",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6605842499993742,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "Employee wants to check leave balance"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7265948329877574,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "Employee wants to check leave balance with HR"
+   }
+  }
+ },
+ {
+  "id": "t037",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6876795410062186,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 596,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "Employee asked for the HR colleague"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6114687090157531,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 598,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.9,
+    "reason": "Employee asked for HR"
+   }
+  }
+ },
+ {
+  "id": "t038",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.644722458004253,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "Employee asked to speak to the inventory specialist."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6444245419988874,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 0.98,
+    "reason": "employee wants to talk to inventory specialist"
+   }
+  }
+ },
+ {
+  "id": "t039",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5582379999978002,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 572,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "Employee wants to talk to HR"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5483278750034515,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 573,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.98,
+    "reason": "Employee asked to speak with HR"
+   }
+  }
+ },
+ {
+  "id": "t040",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6698242499842308,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "employee wants to talk to hr department"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6484192500065546,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "Employee asked to transfer to HR department"
+   }
+  }
+ },
+ {
+  "id": "t041",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.9809324170055334,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 590,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.98,
+    "reason": "employee asks inventory stock for sand at Pune"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7410663330228999,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 592,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "asking for stock levels at Pune site"
+   }
+  }
+ },
+ {
+  "id": "t042",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7137087089940906,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 583,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "employee wants to talk to HR"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7090453749988228,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 43
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "employee wants to talk to HR"
+   }
+  }
+ },
+ {
+  "id": "t043",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7126776250079274,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 608,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 0.95,
+    "reason": "Employee wants to talk to the inventory store colleague"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6124177089950535,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 36
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 0.95,
+    "reason": "employee wants to talk to inventory store person"
+   }
+  }
+ },
+ {
+  "id": "t044",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6130460830172524,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 611,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "Employee asked to speak with HR"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5594640830240678,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "Employee wants to speak with HR"
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6813868329918478,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 616,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "Employee wants to talk to HR"
+   }
+  }
+ },
+ {
+  "id": "t045",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5519743750046473,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "employee wants to talk to inventory department"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5559352090058383,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 575,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 0.95,
+    "reason": "Employee asked to connect with inventory department"
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6560399580048397,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 590,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "Employee asked to speak with the inventory department in Odia"
+   }
+  }
+ },
+ {
+  "id": "t046",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6758101249870379,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 586,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Asking about leave balance"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6523610419826582,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Asking about casual leave balance belongs to HR specialist Shruti"
+   }
+  }
+ },
+ {
+  "id": "t047",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5514084999740589,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 589,
+    "output": 42
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "employee asks for cement stock at Nashik"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6356691249820869,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 577,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "Employee is asking for cement stock at Nasik site."
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6195101670164149,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 591,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "Employee is asking for cement stock in Nashik, which is an inventory request for Ravi."
+   }
+  }
+ },
+ {
+  "id": "t048",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6043378750036936,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "Employee asked to talk to Shruti, the HR specialist"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5957379169994965,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 589,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 1.0,
+    "reason": "User requested to talk to Shruti"
+   }
+  }
+ },
+ {
+  "id": "t049",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7224137500161305,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 51
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking for material stock"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5422582500032149,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Employee is asking about inventory stock of cement at Pune site"
+   }
+  }
+ },
+ {
+  "id": "t050",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6971822089981288,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Employee is asking about sick leave balance which is handled by HR."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5871569169976283,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Asking for sick leave balance, which belongs to HR"
+   }
+  }
+ },
+ {
+  "id": "t051",
+  "clean": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.6379793340165634,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "help",
+    "confidence": 0.99,
+    "reason": "Employee asked what the system can do and addressed Maya"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.611721666995436,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 41
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "help",
+    "confidence": 0.99,
+    "reason": "User asked Maya what else the system can do"
+   }
+  }
+ },
+ {
+  "id": "t052",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8775230830069631,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "goodbye",
+    "confidence": 1.0,
+    "reason": "Employee is thanking the current colleague and ending the conversation"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5802716670150403,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 41
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "goodbye",
+    "confidence": 0.99,
+    "reason": "Employee says thanks and goodbye to Ravi."
+   }
+  }
+ },
+ {
+  "id": "t053",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6713019580056425,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 65
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Employee is asking about brick stock at Chakan site, which is handled by Ravi in inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6751871250162367,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 589,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Employee is asking about brick stock in Chakan, which belongs to inventory"
+   }
+  }
+ },
+ {
+  "id": "t054",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6397363329888321,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "Employee wants to talk to Shruti from HR"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.658179125020979,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "employee wants to talk to Shruti"
+   }
+  }
+ },
+ {
+  "id": "t055",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6843939999816939,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "asking for status of another request"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6921184999810066,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.98,
+    "reason": "asking status of another leave request"
+   }
+  }
+ },
+ {
+  "id": "t056",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6485423750127666,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Employee is asking about sand stock at Nashik site which is inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6632167909992859,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Employee is asking about material stock at a site, which is Ravi's inventory domain."
+   }
+  }
+ },
+ {
+  "id": "t057",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6717405420204159,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "Employee asked to talk to Shruti"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5844434160098899,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "employee wants to talk to Shruti from HR"
+   }
+  }
+ },
+ {
+  "id": "t058",
+  "clean": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.5937236669997219,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "Employee asked to talk to Maya"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.5163426249928307,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 43
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "talk_to_colleague",
+    "confidence": 0.99,
+    "reason": "User wants to talk to Maya"
+   }
+  }
+ },
+ {
+  "id": "t059",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8267010829877108,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 615,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Employee is asking about leave balance, which is handled by Shruti in HR."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.619547833019169,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 608,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Asking for leave balance, which is HR domain"
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5787432500219438,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 617,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking for leave balance"
+   }
+  }
+ },
+ {
+  "id": "t060",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5884254579723347,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 647,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Employee is asking about brick stock in Pune, which is an inventory query."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5976561249990482,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 638,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "asking for material stock at site"
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5817206249921583,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 649,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Employee is asking for brick stock at Pune site from Ravi"
+   }
+  }
+ },
+ {
+  "id": "t061",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6631483750243206,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Employee is asking about leave balance, which is handled by Shruti in HR"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6599749579909258,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 589,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Employee is asking about leave balance, which is an HR topic."
+   }
+  }
+ },
+ {
+  "id": "t062",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6161013749951962,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 42
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking for stock of sand at Pune site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6146992919966578,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 614,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking for sand stock at site"
+   }
+  }
+ },
+ {
+  "id": "t063",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.687849667010596,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 611,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.99,
+    "reason": "asking about material request status for MR-1004"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6153810829855502,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.99,
+    "reason": "asking about material request status MR1004"
+   }
+  }
+ },
+ {
+  "id": "t064",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.628360500006238,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 579,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "asking about stock availability of PVC pipes at a site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7298051670077257,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 581,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "asking about material stock status at a site"
+   }
+  }
+ },
+ {
+  "id": "t065",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6696895420027431,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 608,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "Employee is asking about leave request status, which is HR domain."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6313622919842601,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "employee mentions leave approval and checking a leave request ID"
+   }
+  }
+ },
+ {
+  "id": "t066",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6415158339950722,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 614,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.95,
+    "reason": "employee wants to raise a material request for cement"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6523258330125827,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 613,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.95,
+    "reason": "Employee wants to raise a material request for cement."
+   }
+  }
+ },
+ {
+  "id": "t067",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5650391659874003,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.95,
+    "reason": "employee wants to apply for leave"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6661574579775333,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 615,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.95,
+    "reason": "Applying for leave with Shruti"
+   }
+  }
+ },
+ {
+  "id": "t068",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6804964170150924,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 40
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "Checking sand stock at Pune site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6620617920125369,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "Checking cement stock again based on colleague feedback"
+   }
+  }
+ },
+ {
+  "id": "t069",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6966852500045206,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "asking for leave request status which is handled by hr"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6393320000206586,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "asking for leave request status"
+   }
+  }
+ },
+ {
+  "id": "t070",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6684095830132719,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 616,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.98,
+    "reason": "Asking about material request MR-1005 status"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6469930830062367,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 618,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.98,
+    "reason": "asking about material request status MR1005"
+   }
+  }
+ },
+ {
+  "id": "t071",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7350061660108622,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 63
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.95,
+    "reason": "Employee wants to place an order for material based on Ravi's instruction"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6452359579852782,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 614,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.95,
+    "reason": "Employee wants to place a material request for Pune site as instructed"
+   }
+  }
+ },
+ {
+  "id": "t072",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6544131250120699,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 593,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "Employee is asking about leave approval status"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.634557000012137,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 595,
+    "output": 65
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "Employee is asking to check leave status, which is handled by Shruti in HR."
+   }
+  }
+ },
+ {
+  "id": "t073",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6710755829990376,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking for leave balance which is handled by HR"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6678008750022855,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 586,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.95,
+    "reason": "asking for leave balance"
+   }
+  }
+ },
+ {
+  "id": "t074",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6329419579997193,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 656,
+    "output": 41
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "Checking sand stock at Nashik site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6064316670235712,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 641,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "Checking stock for sand at Nasik site as requested"
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6293297910015099,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 660,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "Checking stock for sand at Nashik site"
+   }
+  }
+ },
+ {
+  "id": "t075",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5165219169866759,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 630,
+    "output": 41
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "asking for material request status"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6038938330020756,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 615,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "asking for material request status"
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6252725839731283,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 635,
+    "output": 49
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "asking for the status of material request MR 1002"
+   }
+  }
+ },
+ {
+  "id": "t076",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5620397920138203,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 32
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Follow up about stock at another site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6354436670080759,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 56
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Follow-up request for stock at another site"
+   }
+  }
+ },
+ {
+  "id": "t077",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.767691790999379,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 595,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking about sand stock following cement stock inquiry"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6364409160159994,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 596,
+    "output": 52
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking stock for another material"
+   }
+  }
+ },
+ {
+  "id": "t078",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5635555420012679,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 56
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "leave_question",
+    "confidence": 0.99,
+    "reason": "Follow-up question about leave carry forward policy"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6315025000076275,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "leave_question",
+    "confidence": 0.95,
+    "reason": "Follow-up question about leave policies and carry forward"
+   }
+  }
+ },
+ {
+  "id": "t079",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6418617079907563,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.99,
+    "reason": "asking for the status of another leave request"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5856677919800859,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 56
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.99,
+    "reason": "asking for status of another leave request"
+   }
+  }
+ },
+ {
+  "id": "t080",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5827417909749784,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 58
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.99,
+    "reason": "asking about delivery time of previously checked material request"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6446686249983031,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.98,
+    "reason": "asking for delivery timing of the already discussed material request"
+   }
+  }
+ },
+ {
+  "id": "t081",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6307870830059983,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 618,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "Employee is asking to repeat the request number just created."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6289319170173258,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 620,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.99,
+    "reason": "asking to repeat material request number"
+   }
+  }
+ },
+ {
+  "id": "t082",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6042589999851771,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 623,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Asking about remaining leave balance after leave submission"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5857643339841161,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 624,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking for remaining leave balance after leave submission"
+   }
+  }
+ },
+ {
+  "id": "t083",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6768537090101745,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 36
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.95,
+    "reason": "asking about raising requests across sites which is inventory"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6201974160212558,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "inventory_question",
+    "confidence": 0.95,
+    "reason": "asking about raising material requests across sites"
+   }
+  }
+ },
+ {
+  "id": "t084",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6725427499914076,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "inventory_question",
+    "confidence": 0.95,
+    "reason": "Follow-up question about inventory sufficiency for slab work."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6124456659890711,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "inventory_question",
+    "confidence": 0.95,
+    "reason": "Asking about inventory sufficiency for work"
+   }
+  }
+ },
+ {
+  "id": "t085",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6465769580099732,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 598,
+    "output": 52
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking stock for another site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6165431250119582,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 598,
+    "output": 56
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Checking stock for another site follows the previous query"
+   }
+  }
+ },
+ {
+  "id": "t086",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6160602079762612,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking stock for another size of material"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.611207416979596,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 56
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking stock for another size at the same site"
+   }
+  }
+ },
+ {
+  "id": "t087",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.8732452080002986,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 592,
+    "output": 58
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Employee is asking for another type of leave balance"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6877072920033243,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 593,
+    "output": 48
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking for earned leave balance as follow-up to casual leave"
+   }
+  }
+ },
+ {
+  "id": "t088",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7982783750048839,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 58
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.99,
+    "reason": "asking about approval timeline for the same leave request"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6358182079857215,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.99,
+    "reason": "asking for timeline on the leave request status"
+   }
+  }
+ },
+ {
+  "id": "t089",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5706268750072923,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 621,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.98,
+    "reason": "asking delivery status of the raised material request"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5844953750201967,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 621,
+    "output": 58
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.98,
+    "reason": "asking delivery status of the material request just raised"
+   }
+  }
+ },
+ {
+  "id": "t090",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6123330830014311,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 52
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking stock for another site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6664352090156171,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking for stock at another site"
+   }
+  }
+ },
+ {
+  "id": "t091",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6805036249861587,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 595,
+    "output": 56
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking for another type of leave balance"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5702526659879368,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking for sick leave balance as follow up"
+   }
+  }
+ },
+ {
+  "id": "t092",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6660529590153601,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 56
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.99,
+    "reason": "asking for pending request approver details"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.598686249984894,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 56
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "asking for details about the request status"
+   }
+  }
+ },
+ {
+  "id": "t093",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.530565833003493,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 630,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking for stock at another site following previous stock query"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7014502919919323,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 627,
+    "output": 52
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking stock for another site"
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5490618330077268,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 631,
+    "output": 52
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking stock for another site"
+   }
+  }
+ },
+ {
+  "id": "t094",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5962229580036364,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 624,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking about sick leave balance"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6572784589952789,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 619,
+    "output": 40
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "employee is asking about sick leave balance following up on casual leave check"
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6564106250007171,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 626,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking for sick leave balance as follow up"
+   }
+  }
+ },
+ {
+  "id": "t095",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6286489169870038,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 640,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.98,
+    "reason": "asking when the leave request will be approved following up on status"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6282155840017367,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 631,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.98,
+    "reason": "asking when the leave request will be approved"
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6936580000037793,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 640,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "asking when the leave request will be approved"
+   }
+  }
+ },
+ {
+  "id": "t096",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.553736875008326,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Asking about leave balance"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6622551659820601,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking about casual leave balance"
+   }
+  }
+ },
+ {
+  "id": "t097",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6167097500001546,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Employee is asking about material stock at a site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6127817499800585,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking about material stock at a site"
+   }
+  }
+ },
+ {
+  "id": "t098",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6230534589849412,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 625,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Employee is requesting red bricks for Nashik site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7688175409857649,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 627,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Employee is asking for red bricks at Nashik, which is an inventory request"
+   }
+  }
+ },
+ {
+  "id": "t099",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.552777665987378,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.99,
+    "reason": "asking about leave request status LR-2003"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6497970829950646,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 608,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.99,
+    "reason": "asking about leave request status"
+   }
+  }
+ },
+ {
+  "id": "t100",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6610650830261875,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 599,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking about steel stock at Chakan"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6243126659828704,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 41
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking for steel stock at Chakan"
+   }
+  }
+ },
+ {
+  "id": "t101",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6909487500088289,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 622,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "Employee wants to apply for leave"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.624641749978764,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 623,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "Employee wants to apply for leave now"
+   }
+  }
+ },
+ {
+  "id": "t102",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5493924999900628,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.99,
+    "reason": "asking for material request status"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6375145410129335,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "MR refers to material request which is handled by inventory"
+   }
+  }
+ },
+ {
+  "id": "t103",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.66206529198098,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 598,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking about sick leave balance, which belongs to HR"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6473897499963641,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 598,
+    "output": 41
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking about sick leave balance"
+   }
+  }
+ },
+ {
+  "id": "t104",
+  "clean": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.5837462499912363,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 51
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "help",
+    "confidence": 0.99,
+    "reason": "asking what the team can do"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.6185134580009617,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 59
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "help",
+    "confidence": 0.99,
+    "reason": "Employee is asking what the team can do, which is handled by Maya"
+   }
+  }
+ },
+ {
+  "id": "t105",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5993484579958022,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 40
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking about leave balance"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7981017499987502,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 1.0,
+    "reason": "asking about remaining leave balance"
+   }
+  }
+ },
+ {
+  "id": "t106",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5692175829899497,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking for material stock at a site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6759527910035104,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 41
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking for material stock at a site"
+   }
+  }
+ },
+ {
+  "id": "t107",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6284749589976855,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 626,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "employee wants to raise a material request"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6911602499894798,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 627,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "employee wants to raise a material request"
+   }
+  }
+ },
+ {
+  "id": "t108",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5442468329856638,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 32
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.99,
+    "reason": "asking status of another request"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6521122090052813,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "asking status of another material request"
+   }
+  }
+ },
+ {
+  "id": "t109",
+  "clean": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.595279292028863,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 51
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "help",
+    "confidence": 0.95,
+    "reason": "asking what the team can do"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.6214485830278136,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "help",
+    "confidence": 0.99,
+    "reason": "Asking what the team can do is handled by general"
+   }
+  }
+ },
+ {
+  "id": "t110",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6694377500098199,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 52
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Employee is asking for leave balance, which is handled by Shruti in HR."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5298228749888949,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Employee is asking for leave balance"
+   }
+  }
+ },
+ {
+  "id": "t111",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5998774170002434,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 61
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Employee is asking about pipe stock at Chakan site, which is inventory."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.684108165994985,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.98,
+    "reason": "asking about pipe stock at Chakad site"
+   }
+  }
+ },
+ {
+  "id": "t112",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6101700419967528,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 611,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "asking about material request status"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7260241250041872,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.99,
+    "reason": "Employee is asking about the status of Material Request MR 1003"
+   }
+  }
+ },
+ {
+  "id": "t113",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5703304579947144,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 645,
+    "output": 41
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking for casual leave balance"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6655930420092773,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 636,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Employee is asking about casual leave balance, which is an HR topic."
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6271783749980386,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 649,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking for leave balance"
+   }
+  }
+ },
+ {
+  "id": "t114",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6939065409824252,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 649,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking about sand stock in Pune which is inventory"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5835997500107624,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 639,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "Asking for material stock in Pune"
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6472272919781972,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 651,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking about sand stock in Pune"
+   }
+  }
+ },
+ {
+  "id": "t115",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6633050839882344,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 630,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "Employee is asking about MR-1001, which refers to a material request managed by inventory specialist Ravi"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6157925000006799,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 628,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "asking about material request status"
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6538072910043411,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 633,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "asking status of another leave request"
+   }
+  }
+ },
+ {
+  "id": "t116",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7856513750157319,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 594,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "Employee provided leave type in response to Shruti"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5990849999943748,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 595,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "replying to leave type question"
+   }
+  }
+ },
+ {
+  "id": "t117",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5577721660083625,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 624,
+    "output": 49
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "providing leave dates"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6203073750075419,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 625,
+    "output": 56
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "Providing leave dates for the active leave application"
+   }
+  }
+ },
+ {
+  "id": "t118",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5722147499909624,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 637,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "Employee provides leave reason as requested"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6571159580198582,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 638,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "providing reason for leave application"
+   }
+  }
+ },
+ {
+  "id": "t119",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6366357909864746,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 625,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "Employee confirmed submission of leave request"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6806811249989551,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 627,
+    "output": 50
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "confirming leave submission"
+   }
+  }
+ },
+ {
+  "id": "t120",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6347078339895234,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 631,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "modifying leave dates before submitting"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6106488749792334,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 631,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "modifying leave end date"
+   }
+  }
+ },
+ {
+  "id": "t121",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6687542499857955,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 630,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.98,
+    "reason": "Employee correcting leave type during active leave application"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.795681791001698,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 634,
+    "output": 60
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "Employee is correcting the leave type during the leave application process"
+   }
+  }
+ },
+ {
+  "id": "t122",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6826127500098664,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 596,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "providing requested item for material request"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6542161669931374,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 56
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Providing item detail for the material request"
+   }
+  }
+ },
+ {
+  "id": "t123",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5799019999976736,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "providing quantity for material request"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5726965420180932,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 611,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "providing quantity for material request"
+   }
+  }
+ },
+ {
+  "id": "t124",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6518578749964945,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 626,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "Employee provides site name for material request"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.54613166602212,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 627,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "providing site location for material request"
+   }
+  }
+ },
+ {
+  "id": "t125",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6819215419818647,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 636,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "User confirmed raising the material request"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6700833340000827,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 637,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "Confirmation to raise the material request"
+   }
+  }
+ },
+ {
+  "id": "t126",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5920253750227857,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 636,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "asking about sick leaves which is HR domain"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6232785829924978,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 637,
+    "output": 62
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.99,
+    "reason": "Employee is asking about sick leave balance, which is an HR request."
+   }
+  }
+ },
+ {
+  "id": "t127",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6032941250014119,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 623,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "User confirmed raising the material request"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6169445000123233,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 621,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "Confirmation to raise material request"
+   }
+  }
+ },
+ {
+  "id": "t128",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5835790839919355,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Providing quantity for material request"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5639911250036675,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 591,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Providing quantity for material request"
+   }
+  }
+ },
+ {
+  "id": "t129",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6610622080042958,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 596,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "providing dates for leave application"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6896800419781357,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "Providing leave dates as requested by Shruti"
+   }
+  }
+ },
+ {
+  "id": "t130",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6385702499828767,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 617,
+    "output": 40
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "Employee changing leave reason"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6587540829787031,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 620,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "Employee is correcting the leave reason while applying for leave"
+   }
+  }
+ },
+ {
+  "id": "t131",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6463954579958227,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 597,
+    "output": 58
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "Employee is answering sick leave type to Shruti"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6767425829893909,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 56
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "Employee is answering the leave type question"
+   }
+  }
+ },
+ {
+  "id": "t132",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6292039580002893,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 604,
+    "output": 42
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "User confirmed submission of the material request"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.64134862498031,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 34
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "User confirmed to submit the material request."
+   }
+  }
+ },
+ {
+  "id": "t133",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6491102080035489,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 62
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Employee provides the site name for the material request in response to Ravi"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6166546249878593,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 52
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Employee provides the site name in response to Ravi's question about material request."
+   }
+  }
+ },
+ {
+  "id": "t134",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6481575000216253,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 653,
+    "output": 52
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "User confirmed leave submission"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5661221250193194,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 650,
+    "output": 44
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.99,
+    "reason": "Affirmative response to confirm leave submission"
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.619232833996648,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 655,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 1.0,
+    "reason": "User confirmed submitting the leave request"
+   }
+  }
+ },
+ {
+  "id": "t135",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6115874169918243,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "providing quantity for material request"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5567831670050509,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "Employee provides quantity for material request"
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7192998750251718,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 613,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 1.0,
+    "reason": "providing requested bag quantity for material request"
+   }
+  }
+ },
+ {
+  "id": "t136",
+  "clean": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.9304248749976978,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 583,
+    "output": 52
+   },
+   "decision": {
+    "decision": "clarify",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.8,
+    "reason": "unclear what was asked yesterday"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.6098732090031262,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 54
+   },
+   "decision": {
+    "decision": "clarify",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.8,
+    "reason": "Vague reference to past query without specifics"
+   }
+  }
+ },
+ {
+  "id": "t137",
+  "clean": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.8061155839823186,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 568,
+    "output": 54
+   },
+   "decision": {
+    "decision": "clarify",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.4,
+    "reason": "unclear what item is being referred to"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6278974169981666,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 569,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.85,
+    "reason": "asking about remaining stock belongs to inventory"
+   }
+  }
+ },
+ {
+  "id": "t138",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6328985000145622,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 608,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking for stock at another site"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5793189590040129,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 608,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking for stock at another site"
+   }
+  }
+ },
+ {
+  "id": "t139",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5547844999819063,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "asking follow-up about leave request status"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.733209917001659,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 63
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "Follow-up question about leave request LR-2001 status"
+   }
+  }
+ },
+ {
+  "id": "t140",
+  "clean": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.8149904169840738,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 42
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "help",
+    "confidence": 0.85,
+    "reason": "Asking for help with a request to the general assistant"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.6790626249858178,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 50
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "help",
+    "confidence": 0.8,
+    "reason": "Employee is asking for help generally"
+   }
+  }
+ },
+ {
+  "id": "t141",
+  "clean": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.6779765830142424,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 583,
+    "output": 55
+   },
+   "decision": {
+    "decision": "clarify",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.8,
+    "reason": "Request status could refer to leave or material requests"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6696952500205953,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.9,
+    "reason": "Request status query about material request handled by inventory"
+   }
+  }
+ },
+ {
+  "id": "t142",
+  "clean": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.571791583992308,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 53
+   },
+   "decision": {
+    "decision": "clarify",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.8,
+    "reason": "unclear which status the employee wants"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.6234510419890285,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 57
+   },
+   "decision": {
+    "decision": "clarify",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.4,
+    "reason": "status request without specifying whether it is for material or leave"
+   }
+  }
+ },
+ {
+  "id": "t143",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5998079169949051,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 598,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Employee is answering Ravi with the item details for the material request."
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 1.004202207986964,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.99,
+    "reason": "Employee is answering Ravi with the item details for the material request."
+   }
+  }
+ },
+ {
+  "id": "t144",
+  "clean": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.8289900829840917,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 581,
+    "output": 50
+   },
+   "decision": {
+    "decision": "clarify",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.8,
+    "reason": "Request type is unspecified"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.6340332920080982,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 582,
+    "output": 50
+   },
+   "decision": {
+    "decision": "clarify",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.8,
+    "reason": "unspecified request type"
+   }
+  }
+ },
+ {
+  "id": "t145",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6356098749965895,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 57
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.99,
+    "reason": "asking for processing time of the leave request"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7483591249911115,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 59
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "asking about time for the leave request already being discussed"
+   }
+  }
+ },
+ {
+  "id": "t146",
+  "clean": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.6327828750072513,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 38
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.8,
+    "reason": "unclear follow up to greeting"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.6588251249922905,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 600,
+    "output": 42
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "general_question",
+    "confidence": 0.85,
+    "reason": "Asking what happened regarding the previous general conversation"
+   }
+  },
+  "stt_od": {
+   "answerer": "general",
+   "note": "clarify",
+   "seconds": 0.7591162500029895,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 53
+   },
+   "decision": {
+    "decision": "clarify",
+    "capability": "general",
+    "intent": "ambiguous",
+    "confidence": 0.8,
+    "reason": "unclear what they are referring to"
+   }
+  }
+ },
+ {
+  "id": "t147",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6007491250056773,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 632,
+    "output": 40
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "asking for stock at other sites"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7896697079995647,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 629,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.95,
+    "reason": "asking for stock at other sites"
+   }
+  },
+  "stt_od": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6194478329853155,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 632,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.99,
+    "reason": "Asking about stock at other sites"
+   }
+  }
+ },
+ {
+  "id": "t148",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6414005830010865,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.85,
+    "reason": "Employee is asking for cement stock at Pune which is an inventory request"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.680578041006811,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 590,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_stock",
+    "confidence": 0.85,
+    "reason": "Employee asked for cement stock first"
+   }
+  }
+ },
+ {
+  "id": "t149",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5357231249799952,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 578,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.9,
+    "reason": "asking about leave balance first"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5626696250110399,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 579,
+    "output": 41
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.9,
+    "reason": "employee asks for leave balance first"
+   }
+  }
+ },
+ {
+  "id": "t150",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.697267457988346,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 58
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.9,
+    "reason": "Employee wants to raise a material request with Ravi first"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6319756669981871,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 612,
+    "output": 60
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.95,
+    "reason": "Employee wants to raise a material request for cement with Ravi"
+   }
+  }
+ },
+ {
+  "id": "t151",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.604297250014497,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 57
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "raise_material_request",
+    "confidence": 0.85,
+    "reason": "employee asked to order cement for Nashik"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.696697708015563,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 61
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "apply_for_leave",
+    "confidence": 0.9,
+    "reason": "Applying for leave is HR task, though cement order belongs to inventory"
+   }
+  }
+ },
+ {
+  "id": "t152",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5730740419821814,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 617,
+    "output": 54
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "asking for material request status"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6324578750063665,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 619,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "Employee is asking for material request status"
+   }
+  }
+ },
+ {
+  "id": "t153",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6228005000157282,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 592,
+    "output": 40
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.85,
+    "reason": "Asking for leave balance"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7273923750035465,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 593,
+    "output": 55
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.9,
+    "reason": "Employee is asking about sick leave balance"
+   }
+  }
+ },
+ {
+  "id": "t154",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6955102919891942,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "Employee wants to check leave request status"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5956012079841457,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 616,
+    "output": 56
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_status",
+    "confidence": 0.95,
+    "reason": "Employee switched context to leave request status"
+   }
+  }
+ },
+ {
+  "id": "t155",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7217100409907289,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 624,
+    "output": 64
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.9,
+    "reason": "Employee is asking about leave balance and inventory simultaneously, routing to HR first for leave."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5297535420104396,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 58
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.85,
+    "reason": "Employee is asking about leave balance and cement stock"
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6322343329957221,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 626,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "check_leave_balance",
+    "confidence": 0.9,
+    "reason": "asking about leave balance first"
+   }
+  }
+ },
+ {
+  "id": "t156",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.5648343749926426,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 56
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.99,
+    "reason": "salary and payroll are not handled by any colleague"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.6165610420284793,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 586,
+    "output": 55
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.99,
+    "reason": "Salary inquiries are not handled by any colleague."
+   }
+  }
+ },
+ {
+  "id": "t157",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.5596850420115516,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 572,
+    "output": 37
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "Attendance marking is unsupported"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.6642693750036415,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 571,
+    "output": 55
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "Attendance tracking is not supported by any colleague"
+   }
+  }
+ },
+ {
+  "id": "t158",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.9257836659962777,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 52
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "purchase order inquiry is unsupported"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5894096670090221,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 33
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "check_request_status",
+    "confidence": 0.95,
+    "reason": "asking status of another procurement order"
+   }
+  }
+ },
+ {
+  "id": "t159",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.6458603750215843,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 53
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "password reset is IT and unsupported"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.5448588749859482,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 607,
+    "output": 56
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.99,
+    "reason": "Password reset is an IT task which is unsupported"
+   }
+  }
+ },
+ {
+  "id": "t160",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.5724990830058232,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 586,
+    "output": 52
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "travel booking is not supported"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.5989682500076015,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 587,
+    "output": 55
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.99,
+    "reason": "Travel booking is not supported by any colleague"
+   }
+  }
+ },
+ {
+  "id": "t161",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6606792499951553,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 602,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "leave_question",
+    "confidence": 0.95,
+    "reason": "asking for leave policy document from HR"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5293255000142381,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "leave_question",
+    "confidence": 0.95,
+    "reason": "asking for leave policy document from HR"
+   }
+  }
+ },
+ {
+  "id": "t162",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.5941657499934081,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 584,
+    "output": 52
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "salary slip is not supported"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.6698615420027636,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 52
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "salary slip is not supported"
+   }
+  }
+ },
+ {
+  "id": "t163",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.6318626659922302,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 605,
+    "output": 52
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "vendor invoice payment is unsupported"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.8055701250268612,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 51
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.99,
+    "reason": "Invoice payments are unsupported"
+   }
+  }
+ },
+ {
+  "id": "t164",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.5578537089750171,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 585,
+    "output": 55
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "Attendance checking is not supported by any colleague"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.5756445830047596,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 588,
+    "output": 60
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "hr",
+    "intent": "leave_question",
+    "confidence": 0.9,
+    "reason": "Employee is asking about attendance and leave records, which is handled by HR."
+   }
+  }
+ },
+ {
+  "id": "t165",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.6087122079916298,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 599,
+    "output": 56
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "contractor bills are not handled by any colleague"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.5775369160110131,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 601,
+    "output": 43
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "Bills and payments are not handled by any colleague"
+   }
+  }
+ },
+ {
+  "id": "t166",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.5504344170039985,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 609,
+    "output": 56
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "salary and payroll are not handled by any colleague"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.5559341250045691,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 603,
+    "output": 50
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "Salary inquiry is unsupported"
+   }
+  },
+  "stt_od": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.5753939159912989,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 610,
+    "output": 56
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "salary and payroll are not handled by the team"
+   }
+  }
+ },
+ {
+  "id": "t167",
+  "clean": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.626444374996936,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 654,
+    "output": 55
+   },
+   "decision": {
+    "decision": "unsupported",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "laptop repair is IT related which is unsupported"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.5908911250007804,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 642,
+    "output": 53
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "IT issue is unsupported by any colleague"
+   }
+  },
+  "stt_od": {
+   "answerer": "general",
+   "note": "unsupported",
+   "seconds": 0.6542233340151142,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 658,
+    "output": 42
+   },
+   "decision": {
+    "decision": "switch",
+    "capability": "general",
+    "intent": "unsupported",
+    "confidence": 0.95,
+    "reason": "Laptop repair is an IT request which is unsupported"
+   }
+  }
+ },
+ {
+  "id": "t168",
+  "clean": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.5662575419992208,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 567,
+    "output": 48
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "greeting",
+    "confidence": 1.0,
+    "reason": "greeting to general assistant"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.6234947499760892,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 569,
+    "output": 48
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "greeting",
+    "confidence": 1.0,
+    "reason": "greeting to general assistant"
+   }
+  }
+ },
+ {
+  "id": "t169",
+  "clean": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.5563401250110473,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 569,
+    "output": 48
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "greeting",
+    "confidence": 1.0,
+    "reason": "greeting in Hindi"
+   }
+  },
+  "stt": {
+   "answerer": "general",
+   "note": "",
+   "seconds": 0.5802905420132447,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 571,
+    "output": 49
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "general",
+    "intent": "greeting",
+    "confidence": 1.0,
+    "reason": "Greeting to the general assistant"
+   }
+  }
+ },
+ {
+  "id": "t170",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.7777778750169091,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 618,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "acknowledgement",
+    "confidence": 0.99,
+    "reason": "Employee thanking Shruti after leave request is completed"
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.735929041984491,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 619,
+    "output": 52
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "acknowledgement",
+    "confidence": 0.99,
+    "reason": "employee thanking for completed leave request"
+   }
+  }
+ },
+ {
+  "id": "t171",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.6104026249959134,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 598,
+    "output": 54
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "goodbye",
+    "confidence": 0.99,
+    "reason": "User said thank you and that is all"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.5405428750091232,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 606,
+    "output": 52
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "goodbye",
+    "confidence": 0.99,
+    "reason": "User said thank you and goodbye."
+   }
+  }
+ },
+ {
+  "id": "t172",
+  "clean": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6684168339997996,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 639,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "goodbye",
+    "confidence": 0.99,
+    "reason": "The employee is thanking and saying goodbye."
+   }
+  },
+  "stt": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6358355420234147,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 636,
+    "output": 53
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "goodbye",
+    "confidence": 0.99,
+    "reason": "Employee is saying thank you and goodbye."
+   }
+  },
+  "stt_od": {
+   "answerer": "hr",
+   "note": "",
+   "seconds": 0.6505952079896815,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 640,
+    "output": 55
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "hr",
+    "intent": "goodbye",
+    "confidence": 0.98,
+    "reason": "Employee is thanking and saying goodbye to Shruti."
+   }
+  }
+ },
+ {
+  "id": "t173",
+  "clean": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.8447202919924166,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 613,
+    "output": 51
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "goodbye",
+    "confidence": 1.0,
+    "reason": "Employee said goodbye after completed request"
+   }
+  },
+  "stt": {
+   "answerer": "inventory",
+   "note": "",
+   "seconds": 0.7935158750042319,
+   "valid": true,
+   "error": null,
+   "usage": {
+    "input": 615,
+    "output": 52
+   },
+   "decision": {
+    "decision": "continue",
+    "capability": "inventory",
+    "intent": "goodbye",
+    "confidence": 1.0,
+    "reason": "User is saying goodbye after request completion"
+   }
+  }
+ }
+]

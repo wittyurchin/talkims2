@@ -15,9 +15,9 @@ from difflib import SequenceMatcher
 from zoneinfo import ZoneInfo
 
 import aiohttp
-from livekit.agents import NOT_GIVEN, Agent, ToolError, function_tool, mcp
+from livekit.agents import NOT_GIVEN, ToolError, function_tool, mcp
 
-from talkims.agents.primary import VOICE_RULES, Call, PrimaryAgent, VoiceAgent
+from talkims.agents.primary import VOICE_RULES, Call, VoiceAgent
 from talkims.horilla import HorillaMCP
 from talkims.platform.config import get_worker_settings
 
@@ -98,17 +98,16 @@ Status of a request: call list_my_leave_requests; it lists their requests, newes
 "My last request" is the first one. Statuses: requested means waiting for approval.
 
 Say dates as weekday, day and month, like "Monday 14 December". Never read out a PIN.
-If the employee asks about something other than leave, call back_to_assistant.
 """
 
 
 class HRAgent(VoiceAgent):
-    persona = "hr"
+    capability = "hr"
 
-    def __init__(self, call: Call | None = None, chat_ctx=NOT_GIVEN) -> None:
+    def __init__(self, call: Call | None = None, chat_ctx=NOT_GIVEN, note: str = "") -> None:
         self._horilla = HorillaMCP(self._who, allowed_tools=list(KEEP), tool_result_resolver=brief)
         tools = [mcp.MCPToolset(id="horilla", mcp_server=self._horilla)]
-        super().__init__(HR_INSTRUCTIONS, call, chat_ctx, tools=tools)
+        super().__init__(HR_INSTRUCTIONS, call, chat_ctx, note, tools=tools)
 
     def _employee(self) -> dict | None:
         """Who HR is speaking with: their PIN if they gave it (and are still speaking),
@@ -128,7 +127,7 @@ class HRAgent(VoiceAgent):
         today = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%A %d %B %Y")
         self._base_instructions += f"\nToday is {today}."
         await self.update_instructions(f"{self._base_instructions}\n{self.call.note}")
-        self.session.generate_reply()
+        await super().on_enter()
 
     @function_tool
     async def confirm_pin(self, pin: str, employee_name: str | None = None) -> str:
@@ -191,9 +190,3 @@ class HRAgent(VoiceAgent):
         created = await self._horilla.call("apply_leave", args | {"description": reason})
         logger.info("leave request %s applied for %s", created.get("id"), who["code"])
         return json.dumps({k: created.get(k) for k in ("id", "requested_days", "status")})
-
-    @function_tool
-    async def back_to_assistant(self) -> Agent:
-        """Hand back to the general assistant for anything that is not about leave."""
-        logger.info("handoff: hr -> primary")
-        return PrimaryAgent(self.call, self.handoff_context())

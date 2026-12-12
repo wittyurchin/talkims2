@@ -29,6 +29,9 @@ def test_worker_anthropic_provider_needs_anthropic_key(monkeypatch):
     with pytest.raises(ValidationError, match="ANTHROPIC_API_KEY"):
         WorkerSettings()
     monkeypatch.setenv("ANTHROPIC_API_KEY", "y")
+    with pytest.raises(ValidationError, match="GOOGLE_API_KEY"):  # the router is Gemini
+        WorkerSettings()
+    monkeypatch.setenv("GOOGLE_API_KEY", "z")
     assert WorkerSettings().talkims_llm_model == "claude-opus-5-5"
 
 

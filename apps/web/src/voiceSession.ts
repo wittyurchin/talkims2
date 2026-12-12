@@ -47,6 +47,7 @@ export interface Latency {
   end_of_turn?: number | null
   stt?: number | null
   recognition?: number | null
+  routing?: number | null
   llm_ttft?: number | null
   llm_tps?: number | null
   tts_ttfb?: number | null

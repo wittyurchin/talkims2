@@ -1,10 +1,15 @@
-"""The primary TalkIMS voice agent: conversation, and greeting familiar voices by name.
+"""The TalkIMS colleagues' shared behaviour, and the general colleague (Maya by default).
 
-Voice recognition is familiarity, not sign-in. A copy of the audio going to speech-to-text
-is kept; at the end of every turn its speech (cut out by the session's VAD) goes to the api's
-/api/voices/identify, and the LLM is told whenever the person speaking changes.
-Specialists (agents.inventory, agents.hr) are VoiceAgents too, sharing the call's state
-(Call, including the recognised speaker) on handoff.
+Every colleague is a VoiceAgent for one capability (general, inventory, hr) with its own
+name and voice (talkims.colleagues, talkims.agent_voices). At the end of every turn, two
+things happen at once:
+- voice recognition: the turn's speech (cut out by the session's VAD from a copy of the
+  audio going to speech-to-text) goes to the api's /api/voices/identify, and the LLM is
+  told whenever the person speaking changes. Familiarity, not sign-in.
+- routing (talkims.router): a small LLM decides who answers. If it's another colleague,
+  the turn is handed straight to them (LiveKit's update_agent): no colleague decides
+  handoffs, and none goes through the general colleague.
+All colleagues share the call's state (Call).
 """
 
 from __future__ import annotations
@@ -18,10 +23,10 @@ from datetime import UTC, datetime
 
 import aiohttp
 from livekit import rtc
-from livekit.agents import NOT_GIVEN, Agent, function_tool, get_job_context, llm, stt
+from livekit.agents import NOT_GIVEN, Agent, StopResponse, get_job_context, llm, stt
 from livekit.agents.voice.events import FunctionToolsExecutedEvent, UserStateChangedEvent
 
-from talkims import agent_voices
+from talkims import agent_voices, colleagues, router
 from talkims.agents.ending import end_call_tool
 from talkims.platform.config import get_worker_settings
 
@@ -76,20 +81,16 @@ such a note you don't know who they are: never guess a name. Recognition is not 
 verification, so it never unlocks anything.
 """
 
-PRIMARY_INSTRUCTIONS = f"""\
-You are TalkIMS, a voice assistant for employees of an organisation.
+GENERAL_INSTRUCTIONS = f"""\
+You are the general assistant of TalkIMS, a voice assistant for employees of an \
+organisation.
 {VOICE_RULES}
-Inventory: for anything about stock, materials, products or material requests (checking \
-stock, raising a request, the status of a request), call the inventory tool straight away, \
-without saying anything first. The inventory specialist takes over and answers.
+You greet people, say what the team can help with, ask what they need when it isn't \
+clear, and say honestly when something isn't available. You have no business data \
+yourself: never invent stock, leave or any other business figures.
 
-HR: for anything about the employee's leave (leave balance, applying for leave, the \
-status of a leave request), call the hr tool straight away, without saying anything \
-first. The HR specialist takes over and answers.
-
-Current limits, which you must state honestly if asked:
-- You cannot yet check payroll, attendance, invoices or other business data. Say these \
-features are coming soon. Never invent business data.
+Current limits, which you must state honestly if asked: the team cannot yet check \
+payroll, salary, attendance, invoices or other business data. Say these are coming soon.
 
 If you did not understand the person, ask them to repeat.
 
@@ -100,7 +101,9 @@ If they say only an acknowledgement after you finished, do not repeat your answe
 with at most a few words, or stay brief and ask if they need anything else.
 """
 
-GREETING = "Hello, this is TalkIMS. How can I help?"
+
+def greeting() -> str:
+    return f"Hello, I'm {colleagues.name('general')} from TalkIMS. How can I help?"
 
 
 @dataclass
@@ -120,9 +123,14 @@ class Call:
     room: str | None = None
     saving: set[asyncio.Task] = field(default_factory=set)  # transcript posts in flight
     recognition: float | None = None  # seconds the last voice recognition took
+    routing: float | None = None  # seconds the last routing decision took
     turn: dict = field(default_factory=dict)  # the latency of the turn being answered (shown)
     # Who proved it with their PIN in this call ({employee_id, code, name}): HR writes need it.
     pin_ok: dict | None = None
+    task: router.Task = field(default_factory=router.Task)  # for the router
+    tool_ran: bool = False  # a business tool answered since the employee last spoke
+    # The conversation for the router: (role, text), role "user" or the colleague's capability.
+    lines: list[tuple[str, str]] = field(default_factory=list)
 
     def mark_speech(self, ev: UserStateChangedEvent) -> None:
         """The session's VAD says the caller started or stopped speaking: note where."""
@@ -146,28 +154,86 @@ class Call:
 
 
 class VoiceAgent(Agent):
-    """What every TalkIMS agent does: recognise the voice, reply in the caller's language,
-    and save the transcript."""
+    """What every TalkIMS colleague does: recognise the voice, route each turn, reply in the
+    caller's language in its own voice, and save the transcript."""
 
-    persona: str  # which agent this is, for its voice (agent_voices.py)
+    capability: str  # general, inventory or hr: its name (colleagues.py) and voice
 
     def __init__(
-        self, instructions: str, call: Call | None = None, chat_ctx=NOT_GIVEN, tools=()
+        self,
+        instructions: str,
+        call: Call | None = None,
+        chat_ctx=NOT_GIVEN,
+        note: str = "",
+        tools=(),
     ) -> None:
         self.call = call or Call()
+        instructions = f"{instructions}\n{colleagues.introduction(self.capability)}"
         self._base_instructions = instructions
+        self._note = note  # the router's instruction for the turn this colleague takes over
         super().__init__(
             instructions=f"{instructions}\n{self.call.note}".strip(),
             chat_ctx=chat_ctx,
-            # any agent can hang up on goodbye (ending.py); plus e.g. an MCP toolset
+            # any colleague can hang up on goodbye (ending.py); plus e.g. an MCP toolset
             tools=[end_call_tool(), *tools],
         )
 
-    def handoff_context(self) -> llm.ChatContext:
-        """The conversation so far, for the next agent (without our instructions and tools)."""
-        return self.chat_ctx.copy(
+    async def on_enter(self) -> None:
+        """Taking over a turn from another colleague: answer it."""
+        self.session.generate_reply(instructions=self._note or NOT_GIVEN)
+
+    async def on_user_turn_completed(
+        self, turn_ctx: llm.ChatContext, new_message: llm.ChatMessage
+    ) -> None:
+        """Recognise the voice and route the turn, at the same time. If another colleague
+        should answer, hand the turn to them; else this colleague answers."""
+        text = (new_message.text_content or "").strip()
+        _, route = await asyncio.gather(self._recognise(turn_ctx), self._route(text))
+        action = router.policy(route, self.capability)
+        d = route.decision
+        logger.info(
+            "route %s: %s -> %s (%s/%s %.2f, %.2f s%s)",
+            self.capability, repr(text[:60]), action.capability,
+            d.decision if d else "-", d.intent if d else "-", d.confidence if d else 0,
+            route.seconds, f", {route.error}" if route.error else "",
+        )  # fmt: skip
+        self._track(action.capability, d)
+        if action.capability == self.capability:
+            if action.note:
+                turn_ctx.add_message(role="system", content=action.note)
+            return
+        chat_ctx = turn_ctx.copy(
             exclude_instructions=True, exclude_function_call=True, exclude_handoff=True
         )
+        chat_ctx.insert(new_message)
+        self.session.update_agent(colleague(action.capability, self.call, chat_ctx, action.note))
+        # The session drops a stopped turn's message: record it here (transcript, latency).
+        self._record(new_message)
+        raise StopResponse()
+
+    async def _route(self, text: str) -> router.Route:
+        s = get_worker_settings()
+        assert s.google_api_key is not None  # required by WorkerSettings
+        r = await router.route(
+            text,
+            self.capability,
+            self.call.task,
+            self.call.lines,
+            api_key=s.google_api_key.get_secret_value(),
+            model=s.talkims_router_model,
+            timeout=s.talkims_router_timeout_seconds,
+        )
+        self.call.routing = r.seconds
+        return r
+
+    def _track(self, capability: str, d: router.Decision | None) -> None:
+        """The task the router sees next turn: who has it, and which workflow."""
+        task, self.call.tool_ran = self.call.task, False
+        if capability != task.capability:
+            task.capability, task.intent = capability, None
+        if d is not None and d.intent in router.INTENTS.get(capability, ()):
+            task.intent = d.intent
+        task.state = "in_progress"
 
     async def stt_node(self, audio, model_settings):
         async for ev in Agent.default.stt_node(self, self._keep_copy(audio), model_settings):
@@ -184,8 +250,8 @@ class VoiceAgent(Agent):
             if sum(map(len, head)) >= 40:
                 break
         language = reply_language("".join(head), self.call.caller_language)
-        person = self.call.picks.get(self.persona)
-        voice = (language, agent_voices.speaker(self.persona, language, person))
+        person = self.call.picks.get(self.capability)
+        voice = (language, agent_voices.speaker(self.capability, language, person))
         tts = self.session.tts  # shared by every agent: each reply sets its own voice
         if voice != self.call.voice and hasattr(tts, "update_options"):
             tts.update_options(target_language_code=voice[0], speaker=voice[1])
@@ -215,11 +281,10 @@ class VoiceAgent(Agent):
             del call.audio[: -BUFFER_SECONDS * RATE * 2]
             yield frame
 
-    async def on_user_turn_completed(
-        self, turn_ctx: llm.ChatContext, new_message: llm.ChatMessage
-    ) -> None:
+    async def _recognise(self, turn_ctx: llm.ChatContext) -> None:
         """Recognise the voice on every turn with enough speech; when the person speaking
         changes, tell the LLM (this reply and from now on) and the web app."""
+        self.call.recognition = None
         pcm = self.call.turn_speech()
         if len(pcm) < MIN_SECONDS * RATE * 2:
             logger.info("voice: %.1f s of speech this turn, not identifying", len(pcm) / RATE / 2)
@@ -259,6 +324,28 @@ class VoiceAgent(Agent):
         room = get_job_context().room
         await room.local_participant.set_attributes({"talkims.speaker": shown})
 
+    def _record(self, item: llm.ChatItem, speaking: Agent | None = None) -> None:
+        """Every line of the call: saved, its latency shown, and kept for the router (with
+        the task's state after a colleague's reply)."""
+        if self.call.room is not None:
+            self._save_line(self.call.room, item)
+        self._show_latency(item)
+        if item.type != "message" or not (text := (item.text_content or "").strip()):
+            return
+        if item.role == "user":
+            self.call.lines.append(("user", text))
+        elif item.role == "assistant":
+            who = getattr(speaking, "capability", self.capability)
+            self.call.lines.append((who, text))
+            task = self.call.task
+            # The colleague asked something (missing details, or to confirm): the next
+            # turn is likely the answer. Else a tool's answer means the request is done.
+            if text.rstrip(" .").endswith(("?", "？")):
+                task.state = "awaiting_reply"
+            elif self.call.tool_ran:
+                task.state = "completed"
+        del self.call.lines[: -router.HISTORY_LINES * 2]
+
     def _show_latency(self, item: llm.ChatItem) -> None:
         """Send each reply's latency to the web app (topic talkims.latency), from LiveKit's
         own per-turn metrics plus our recognition and tool timings. Seconds; None if unknown.
@@ -272,8 +359,9 @@ class VoiceAgent(Agent):
                 "end_of_turn": m.get("end_of_turn_delay"),
                 "stt": m.get("transcription_delay"),
                 "recognition": call.recognition,
+                "routing": call.routing,
             }
-            call.recognition = None
+            call.recognition = call.routing = None
             return
         if item.role != "assistant":
             return
@@ -307,6 +395,7 @@ class VoiceAgent(Agent):
         tools = self.call.turn.setdefault("tools", [])
         for fnc, out in zip(ev.function_calls, ev.function_call_outputs, strict=False):
             tools.append({"name": fnc.name, "seconds": out.created_at - fnc.created_at})
+            self.call.tool_ran |= fnc.name != "end_call"
 
     def _save_line(self, room: str, item: llm.ChatItem) -> None:
         """Store each line of the call (api: /api/conversations). Never blocks the call."""
@@ -351,37 +440,32 @@ class VoiceAgent(Agent):
 
 
 class PrimaryAgent(VoiceAgent):
-    persona = "primary"
+    """The general colleague, who also starts every call."""
 
-    def __init__(self, call: Call | None = None, chat_ctx=NOT_GIVEN) -> None:
-        super().__init__(PRIMARY_INSTRUCTIONS, call, chat_ctx)
+    capability = "general"
+
+    def __init__(self, call: Call | None = None, chat_ctx=NOT_GIVEN, note: str = "") -> None:
+        super().__init__(GENERAL_INSTRUCTIONS, call, chat_ctx, note)
 
     async def on_enter(self) -> None:
-        if self.call.room is not None:  # back from a specialist: answer what was asked
-            self.session.generate_reply()
+        if self.call.room is not None:  # taking over a turn from a colleague
+            await super().on_enter()
             return
-        room = self.call.room = get_job_context().room.name
-        self.session.on("conversation_item_added", lambda ev: self._save_line(room, ev.item))
-        self.session.on("conversation_item_added", lambda ev: self._show_latency(ev.item))
+        self.call.room = get_job_context().room.name
+        session = self.session  # this handler outlives this agent: never use self.session there
+        session.on(
+            "conversation_item_added", lambda ev: self._record(ev.item, session.current_agent)
+        )
         self.session.on("function_tools_executed", self._time_tools)
         self.session.on("user_state_changed", self.call.mark_speech)
         # A fixed greeting (no LLM call) proves the TTS path immediately on join.
-        self.session.say(GREETING, allow_interruptions=True)
+        self.session.say(greeting(), allow_interruptions=True)
 
-    @function_tool
-    async def inventory(self) -> Agent:
-        """Bring in the inventory specialist: for stock of any material or product in the
-        plant's stores, raising a material request, or the status of a material request."""
-        from talkims.agents.inventory import InventoryAgent
 
-        logger.info("handoff: primary -> inventory")
-        return InventoryAgent(self.call, self.handoff_context())
+def colleague(capability: str, call: Call, chat_ctx: llm.ChatContext, note: str) -> VoiceAgent:
+    """A new colleague for a capability, taking over the call."""
+    from talkims.agents.hr import HRAgent
+    from talkims.agents.inventory import InventoryAgent
 
-    @function_tool
-    async def hr(self) -> Agent:
-        """Bring in the HR specialist: for the employee's leave balance, applying for
-        leave, or the status of a leave request."""
-        from talkims.agents.hr import HRAgent
-
-        logger.info("handoff: primary -> hr")
-        return HRAgent(self.call, self.handoff_context())
+    kinds = {"general": PrimaryAgent, "inventory": InventoryAgent, "hr": HRAgent}
+    return kinds[capability](call, chat_ctx, note)

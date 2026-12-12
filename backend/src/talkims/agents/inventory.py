@@ -14,9 +14,9 @@ import json
 import logging
 
 import aiohttp
-from livekit.agents import NOT_GIVEN, Agent, ToolError, function_tool, mcp
+from livekit.agents import NOT_GIVEN, ToolError, function_tool, mcp
 
-from talkims.agents.primary import VOICE_RULES, Call, PrimaryAgent, VoiceAgent
+from talkims.agents.primary import VOICE_RULES, Call, VoiceAgent
 from talkims.inventree import auth_header, rest
 from talkims.platform.config import get_inventree_settings
 
@@ -81,7 +81,6 @@ Status of a request: call list_purchase_orders with filters {{"search": "<the re
 if they give one, otherwise {{"search": "<the employee's full name>"}}, with ordering \
 "-creation_date" and limit 3. An order's description says what was requested.
 
-If the employee asks about something other than inventory, call back_to_assistant.
 """
 
 
@@ -94,11 +93,11 @@ def inventree_tools() -> mcp.MCPToolset:
 
 
 class InventoryAgent(VoiceAgent):
-    persona = "inventory"
+    capability = "inventory"
 
-    def __init__(self, call: Call | None = None, chat_ctx=NOT_GIVEN) -> None:
+    def __init__(self, call: Call | None = None, chat_ctx=NOT_GIVEN, note: str = "") -> None:
         self._inventree = inventree_tools()
-        super().__init__(INVENTORY_INSTRUCTIONS, call, chat_ctx, tools=[self._inventree])
+        super().__init__(INVENTORY_INSTRUCTIONS, call, chat_ctx, note, tools=[self._inventree])
         self._parts: dict[int, dict] = {}
         self._stores: dict[int, str] = {}
 
@@ -127,7 +126,7 @@ class InventoryAgent(VoiceAgent):
         stores = "; ".join(f"{name}: location id {pk}" for pk, name in self._stores.items())
         self._base_instructions += f"\nItems: {items}.\nStores: {stores}."
         await self.update_instructions(f"{self._base_instructions}\n{self.call.note}")
-        self.session.generate_reply()
+        await super().on_enter()
 
     @function_tool
     async def raise_material_request(
@@ -175,9 +174,3 @@ class InventoryAgent(VoiceAgent):
             "reference": order["reference"], "status": "Pending", "request": what,
             "supplier": supplier,
         })  # fmt: skip
-
-    @function_tool
-    async def back_to_assistant(self) -> Agent:
-        """Hand back to the general assistant for anything that is not about inventory."""
-        logger.info("handoff: inventory -> primary")
-        return PrimaryAgent(self.call, self.handoff_context())

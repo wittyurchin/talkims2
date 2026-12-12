@@ -11,9 +11,10 @@ from functools import cache
 
 from livekit.plugins.sarvam.models import BULBUL_V4_FLASH_SPEAKERS
 
-# Each agent's own voice by reply language; any other language uses the English one.
+# Each colleague's voice (by capability, see colleagues.py) per reply language; any other
+# language uses the English one.
 DEFAULTS = {
-    "primary": {"en-IN": "simran_en_conversation", "hi-IN": "simran_hi_conversation"},
+    "general": {"en-IN": "simran_en_conversation", "hi-IN": "simran_hi_conversation"},
     "inventory": {"en-IN": "shubh_en_numbers", "hi-IN": "shubh_hi_customer"},
     "hr": {"en-IN": "shalini_en_companion", "hi-IN": "shalini_hi_companion"},
 }
