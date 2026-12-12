@@ -1,64 +1,60 @@
-"""Inventory: stock lookups and material requests, in the api and through the agents.
+"""Inventory: InvenTree's MCP tools on the seeded demo stock, and the agent end to end.
 
-The agent test talks to the real LLM (keys from the repo's .env; skipped without them)
-and the agents' tools call a real api server on a throwaway database.
+Needs InvenTree running and seeded (deploy/inventree; skipped otherwise). The agent test
+talks to the real LLM (keys from the repo's .env; skipped without them), and the material
+request it raises is a real purchase order, deleted afterwards.
 """
 
 import asyncio
+import json
 import threading
 from pathlib import Path
 from unittest import mock
 
 import pytest
 from dotenv import dotenv_values
-from sqlalchemy import select
 from test_identity import client, db_name  # noqa: F401  (shared fixtures)
 
-from talkims.platform import database
+from talkims.inventree import rest
 
 
-def test_stock_by_item_and_site(client):  # noqa: F811
-    catalogue = client.get("/api/inventory").json()
-    assert len(catalogue["items"]) == 7 and "Nashik Site" in catalogue["sites"]
+@pytest.fixture
+def inventree():
+    """Part and location ids by name, from the running, seeded InvenTree."""
+    try:
+        parts, sites = asyncio.run(_catalogue())
+    except Exception as e:  # not running, or not seeded
+        pytest.skip(f"needs InvenTree (deploy/inventree): {e}")
+    if "Cement OPC 53 grade" not in parts:
+        pytest.skip("InvenTree is not seeded (uv run python -m talkims.inventree)")
+    return parts, sites
 
-    [cement] = client.get("/api/inventory/stock", params={"item": "cement", "site": "pune"}).json()
-    assert (cement["site"], cement["quantity"], cement["unit"]) == ("Pune Site", 420, "bags")
 
-    steel = client.get("/api/inventory/stock", params={"item": "steel", "site": "Pune Site"}).json()
-    assert [(s["item"], s["running_low"]) for s in steel] == [
-        ("TMT steel bar 12 mm", False),
-        ("TMT steel bar 16 mm", True),
+async def _catalogue():
+    parts, sites = await rest("GET", "/api/part/"), await rest("GET", "/api/stock/location/")
+    return {p["name"]: p["pk"] for p in parts}, {s["name"]: s["pk"] for s in sites}
+
+
+def test_mcp_tools_read_the_seeded_stock(inventree):
+    from talkims.agents.inventory import MCP_TOOLS, inventree_tools
+
+    parts, sites = inventree
+
+    async def read():
+        toolset = await inventree_tools().setup()
+        try:
+            tools = {t.info.name: t for t in toolset.tools}
+            cement_at_pune = {"part": parts["Cement OPC 53 grade"], "location": sites["Pune Site"]}
+            stock = await tools["list_stock_items"](raw_arguments=cement_at_pune)
+            return tools, json.loads(stock)  # trimmed to the kept fields (brief)
+        finally:
+            await toolset.aclose()
+
+    tools, stock = asyncio.run(read())
+    assert sorted(tools) == sorted(MCP_TOOLS)  # 2 of the plugin's 56
+    assert stock == [
+        {"part": parts["Cement OPC 53 grade"], "location": sites["Pune Site"], "quantity": 420}
     ]
-    cables = client.get("/api/inventory/stock", params={"item": "electrical cables"}).json()
-    assert {(c["site"], c["running_low"]) for c in cables} == {
-        ("Chakan Warehouse", False),
-        ("Pune Site", True),
-    }
-    [none] = client.get("/api/inventory/stock", params={"item": "cement", "site": "Mumbai"}).json()
-    assert none["quantity"] == 0
-
-    missing = client.get("/api/inventory/stock", params={"item": "gravel"})
-    assert missing.status_code == 404 and "Cement OPC 53 grade" in missing.json()["detail"]
-    nowhere = client.get("/api/inventory/stock", params={"item": "cement", "site": "Delhi"})
-    assert nowhere.status_code == 404 and "Pune Site" in nowhere.json()["detail"]
-
-
-def test_material_request_is_saved_and_found(client):  # noqa: F811
-    ravi = client.ids["ACM-002"]
-    ambiguous = {"item": "steel", "quantity": 2, "site": "Pune Site"}
-    assert client.post("/api/inventory/requests", json=ambiguous).status_code == 409
-
-    body = {"item": "cement", "quantity": 50, "site": "Pune Site", "employee_id": ravi}
-    created = client.post("/api/inventory/requests", json=body).json()
-    assert created["reference"].startswith("MR-") and created["status"] == "Submitted"
-    assert (created["quantity"], created["requested_by"]) == (50, "Ravi Kumar")
-
-    number = created["reference"].removeprefix("MR-")
-    [by_ref] = client.get("/api/inventory/requests", params={"reference": f"mr {number}"}).json()
-    [by_person] = client.get("/api/inventory/requests", params={"employee_id": ravi}).json()
-    for found in (by_ref, by_person):
-        assert (found["reference"], found["status"]) == (created["reference"], "Submitted")
-    assert client.get("/api/inventory/requests").status_code == 422
 
 
 # --- the agents, with the real LLM and a real api server --------------------------------
@@ -91,12 +87,11 @@ def _said(result) -> tuple[list[str], str]:
 
 
 @pytest.mark.skipif(not ENV.get("GOOGLE_API_KEY"), reason="needs GOOGLE_API_KEY in .env")
-def test_agent_checks_stock_and_raises_a_request(api_url, client, monkeypatch):  # noqa: F811
+def test_agent_checks_stock_and_raises_a_request(api_url, client, inventree, monkeypatch):  # noqa: F811,E501
     from livekit.agents import AgentSession
 
     from talkims.agents import primary
     from talkims.agents.providers import build_llm
-    from talkims.models.inventory import MaterialRequest
     from talkims.platform.config import get_worker_settings
 
     for key in ("GOOGLE_API_KEY", "SARVAM_API_KEY", "TALKIMS_LLM_PROVIDER", "TALKIMS_LLM_MODEL"):
@@ -133,13 +128,19 @@ def test_agent_checks_stock_and_raises_a_request(api_url, client, monkeypatch): 
 
     stock, ask, confirm, status = asyncio.run(conversation())
 
-    assert stock[0][:2] == ["inventory", "check_stock"] and "420" in stock[1], stock
+    assert stock[0][:2] == ["inventory", "list_stock_items"] and "420" in stock[1], stock
     assert "raise_material_request" not in ask[0] and "50" in ask[1], ask  # summary first
-    assert confirm[0] == ["raise_material_request"] and "MR-" in confirm[1], confirm
-    assert "request_status" in status[0] and "ubmitted" in status[1], status
+    assert confirm[0] == ["raise_material_request"] and "PO-" in confirm[1], confirm
+    assert "list_purchase_orders" in status[0] and "ending" in status[1], status
 
-    with database._sessionmaker()() as db:
-        [saved] = db.scalars(select(MaterialRequest))
-        assert (saved.quantity, saved.site.name, saved.status) == (50, "Pune Site", "Submitted")
-        assert str(saved.employee_id) == ravi and saved.room == "test-room"
-        assert f"MR-{saved.number}" in confirm[1]
+    # The request is a real purchase order in InvenTree: 50 bags to Pune Site, for Ravi.
+    newest = {"search": "Ravi Kumar", "ordering": "-reference"}
+    [order] = asyncio.run(rest("GET", "/api/order/po/", params=newest))[:1]
+    try:
+        assert order["reference"] in confirm[1] and order["status_text"] == "Pending"
+        assert order["destination"] == inventree[1]["Pune Site"]
+        assert order["description"].startswith("50 bags of Cement OPC 53 grade for Pune Site")
+        [line] = asyncio.run(rest("GET", "/api/order/po-line/", params={"order": order["pk"]}))
+        assert line["quantity"] == 50
+    finally:
+        asyncio.run(rest("DELETE", f"/api/order/po/{order['pk']}/"))  # keep the demo clean

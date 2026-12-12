@@ -1,4 +1,5 @@
-# The whole app on one server: Postgres, api, agent worker, and Caddy (HTTPS + web app).
+# The whole app on one server: Postgres, InvenTree, api, agent worker, and Caddy (HTTPS +
+# web app, and the InvenTree UI at inventree.<SITE_HOST>).
 # LiveKit, speech and LLM stay cloud services. Started by deploy/deploy.sh:
 #
 #   docker compose -f deploy/compose.server.yml --env-file .env up -d --build
@@ -11,6 +12,7 @@ x-api-env: &api-env
     PGUSER: talkims
     PGPASSWORD: ${POSTGRES_PASSWORD:?set by deploy.sh}
     TALKIMS_DATABASE_NAME: talkims
+    INVENTREE_URL: http://inventree:8000
 
 services:
   postgres:
@@ -28,12 +30,23 @@ services:
       retries: 10
     restart: unless-stopped
 
+  inventree:
+    extends: { file: inventree/docker-compose.yml, service: inventree }
+    environment:
+      INVENTREE_ADMIN_PASSWORD: ${INVENTREE_PASSWORD:?set by deploy.sh}
+      INVENTREE_SITE_URL: https://inventree.${SITE_HOST:?set by deploy.sh}
+      INVENTREE_USE_X_FORWARDED_PROTO: "True" # behind Caddy's HTTPS
+      INVENTREE_USE_X_FORWARDED_HOST: "True"
+    # Its published port stays closed: the firewall only opens 80 and 443 (Caddy).
+
   migrate:
     build: ../backend
     <<: *api-env
-    command: ["python", "-m", "talkims.identity.seed"] # migrate, then seed if empty
+    command: ["python", "-m", "talkims.identity.seed"] # migrate, then seed (and InvenTree)
     depends_on:
       postgres:
+        condition: service_healthy
+      inventree:
         condition: service_healthy
     restart: "no"
 
@@ -55,6 +68,7 @@ services:
     env_file: ../.env
     environment:
       TALKIMS_API_URL: http://api:8000
+      INVENTREE_URL: http://inventree:8000
     command: ["python", "-m", "talkims.agent_worker", "start"]
     restart: unless-stopped
 
@@ -78,3 +92,4 @@ services:
 volumes:
   pgdata:
   caddy:
+  inventree-data:

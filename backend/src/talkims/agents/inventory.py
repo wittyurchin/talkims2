@@ -1,33 +1,61 @@
 """The inventory specialist: stock at a site, and raising or following up material requests.
 
-Every operation is an api call (/api/inventory/*); the business rules live there. The
-recognised caller and their site are context for the conversation, never authorisation.
+The inventory lives in InvenTree (talkims/inventree.py). Every read goes through InvenTree's
+MCP plugin, live: the LLM calls four of its tools directly. The one write, raising a material
+request, is a purchase order made through InvenTree's REST API (the MCP plugin is read-only).
+The recognised caller is context for the conversation, never authorisation.
 """
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 
 import aiohttp
-from livekit.agents import NOT_GIVEN, Agent, ToolError, function_tool
+from livekit.agents import NOT_GIVEN, Agent, ToolError, function_tool, mcp
 
 from talkims.agents.primary import VOICE_RULES, Call, PrimaryAgent, VoiceAgent
-from talkims.platform.config import get_worker_settings
+from talkims.inventree import auth_header, rest
+from talkims.platform.config import get_inventree_settings
 
 logger = logging.getLogger("talkims.inventory")
+
+# Of the plugin's 56 tools (≈65k tokens of schema), the four this agent needs, and the
+# fields of each row it needs to answer (InvenTree sends ~2k characters per row).
+KEEP = {
+    "list_locations": ("pk", "name", "description"),
+    "list_parts": ("pk", "name", "keywords", "units", "minimum_stock", "in_stock"),
+    "list_stock_items": ("part", "location", "quantity"),
+    "list_purchase_orders": ("reference", "status_text", "description", "creation_date"),
+}
+MCP_TOOLS = list(KEEP)
+
+
+def brief(ctx: mcp.MCPToolResultContext) -> str:
+    """A tool's result with only the fields kept: a shorter prompt, a faster reply."""
+    page = json.loads(ctx.result.content[0].text)
+    return json.dumps([{k: row.get(k) for k in KEEP[ctx.tool_name]} for row in page["results"]])
+
 
 INVENTORY_INSTRUCTIONS = f"""\
 You are TalkIMS's inventory specialist, now speaking with the employee.
 {VOICE_RULES}
-Say quantities with their unit.
+Say quantities with their unit, and sites and items by name, never by id.
 
 Use your tools for every number; never guess stock or invent a request reference.
 
-Checking stock: use the employee's own site when they don't name one. If you don't know \
-their site and they didn't name one, check all sites. If the tool returns several items \
-(for example two sizes of steel bar), give each briefly or ask which one they mean. If \
-an item is running low (below its minimum), say so.
+The item and site lists below were read from InvenTree when you joined, for their ids. \
+When asked which sites, warehouses or items there are, call list_locations or list_parts \
+(limit 50): they are live, and someone may have added one since. A site or item the \
+employee names that is not in the lists may be new: look it up the same way.
+
+Checking stock: call list_stock_items with the item's part id from the item list and, for \
+one site, the site's location id (limit 20). Use the employee's own site when they don't \
+name one. If you don't know their site and they didn't name one, leave out the location to \
+check every site. If several items match (for example two sizes of steel bar), give each \
+briefly or ask which one they mean. If a site holds less than the item's minimum, say it \
+is running low there.
 
 Raising a material request:
 1. You need the item, the quantity and the site. "My site" means the employee's own site; \
@@ -36,100 +64,94 @@ if you don't know it, ask. Ask for anything missing, one question at a time.
 employee to confirm.
 3. Only after they clearly say yes, call raise_material_request. If they change \
 something, summarise again and wait for a yes.
-4. Then tell them the reference (like MR-1001) and that its status is Submitted.
+4. Then tell them the reference (like PO-0007) and that its status is Pending.
 
-Status of a request: call request_status with the reference if they give one, otherwise \
-without it to find their latest requests.
+Status of a request: call list_purchase_orders with filters {{"search": "<the reference>"}} \
+if they give one, otherwise {{"search": "<the employee's full name>"}}, with ordering \
+"-creation_date" and limit 3. An order's description says what was requested.
 
 If the employee asks about something other than inventory, call back_to_assistant.
 """
 
 
-async def call_api(method: str, path: str, **kwargs) -> dict | list:
-    """The api's answer, or a ToolError the LLM can relay (e.g. "No item matches…")."""
-    url = f"{get_worker_settings().talkims_api_url}{path}"
-    try:
-        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=5)) as http:
-            async with http.request(method, url, **kwargs) as r:
-                body = await r.json(content_type=None)
-                if r.status == 200:
-                    return body
-                logger.warning("api %s %s answered %s", method, path, r.status)
-                detail = body.get("detail") if isinstance(body, dict) else None
-                raise ToolError(detail if isinstance(detail, str) else "The request was invalid.")
-    except (aiohttp.ClientError, TimeoutError, ValueError) as e:
-        logger.warning("api unreachable at %s: %s", url, type(e).__name__)
-        raise ToolError("The TalkIMS server is not reachable right now.") from e
+def inventree_tools() -> mcp.MCPToolset:
+    url = f"{get_inventree_settings().inventree_url}/plugin/inventree-mcp/mcp/"
+    server = mcp.MCPServerHTTP(
+        url=url, headers=auth_header(), allowed_tools=MCP_TOOLS, tool_result_resolver=brief
+    )
+    return mcp.MCPToolset(id="inventree", mcp_server=server)
 
 
 class InventoryAgent(VoiceAgent):
     persona = "inventory"
 
     def __init__(self, call: Call | None = None, chat_ctx=NOT_GIVEN) -> None:
-        super().__init__(INVENTORY_INSTRUCTIONS, call, chat_ctx)
+        self._inventree = inventree_tools()
+        super().__init__(INVENTORY_INSTRUCTIONS, call, chat_ctx, tools=[self._inventree])
+        self._parts: dict[int, dict] = {}
+        self._sites: dict[int, str] = {}
+
+    async def _read_catalogue(self) -> None:
+        """The items and sites, with their InvenTree ids, through the MCP tools."""
+        tools = {t.info.name: t for t in self._inventree.tools}
+        try:
+            parts, sites = await asyncio.gather(
+                tools["list_parts"](raw_arguments={"limit": 100}),
+                tools["list_locations"](raw_arguments={"limit": 100}),
+            )
+        except Exception as e:  # not connected (InvenTree down): the tools will say so too
+            logger.warning("InvenTree catalogue unavailable: %s", e)
+            return
+        self._parts = {p["pk"]: p for p in json.loads(parts)}
+        self._sites = {s["pk"]: s["name"] for s in json.loads(sites)}
 
     async def on_enter(self) -> None:
         """Learn the items and sites, then answer the request that brought us in."""
-        try:
-            catalogue = await call_api("GET", "/api/inventory")
-        except ToolError:
-            catalogue = {"items": [], "sites": []}  # the tools will say what's wrong
-        items = "; ".join(f"{i['name']} (in {i['unit']})" for i in catalogue["items"])
-        # The employee's own site comes with the voice-recognition note (call.note).
-        self._base_instructions = (
-            f"{INVENTORY_INSTRUCTIONS}\nItems: {items}.\nSites: {', '.join(catalogue['sites'])}."
+        await self._read_catalogue()
+        items = "; ".join(
+            f"{p['name']} (also called {p['keywords']}): part id {pk}, in {p['units']}, "
+            f"minimum {p['minimum_stock']:g} per site"
+            for pk, p in self._parts.items()
         )
+        sites = "; ".join(f"{name}: location id {pk}" for pk, name in self._sites.items())
+        # The employee's own site comes with the voice-recognition note (call.note).
+        self._base_instructions += f"\nItems: {items}.\nSites: {sites}."
         await self.update_instructions(f"{self._base_instructions}\n{self.call.note}")
         self.session.generate_reply()
 
     @function_tool
-    async def check_stock(self, item: str, site: str | None = None) -> str:
-        """Current stock of an item, at one site or (site omitted) at every site.
+    async def raise_material_request(self, part_id: int, quantity: float, location_id: int) -> str:
+        """Create a material request (an InvenTree purchase order, delivered to the site).
+        Only call this after the employee has confirmed your summary of it with a clear yes.
 
         Args:
-            item: The item as named in the item list, e.g. "Cement OPC 53 grade" or "steel".
-            site: A site name from the site list; omit to check every site.
-        """
-        params = {"item": item} | ({"site": site} if site else {})
-        return json.dumps(await call_api("GET", "/api/inventory/stock", params=params))
-
-    @function_tool
-    async def raise_material_request(self, item: str, quantity: float, site: str) -> str:
-        """Create a material request. Only call this after the employee has confirmed your
-        summary of it with a clear yes.
-
-        Args:
-            item: The item as named in the item list.
+            part_id: The item's part id, from the item list.
             quantity: How much, in the item's unit.
-            site: The site that needs it, from the site list.
+            location_id: The site that needs it: its location id, from the site list.
         """
-        body = {
-            "item": item,
-            "quantity": quantity,
-            "site": site,
-            "employee_id": (self.call.speaker or {}).get("employee_id"),
-            "room": self.call.room,
-        }
-        created = await call_api("POST", "/api/inventory/requests", json=body)
-        logger.info("material request %s raised", created["reference"])
-        return json.dumps(created, default=str)
-
-    @function_tool
-    async def request_status(self, reference: str | None = None) -> str:
-        """Status of a material request by reference, or (no reference) the employee's
-        latest requests.
-
-        Args:
-            reference: The request reference, e.g. "MR-1001".
-        """
-        params = {"reference": reference} if reference else {}
-        if not reference:
-            if employee_id := (self.call.speaker or {}).get("employee_id"):
-                params["employee_id"] = employee_id
-            if self.call.room:
-                params["room"] = self.call.room
-        found = await call_api("GET", "/api/inventory/requests", params=params)
-        return json.dumps(found, default=str) if found else "No matching material request."
+        if part_id not in self._parts or location_id not in self._sites:
+            await self._read_catalogue()  # added in InvenTree during the call?
+        part, site = self._parts.get(part_id), self._sites.get(location_id)
+        if part is None or site is None:
+            raise ToolError("Unknown item or site: use the ids from the lists.")
+        if quantity <= 0:
+            raise ToolError("The quantity must be more than zero.")
+        who = (self.call.speaker or {}).get("name") or "an unrecognised caller"
+        what = f"{quantity:g} {part['units']} of {part['name']} for {site}"
+        try:
+            supplier_part = (await rest("GET", "/api/company/part/", params={"part": part_id}))[0]
+            order = await rest("POST", "/api/order/po/", json={
+                "supplier": supplier_part["supplier"], "destination": location_id,
+                "description": f"{what}. Material request by {who} via TalkIMS.",
+            })  # fmt: skip
+            await rest("POST", "/api/order/po-line/", json={
+                "order": order["pk"], "part": supplier_part["pk"], "quantity": quantity,
+            })  # fmt: skip
+        except (RuntimeError, IndexError, aiohttp.ClientError, TimeoutError) as e:
+            logger.warning("material request failed: %s", e)
+            raise ToolError("The inventory system could not take the request right now.") from e
+        logger.info("material request %s raised: %s", order["reference"], what)
+        return json.dumps({"reference": order["reference"], "status": "Pending", "request": what})
 
     @function_tool
     async def back_to_assistant(self) -> Agent:

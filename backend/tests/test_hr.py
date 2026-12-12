@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 import pytest
 from sqlalchemy import select
 from test_identity import client, db_name  # noqa: F401  (shared fixtures)
-from test_inventory import ENV, _said, api_url  # noqa: F401
+from test_inventory import ENV, _said, api_url, inventree  # noqa: F401
 
 from talkims.platform import database
 
@@ -24,7 +24,9 @@ def test_leave_balance(client):  # noqa: F811
     ravi = client.ids["ACM-002"]
     found = client.get("/api/hr/leave/balances", params={"employee_id": ravi}).json()
     assert found["employee"] == "Ravi Kumar"
-    left = {b["leave_type"]: (b["days_left"], b["days_in_pending_requests"]) for b in found["balances"]}  # noqa: E501
+    left = {
+        b["leave_type"]: (b["days_left"], b["days_in_pending_requests"]) for b in found["balances"]
+    }  # noqa: E501
     assert left == {"Casual leave": (9, 0), "Sick leave": (8, 0), "Earned leave": (12, 5)}
 
     by_name = client.get("/api/hr/leave/balances", params={"employee": "ravi"}).json()
@@ -79,7 +81,7 @@ def test_applied_on_is_the_date_in_india(client, monkeypatch):  # noqa: F811
 
 
 @pytest.mark.skipif(not ENV.get("GOOGLE_API_KEY"), reason="needs GOOGLE_API_KEY in .env")
-def test_agent_handles_leave_then_inventory(api_url, client, monkeypatch):  # noqa: F811
+def test_agent_handles_leave_then_inventory(api_url, client, inventree, monkeypatch):  # noqa: F811
     from livekit.agents import AgentSession
 
     from talkims.agents import primary
@@ -127,7 +129,7 @@ def test_agent_handles_leave_then_inventory(api_url, client, monkeypatch):  # no
     assert "Monday" in details[1] and "Wednesday" in details[1], details  # the summary
     assert confirm[0] == ["apply_for_leave"] and "LR-" in confirm[1], confirm
     assert "leave_requests" in status[0] and "ubmitted" in status[1], status
-    assert "check_stock" in cement[0] and "420" in cement[1], cement  # inventory still works
+    assert "list_stock_items" in cement[0] and "420" in cement[1], cement  # inventory still works
 
     today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
     monday = today + timedelta(days=(7 - today.weekday()) % 7 or 7)

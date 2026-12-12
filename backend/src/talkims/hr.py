@@ -3,6 +3,7 @@
 Demo data only (see PROFILES). HTTP: routes/hr.py.
 """
 
+import re
 import uuid
 from datetime import date, timedelta
 from difflib import SequenceMatcher
@@ -11,9 +12,21 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from talkims.inventory import _matches, _words
 from talkims.models.hr import LeaveBalance, LeaveRequest
 from talkims.models.identity import Employee, Organisation
+
+
+def _words(text: str) -> set[str]:
+    return {w.removesuffix("s") for w in re.findall(r"[^\W_]+", text.lower()) if len(w) > 1}
+
+
+def _matches(query: str, items: list, text) -> list:
+    """Items whose words include every word of the query ('steel' -> both steel bars)."""
+    q = _words(query)
+    if exact := [i for i in items if text(i).lower() == query.strip().lower()]:
+        return exact
+    return [i for i in items if q and q <= _words(text(i))]
+
 
 # leave type -> other words people use for it
 LEAVE_TYPES = {

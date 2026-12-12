@@ -20,7 +20,6 @@ from talkims.routes import (
     health,
     hr,
     identity,
-    inventory,
     voice_session,
     voices,
 )
@@ -63,7 +62,6 @@ def create_app() -> FastAPI:
         identity,
         voices,
         conversations,
-        inventory,
         hr,
     ):
         app.include_router(routes.router)

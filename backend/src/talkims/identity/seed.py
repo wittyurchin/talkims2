@@ -2,17 +2,21 @@
 
     uv run python -m talkims.identity.seed
 
-Safe to re-run: it seeds only an empty database (and inventory only once). HR leave data
+Safe to re-run: it seeds only an empty database. Inventory lives in InvenTree, seeded
+once here if it is running (talkims.inventree). HR leave data
 goes to every active employee who has none yet, including people added in the Voices tab.
 Demo PINs are test values for fictional employees; they are stored only as Argon2id hashes.
 """
 
+import asyncio
+
+import aiohttp
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from talkims.hr import seed_hr
 from talkims.identity.service import hash_pin
-from talkims.inventory import seed_inventory
+from talkims.inventree import seed as seed_inventree
 from talkims.models.identity import Employee, Organisation, Role, Site
 from talkims.platform.database import _sessionmaker, create_and_migrate, database_name
 
@@ -56,7 +60,6 @@ def seed(db: Session) -> bool:
             )
         )
     db.commit()
-    seed_inventory(db)
     seed_hr(db)
     return True
 
@@ -65,10 +68,11 @@ if __name__ == "__main__":
     create_and_migrate()
     with _sessionmaker()() as db:
         created = seed(db)
-        stocked = seed_inventory(db)  # databases seeded before inventory existed
         leave = seed_hr(db)  # employees without leave data yet
     print(f"Database {database_name()}: {'seeded' if created else 'already seeded'}.")
-    if stocked:
-        print("Inventory seeded.")
+    try:
+        print("InvenTree seeded." if asyncio.run(seed_inventree()) else "InvenTree already seeded.")
+    except (aiohttp.ClientError, OSError) as e:
+        print(f"InvenTree not reachable ({e}); start deploy/inventree and re-run.")
     if leave:
         print("HR leave data seeded.")
