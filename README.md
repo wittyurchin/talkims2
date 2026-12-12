@@ -25,7 +25,7 @@ What P1 does **not** include: sign-in, voice identification, specialists, busine
 | `backend/src/talkims/agents/` | agent-worker | Primary agent, inventory and HR specialists, provider factory (STT/TTS/LLM from config) |
 | `backend/src/talkims/identity/` | api | PIN login and sessions (`service.py`), room tokens, seed data ([Identity](#identity-employee-sign-in)) |
 | `backend/src/talkims/voiceid.py`, `hr.py` | api | Voice matching; leave types, demo leave data |
-| `backend/src/talkims/inventree.py` | agent-worker | InvenTree REST calls and its demo stock (`python -m talkims.inventree` seeds it) |
+| `backend/src/talkims/inventree.py`, `inventree_seed.py` | agent-worker | InvenTree REST calls; the demo company loaded into InvenTree (`python -m talkims.inventree_seed`) |
 | `deploy/inventree/` | — | InvenTree with its MCP plugin, one container (UI and API on port 8090) |
 | `backend/migrations/` | — | Alembic migrations (PostgreSQL) |
 | `apps/web/src/auth/` | web | Employee picker, PIN keypad, signed-in bar |
@@ -108,7 +108,7 @@ Pick your name, enter a 6-digit PIN on the keypad. Voice sessions still run as g
 cd backend && uv run python -m talkims.identity.seed
 ```
 
-This creates this worktree's own database (`TALKIMS_DATABASE_NAME`, default named after the checkout, on local PostgreSQL), migrates it, and seeds the fictional **Acme Infra Pvt Ltd**. Demo PINs: Priya Nair (admin) `481537`, Ravi Kumar `602948`, Meera Iyer `735160`, Sanjay Patel `518273`. Kavita Rao is inactive.
+This creates this worktree's own database (`TALKIMS_DATABASE_NAME`, default named after the checkout, on local PostgreSQL), migrates it, and seeds the demo organisation, **Rachit Packaging**, a printed-carton maker in Bhopal (sites: Govindpura Plant and Bhopal Office). If InvenTree is running, it loads the company's inventory there too. Demo PINs: Priya Nair (admin) `481537`, Ravi Kumar `602948`, Meera Iyer `735160`, Sanjay Patel `518273`. Kavita Rao is inactive.
 
 - **API** (`/api/identity`): `GET /employees`, `POST /login`, `POST /refresh`, `GET /me`, `POST /logout`, `POST /employees/{id}/pin` (needs `identity.pin.reset`).
 - **Security basics:** PINs hashed with Argon2id; 5 wrong PINs lock the employee for 15 minutes; tokens stored only as SHA-256 hashes; access token 15 min, session 12 h; signing in on a device signs out the previous employee there. Permissions per role live in `identity/service.py` and are checked in backend code.
@@ -125,22 +125,22 @@ The **Voices** tab enrols voice samples per employee (record, play back, delete,
 
 ## Inventory: stock and material requests (InvenTree over MCP)
 
-The inventory lives in [InvenTree](https://inventree.org), the open-source inventory system. Ask about stock or materials and the primary agent hands the call to the inventory specialist (`backend/src/talkims/agents/inventory.py`). It reads stock and orders through InvenTree's official MCP plugin, exposing 2 of its 56 tools (`list_stock_items`, `list_purchase_orders`), each trimmed to the fields a spoken answer needs. It raises material requests with one tool of its own, since the plugin is read-only: a purchase order through InvenTree's REST API.
+The inventory lives in [InvenTree](https://inventree.org), the open-source inventory system. Ask about stock, materials or products and the primary agent hands the call to the inventory specialist (`backend/src/talkims/agents/inventory.py`). It reads through InvenTree's official MCP plugin, exposing 4 of its 56 tools (`list_parts`, `list_locations`, `list_stock_items`, `list_purchase_orders`), each trimmed to the fields a spoken answer needs. It raises material requests with one tool of its own, since the plugin is read-only: a purchase order to the item's supplier through InvenTree's REST API.
 
-Start InvenTree (once; shared by every worktree) and seed it:
+Start InvenTree (once; shared by every worktree) and load the demo company:
 
 ```bash
 docker compose -f deploy/inventree/docker-compose.yml up -d --build
-uv run --directory backend python -m talkims.inventree
+uv run --directory backend python -m talkims.inventree_seed
 ```
 
-(`python -m talkims.identity.seed` seeds it too when it's running.) The UI is at http://localhost:8090 (`talkims` / `talkims-demo`): open **Purchasing → Purchase Orders** to see the requests the agent raised.
+(`python -m talkims.identity.seed` loads it too when InvenTree is running; so does the VM's seed job.) The UI is at http://localhost:8090 (`talkims` / `talkims-demo`): **Purchasing → Purchase Orders** shows the requests the agent raised.
 
-Try: "How much cement do we have at Pune site?" (420 bags), "Pune site pe kitna sariya hai?", "Which items are running low at Nashik?", then "I need 50 bags of cement for my site", confirm with "yes", and ask "What's the status of that request?". A recognised caller's own site is the default; otherwise the agent asks.
+Try: "How much magenta ink do we have?" (6 kg, below its 10 kg minimum), "Syahi kitni bachi hai?", "What's running low?", "Half kg cake box kitne ready hain?", then "Order 25 kg of magenta ink", confirm with "yes", and ask "What's the status of that request?".
 
-- Demo data (`SEED` in `inventree.py`): 7 materials (InvenTree parts, with Hindi words such as *sariya* and *reti* as keywords) with stock at Pune Site, Chakan Warehouse and Nashik Site, and one supplier. Each material has one minimum, shared by all sites: InvenTree has no per-site minimum.
-- A request is a purchase order (PO-0001, …) with status Pending, delivered to the site. Its description names the item, quantity, site and the recognised caller (context only, not verified). The agent uses one InvenTree service account; employees aren't InvenTree users.
-- Tests: `tests/test_inventory.py` (the MCP tools on the seeded stock, plus a real-LLM conversation that raises a real purchase order and deletes it). Skipped when InvenTree isn't running. Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/inventory.yaml`.
+- Demo data (`inventree_seed.py`, built from the company's real customer POs and SKU/BOM sheets, with errors corrected): 27 raw materials (FBB board, kraft and duplex reels, inks, chemicals) with their suppliers and prices, 15 finished cartons with bills of materials, stock in four stores (Paper Godown, Ink & Chemical Store, Finished Goods Store, Dispatch Bay), the customers' POs as sales orders, build orders and restock purchase orders. The docstring lists what was corrected or invented.
+- A request is a purchase order (PO-0005, …) with status Pending, to the item's preferred supplier at its price, delivered to the item's store. Its description names the item, quantity, store and the recognised caller (context only, not verified). The agent uses one InvenTree service account; employees aren't InvenTree users.
+- Tests: `tests/test_inventory.py` (the MCP tools on the demo stock, plus a real-LLM conversation that raises a real purchase order and deletes it). Skipped when InvenTree isn't running. Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/inventory.yaml`.
 
 ## HR: leave balance and leave requests
 

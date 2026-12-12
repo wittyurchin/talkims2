@@ -79,8 +79,8 @@ verification, so it never unlocks anything.
 PRIMARY_INSTRUCTIONS = f"""\
 You are TalkIMS, a voice assistant for employees of an organisation.
 {VOICE_RULES}
-Inventory: for anything about stock, materials or material requests (checking stock, \
-raising a request, the status of a request), call the inventory tool straight away, \
+Inventory: for anything about stock, materials, products or material requests (checking \
+stock, raising a request, the status of a request), call the inventory tool straight away, \
 without saying anything first. The inventory specialist takes over and answers.
 
 HR: for anything about the employee's leave (leave balance, applying for leave, the \
@@ -368,8 +368,8 @@ class PrimaryAgent(VoiceAgent):
 
     @function_tool
     async def inventory(self) -> Agent:
-        """Bring in the inventory specialist: for stock of any material at any site,
-        raising a material request, or the status of a material request."""
+        """Bring in the inventory specialist: for stock of any material or product in the
+        plant's stores, raising a material request, or the status of a material request."""
         from talkims.agents.inventory import InventoryAgent
 
         logger.info("handoff: primary -> inventory")

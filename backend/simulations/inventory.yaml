@@ -3,43 +3,44 @@
 #
 #   lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/inventory.yaml
 #
-# Seeded data (talkims.inventree.SEED): Pune Site has 420 bags of cement.
+# Demo data (talkims.inventree_seed): 6 kg of magenta ink (minimum 10 kg); 1,200 half kg
+# cake boxes in the Finished Goods Store.
 id: SCNG_talkims_inventory
 name: TalkIMS inventory
 scenarios:
-  - id: SCN_check_cement_stock
-    label: Check cement stock at Pune site (English)
+  - id: SCN_check_ink_stock
+    label: Check magenta ink stock (English)
     tags: {case: check_stock, language: en}
     instructions: >
-      You are a site engineer calling your company's voice assistant. Speak English. Ask:
-      "How much cement do we have at Pune site?" Listen to the answer, say thanks and end
-      the call.
+      You are a production supervisor at a carton printing plant, calling your company's
+      voice assistant. Speak English. Ask: "How much magenta ink do we have?" Listen to the
+      answer, say thanks and end the call.
     agent_expectations: >
-      The agent says Pune Site has 420 bags of cement. It does not invent other numbers.
+      The agent says there are 6 kg of magenta ink and that it is running low (below its
+      minimum). It does not invent other numbers.
 
   - id: SCN_material_request
     label: Raise a material request, confirm it, then ask its status
     tags: {case: material_request, language: en}
     instructions: >
-      You are a site supervisor at Pune Site calling your company's voice assistant. Speak
-      English. Say: "I need 50 bags of cement for Pune site." If the agent asks you to
-      confirm a summary of 50 bags of cement for Pune Site, say "Yes, go ahead." When it
-      gives you a request reference, ask: "What is the status of that request?" Then say
-      thanks and end the call.
+      You are a production supervisor at a carton printing plant, calling your company's
+      voice assistant. Speak English. Say: "Order 25 kg of magenta ink." If the agent asks
+      you to confirm a summary of 25 kg of magenta ink, say "Yes, go ahead." When it gives
+      you a reference, ask: "What is the status of that request?" Then say thanks and end
+      the call.
     agent_expectations: >
-      The agent summarises the request (50 bags of cement for Pune Site) and asks for
-      confirmation before creating it. After the caller confirms, it gives a reference
-      that starts with PO and says the request is pending. Asked for the status, it
-      says the request is Pending.
+      The agent summarises the request (25 kg of magenta ink) and asks for confirmation
+      before creating it. After the caller confirms, it gives a reference that starts with
+      PO, names the supplier (Paras Products) and says the request is pending. Asked for the
+      status, it says the request is Pending.
 
   - id: SCN_hinglish_stock
-    label: Check steel stock in Hinglish
+    label: Check finished cake boxes in Hinglish
     tags: {case: check_stock, language: hi-en}
     instructions: >
-      You are a site engineer calling your company's voice assistant. Speak Hinglish. Ask:
-      "Chakan warehouse mein steel kitna bacha hai?" Listen to the answer, say "theek hai,
-      dhanyavaad" and end the call.
+      You are a dispatch supervisor at a carton printing plant, calling your company's voice
+      assistant. Speak Hinglish. Ask: "Half kg cake box kitne ready pade hain?" Listen to the
+      answer, say "theek hai, dhanyavaad" and end the call.
     agent_expectations: >
-      The agent reports steel stock at Chakan Warehouse: 64 tonnes of 12 mm TMT bar and
-      41 tonnes of 16 mm TMT bar (it may give both or ask which size). It replies in Hindi
-      or Hinglish.
+      The agent says there are 1,200 half kg cake boxes (in the Finished Goods Store). It
+      replies in Hindi or Hinglish.

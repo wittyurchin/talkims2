@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Load a printed-carton maker, Rachit Packaging (Govindpura, Bhopal), into InvenTree.
+"""The demo company in InvenTree: Rachit Packaging, a printed-carton maker in Bhopal.
 
-    python3 deploy/inventree/seed_packaging.py [--url http://localhost:8090]
-                                               [--user talkims] [--password talkims-demo]
+    uv run python -m talkims.inventree_seed [--url http://localhost:8090]
+                                            [--user talkims] [--password talkims-demo]
 
-Python standard library only, so it runs anywhere (a laptop, the VM, a container).
+`python -m talkims.identity.seed` runs it too (so does the VM's seed job). Python standard
+library only: `python3 backend/src/talkims/inventree_seed.py` works anywhere as well.
 Safe to re-run: every record is looked up (by name, reference or SKU) before it is created,
-so a second run adds nothing and a half-finished run is completed.
+so a half-finished run is completed; once the last purchase order exists, a run stops at once.
 
 What it creates: board, reel, ink and chemical SKUs with their suppliers and prices; stock
 in the plant's godowns; the finished cartons with bills of materials; the customers' real
@@ -45,15 +46,14 @@ from datetime import date, timedelta
 COMPANY = "Rachit Packaging"
 PENDING = 10  # InvenTree's status code of an order not yet issued
 
-# --- the plant ---------------------------------------------------------------------------
+# --- the plant: 14-D Sector G, Industrial Area Govindpura, Bhopal ------------------------
 
-PLANT = "Govindpura Plant"
-# name: description
+# The plant's stores (InvenTree stock locations), name: description
 LOCATIONS = {
-    "Paper Godown": "Board sheets and paper reels",
-    "Ink & Chemical Store": "Inks, press-room chemicals, adhesives, starch",
-    "Finished Goods Store": "Printed and pasted cartons ready to dispatch",
-    "Dispatch Bay": "Packed orders waiting for the transporter",
+    "Paper Godown": "Board sheets and paper reels, Govindpura Plant",
+    "Ink & Chemical Store": "Inks, press-room chemicals, adhesives, starch, Govindpura Plant",
+    "Finished Goods Store": "Printed and pasted cartons ready to dispatch, Govindpura Plant",
+    "Dispatch Bay": "Packed orders waiting for the transporter, Govindpura Plant",
 }
 
 # name: (parent, description, keywords every part in it gets)
@@ -286,7 +286,8 @@ class InvenTree:
             with urllib.request.urlopen(req, timeout=30) as r:
                 raw = r.read()
         except urllib.error.HTTPError as e:
-            raise SystemExit(f"{method} /api/{path} -> {e.code}: {e.read().decode()[:400]}")
+            detail = e.read().decode()[:400]
+            raise SystemExit(f"{method} /api/{path} -> {e.code}: {detail}") from None
         return json.loads(raw) if raw else None
 
     def find(self, path: str, match: dict, **params) -> dict | None:
@@ -312,6 +313,11 @@ class InvenTree:
 
 
 def load(api: InvenTree) -> None:
+    # Purchase orders are made last: if the last one is there, so is everything else.
+    last = PURCHASE_ORDERS[-1][1]
+    if api.find("order/po/", {"description": last}, search=last):
+        print(f"{COMPANY} is already loaded into {api.url}.")
+        return
     today = date.today()
     made: dict[str, int] = {}
 
@@ -327,17 +333,10 @@ def load(api: InvenTree) -> None:
     # Board is counted in sheets, which InvenTree's unit registry doesn't know.
     api.ensure("units/", {"name": "sheet"}, {"definition": "1", "symbol": "sht"})
 
-    plant, new = api.ensure(
-        "stock/location/", {"name": PLANT},
-        {"description": f"{COMPANY}, 14-D Sector G, Industrial Area Govindpura, Bhopal",
-         "structural": True},
-        search=PLANT,
-    )  # fmt: skip
-    count("locations", new)
     where = {}
     for name, description in LOCATIONS.items():
         where[name], new = api.ensure(
-            "stock/location/", {"name": name, "parent": plant["pk"]},
+            "stock/location/", {"name": name, "parent": None},
             {"description": description}, search=name,
         )  # fmt: skip
         count("locations", new)
@@ -374,7 +373,8 @@ def load(api: InvenTree) -> None:
             "part/", {"IPN": sku},
             {"name": name, "category": categories[cat]["pk"], "units": unit,
              "description": description, "keywords": f"{words} {extra_words[cat]}".strip(),
-             "minimum_stock": minimum, "purchaseable": True, "component": True},
+             "minimum_stock": minimum, "purchaseable": True, "component": True,
+             "default_location": where[loc]["pk"]},
             search=sku,
         )  # fmt: skip
         count("raw materials", new)
@@ -400,13 +400,15 @@ def load(api: InvenTree) -> None:
         )  # fmt: skip
         count("stock items", new)
 
+    goods_store = where["Finished Goods Store"]["pk"]
     for sku, name, cat, description, words, price, minimum, stock, bom in FINISHED:
         parts[sku], new = api.ensure(
             "part/", {"IPN": sku},
             {"name": name, "category": categories[cat]["pk"], "units": "pcs",
              "description": description, "keywords": f"{words} {extra_words[cat]}".strip(),
              "minimum_stock": minimum, "assembly": True, "salable": True,
-             "component": False, "purchaseable": False},
+             "component": False, "purchaseable": False,
+             "default_location": goods_store},
             search=sku,
         )  # fmt: skip
         count("finished goods", new)
@@ -423,7 +425,7 @@ def load(api: InvenTree) -> None:
             count("BOM lines", new)
         if stock:
             _, new = api.ensure(
-                "stock/", {"part": parts[sku]["pk"], "location": where["Finished Goods Store"]["pk"]},
+                "stock/", {"part": parts[sku]["pk"], "location": goods_store},
                 {"quantity": stock}, part=parts[sku]["pk"],
             )  # fmt: skip
             count("stock items", new)
