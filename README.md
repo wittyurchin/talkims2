@@ -108,7 +108,7 @@ Pick your name, enter a 6-digit PIN on the keypad. Voice sessions still run as g
 cd backend && uv run python -m talkims.identity.seed
 ```
 
-This creates this worktree's own database (`TALKIMS_DATABASE_NAME`, default named after the checkout, on local PostgreSQL), migrates it, and seeds the demo organisation, **Rachit Packaging**, a printed-carton maker in Bhopal (sites: Govindpura Plant and Bhopal Office). If InvenTree is running, it loads the company's inventory there too. Demo PINs: Priya Nair (admin) `481537`, Ravi Kumar `602948`, Meera Iyer `735160`, Sanjay Patel `518273`. Kavita Rao is inactive.
+This creates this worktree's own database (`TALKIMS_DATABASE_NAME`, default named after the checkout, on local PostgreSQL), migrates it, and seeds the demo organisation, **Rachit Packaging**, a printed-carton maker in Bhopal (sites: Govindpura Plant and Bhopal Office). If InvenTree is running, it loads the company's inventory there too. Demo PINs: Priya Nair (admin) `481537`, Ravi Kumar `602948`, Meera Iyer `735160`, Sanjay Patel `518273`. Kavita Rao is inactive. The seed fills only an empty database: one seeded before Rachit Packaging (Acme Infra) keeps its old data, so drop it (`dropdb <name>`) and run the seed again.
 
 - **API** (`/api/identity`): `GET /employees`, `POST /login`, `POST /refresh`, `GET /me`, `POST /logout`, `POST /employees/{id}/pin` (needs `identity.pin.reset`).
 - **Security basics:** PINs hashed with Argon2id; 5 wrong PINs lock the employee for 15 minutes; tokens stored only as SHA-256 hashes; access token 15 min, session 12 h; signing in on a device signs out the previous employee there. Permissions per role live in `identity/service.py` and are checked in backend code.
