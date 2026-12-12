@@ -23,10 +23,12 @@ from livekit.agents import (
     cli,
     room_io,
 )
+from livekit.agents.metrics import LLMMetrics
 from livekit.agents.voice.events import (
     AgentStateChangedEvent,
     CloseEvent,
     ErrorEvent,
+    MetricsCollectedEvent,
     UserInputTranscribedEvent,
 )
 from livekit.plugins import noise_cancellation, silero
@@ -103,6 +105,19 @@ async def entrypoint(ctx: JobContext) -> None:
     def _on_state(ev: AgentStateChangedEvent) -> None:
         # INFO so barge-in latency can be read from the log (speaking -> listening).
         logger.info("agent state %s -> %s", ev.old_state, ev.new_state)
+
+    @session.on("metrics_collected")
+    def _on_metrics(ev: MetricsCollectedEvent) -> None:
+        # Every LLM request, including ones that only call a tool (the latency panel shows
+        # just the request that wrote the reply), so a slow model turn shows in the log.
+        m = ev.metrics
+        if isinstance(m, LLMMetrics):
+            logger.info(
+                "llm request: first token %.2f s, done %.2f s, %d tokens",
+                m.ttft,
+                m.duration,
+                m.completion_tokens,
+            )
 
     @session.on("error")
     def _on_error(ev: ErrorEvent) -> None:
