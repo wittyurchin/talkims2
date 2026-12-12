@@ -24,6 +24,8 @@ COPY alembic.ini ./
 COPY migrations ./migrations
 # Speaker-recognition model (WeSpeaker ResNet34, 26 MB) for talkims.voiceid.
 ADD --chmod=644 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/wespeaker_en_voxceleb_resnet34.onnx models/speaker.onnx
+# ADD --chmod also applies to the new models/ folder; the non-root user must be able to enter it.
+RUN chmod 755 models
 
 # Pre-download plugin model files (Silero VAD) so jobs start without network fetches.
 RUN python -m livekit.agents download-files
