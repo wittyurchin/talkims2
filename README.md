@@ -19,12 +19,14 @@ What P1 does **not** include: sign-in, voice identification, specialists, busine
 | Path | Process | Purpose |
 |---|---|---|
 | `backend/src/talkims/main.py` | api | FastAPI app: middleware, and every router from `routes/` |
-| `backend/src/talkims/routes/` | api | HTTP endpoints, one file per feature (health, voice session, identity, voices, conversations, hr) |
+| `backend/src/talkims/routes/` | api | HTTP endpoints, one file per feature (health, voice session, identity, voices, conversations) |
 | `backend/src/talkims/models/` | api | Database tables, one file per feature |
 | `backend/src/talkims/agent_worker.py` | agent-worker | LiveKit Agents worker: explicit dispatch, one `AgentSession` per room |
 | `backend/src/talkims/agents/` | agent-worker | Primary agent, inventory and HR specialists, provider factory (STT/TTS/LLM from config) |
 | `backend/src/talkims/identity/` | api | PIN login and sessions (`service.py`), room tokens, seed data ([Identity](#identity-employee-sign-in)) |
-| `backend/src/talkims/voiceid.py`, `hr.py` | api | Voice matching; leave types, demo leave data |
+| `backend/src/talkims/voiceid.py` | api | Voice matching |
+| `backend/src/talkims/horilla.py` | agent-worker | Signing in to Horilla HR as an employee; horilla-mcp called as them |
+| `deploy/horilla/` | — | Horilla HR, horilla-mcp and the demo HR data (`seed.py`); UI on port 8092 |
 | `backend/src/talkims/inventree.py`, `inventree_seed.py` | agent-worker | InvenTree REST calls; the demo company loaded into InvenTree (`python -m talkims.inventree_seed`) |
 | `deploy/inventree/` | — | InvenTree with its MCP plugin, one container (UI and API on port 8090) |
 | `backend/migrations/` | — | Alembic migrations (PostgreSQL) |
@@ -48,6 +50,7 @@ cp .env.example .env
 
 ```bash
 docker compose -f deploy/inventree/docker-compose.yml up -d --build
+docker compose -f deploy/horilla/docker-compose.yml up -d
 docker compose -f deploy/docker-compose.yml --env-file .env up --build
 ```
 
@@ -67,8 +70,9 @@ deploy/deploy.sh
   - writes the server's env;
   - runs `docker compose -f deploy/compose.server.yml up -d --build`.
 - **The app is served at `https://<ip>.sslip.io`.** Caddy gets a Let's Encrypt certificate for that name, so no domain is needed. Phones need HTTPS for the microphone.
+- **Horilla HR runs on the VM too, at `https://hr.<ip>.sslip.io`.** Sign in as `acm-001` (Priya) with `HORILLA_PASSWORD` from `.env.deploy`.
 - **InvenTree runs on the VM too, at `https://inventree.<ip>.sslip.io`.** Sign in as `talkims` with `INVENTREE_PASSWORD` from `.env.deploy`; the seed job fills it on first start.
-- **Access code, database password and InvenTree password:** generated into `.env.deploy` (gitignored) on the first run. Share the access code with demo users.
+- **Access code, database password, InvenTree and Horilla passwords, MCP token:** generated into `.env.deploy` (gitignored) on the first run. Share the access code with demo users.
 - **Agent name:** the server worker uses its own, `talkims-agent-talkims`, so local dev workers never take its calls.
 - **Overrides:** `PROJECT`, `ZONE`, `VM` and `MACHINE`. For example, `MACHINE=e2-medium` gives 4 GB at about half the cost, but its shared CPU can make voice stutter.
 
@@ -142,13 +146,26 @@ Try: "How much magenta ink do we have?" (6 kg, below its 10 kg minimum), "Syahi 
 - A request is a purchase order (PO-0005, …) with status Pending, to the item's preferred supplier at its price, delivered to the item's store. Its description names the item, quantity, store and the recognised caller (context only, not verified). The agent uses one InvenTree service account; employees aren't InvenTree users.
 - Tests: `tests/test_inventory.py` (the MCP tools on the demo stock, plus a real-LLM conversation that raises a real purchase order and deletes it). Skipped when InvenTree isn't running. Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/inventory.yaml`.
 
-## HR: leave balance and leave requests
+## HR: leave balance and leave requests (Horilla HR over MCP)
 
-Ask about leave and the primary agent hands the call to the HR specialist (`backend/src/talkims/agents/hr.py`), which uses the api's `/api/hr/leave/*` endpoints (`backend/src/talkims/routes/hr.py`). Try: "How many leaves do I have left?", then "I need leave from Monday to Wednesday" (it asks the type and reason, reads the request back and waits for "yes"), then "What's the status of my last leave request?". The employee is whoever the voice was recognised as; without a match the agent asks their name. Familiarity, not verification.
+Leave lives in [Horilla HR](https://github.com/horilla-opensource/horilla), an open-source HRMS. Ask about leave and the primary agent hands the call to the HR specialist (`backend/src/talkims/agents/hr.py`). It reads through [horilla-mcp](https://github.com/ByTusharGarg/horilla-mcp) (`get_my_leave_balance`, `list_my_leave_requests`, `list_holidays`), each call made **as the employee speaking**. The worker signs in to Horilla as them (their employee code, e.g. `acm-002`, and the demo password) and sends that token with every tool call (horilla-mcp's delegated mode). So everyone, in calls at the same time, hears their own leave.
 
-- Demo data: every active employee gets casual, sick and earned leave balances and a few past requests (Approved, Rejected, Submitted) from `PROFILES` in `hr.py`. Re-run the seed command after adding people in the Voices tab to give them leave data too.
-- Requests are saved in `leave_requests` with a reference (LR-2001, …), working days (Monday to Friday), status `Submitted`, and the call's room. No approval step. A request longer than the days left is refused.
-- Tests: `tests/test_hr.py` (api, plus a real-LLM conversation: balance, apply, confirm, status, then an inventory question in the same call). Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/hr.yaml`.
+Start Horilla (once; shared by every worktree). The first boot migrates for about 4 minutes, then `horilla-seed` adds the company, the demo employees (reporting to Priya), leave types, weekends, holidays, balances and past requests:
+
+```bash
+docker compose -f deploy/horilla/docker-compose.yml up -d
+```
+
+The UI is at http://localhost:8092. Sign in as `acm-001` / `talkims-demo` (Priya, HR admin) to approve requests under **Leave → Requests**. Each employee signs in with their own code.
+
+- **Who:** the recognised voice is enough to read. Without a match, the agent asks for the employee's name and PIN.
+- **Writes need the PIN:** after the employee confirms the summary, the agent asks for their 6-digit PIN (the same as the sign-in PIN). `confirm_pin` checks it with the api (`/api/identity/login`, with its lockout). `apply_for_leave` refuses without it, in code, and only then calls horilla-mcp's `apply_leave`, which the LLM never sees.
+- **Approval:** a request waits for the manager. Approve it in Horilla, and "what's the status?" says approved.
+
+Try: "How many leaves do I have left?" (Ravi: 9 casual, 8 sick, 12 earned, with 5 earned days waiting for approval), then "I need casual leave next Monday and Tuesday for a family function", "yes", your PIN, and "What's the status of my last leave request?".
+
+- Demo data: `deploy/horilla/seed.py` covers the people in `identity/seed.py`. People added later in the Voices tab have no Horilla account, so HR can't answer for them.
+- Tests: `tests/test_hr.py` (horilla-mcp answering as two employees at once, plus a real-LLM conversation: balance, apply, wrong then right PIN, status, then an inventory question). It deletes the request it makes and is skipped when Horilla isn't running. Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/hr.yaml`.
 
 ## Barge-in testing
 

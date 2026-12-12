@@ -1,5 +1,6 @@
-# The whole app on one server: Postgres, InvenTree, api, agent worker, and Caddy (HTTPS +
-# web app, and the InvenTree UI at inventree.<SITE_HOST>).
+# The whole app on one server: Postgres, InvenTree, Horilla HR (+ horilla-mcp), api, agent
+# worker, and Caddy (HTTPS: web app, InvenTree UI at inventree.<SITE_HOST>, Horilla UI at
+# hr.<SITE_HOST>).
 # LiveKit, speech and LLM stay cloud services. Started by deploy/deploy.sh:
 #
 #   docker compose -f deploy/compose.server.yml --env-file .env up -d --build
@@ -39,6 +40,17 @@ services:
       INVENTREE_USE_X_FORWARDED_HOST: "True"
     # Its published port stays closed: the firewall only opens 80 and 443 (Caddy).
 
+  # Horilla HR: passwords, MCP token and hostname come from .env (deploy.sh); its ports
+  # stay closed like InvenTree's.
+  horilla-db:
+    extends: { file: horilla/docker-compose.yml, service: horilla-db }
+  horilla:
+    extends: { file: horilla/docker-compose.yml, service: horilla }
+  horilla-seed:
+    extends: { file: horilla/docker-compose.yml, service: horilla-seed }
+  horilla-mcp:
+    extends: { file: horilla/docker-compose.yml, service: horilla-mcp }
+
   migrate:
     build: ../backend
     <<: *api-env
@@ -69,6 +81,8 @@ services:
     environment:
       TALKIMS_API_URL: http://api:8000
       INVENTREE_URL: http://inventree:8000
+      HORILLA_URL: http://horilla:8000
+      HORILLA_MCP_URL: http://horilla-mcp:9000/mcp
     command: ["python", "-m", "talkims.agent_worker", "start"]
     restart: unless-stopped
 
@@ -93,3 +107,6 @@ volumes:
   pgdata:
   caddy:
   inventree-data:
+  horilla-db:
+  horilla-media:
+  horilla-static:

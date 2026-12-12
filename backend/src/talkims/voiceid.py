@@ -93,6 +93,7 @@ def embed(pcm: bytes) -> tuple[np.ndarray, float]:
 
 class Score(BaseModel):
     employee_id: uuid.UUID
+    code: str  # e.g. ACM-002: also their login to Horilla HR (talkims.horilla)
     name: str
     role: str | None
     site: str | None
@@ -137,6 +138,7 @@ def rank(db: Session, vector: np.ndarray) -> list[Score]:
     scores = [
         Score(
             employee_id=e.id,
+            code=e.code,
             name=e.name,
             role=", ".join(r.name for r in e.roles) or None,
             site=e.site.name if e.site else None,
