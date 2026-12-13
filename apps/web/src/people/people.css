@@ -5,3 +5,4 @@
 .voices .chip.ok { color: #11632b; border-color: #b6e2c2; background: #f0faf3; }
 .voices .chip.missing { color: #a31515; border-color: #f2b8b8; background: #fff0f0; }
 .voices .chip.unknown { color: #6b7080; border-color: #d5d8de; background: #f5f6f8; }
+.voices .chip.pin { color: #1b1d21; border-color: #c9ccd3; background: #fff; font-variant-numeric: tabular-nums; font-weight: 600; }

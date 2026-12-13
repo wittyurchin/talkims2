@@ -12,6 +12,7 @@ interface Person {
   role: string | null
   site: string | null
   has_pin: boolean
+  pin: string | null // demo: always shown to admins
   accounts: Record<System, boolean | null> // null: that system can't be reached
   errors: Partial<Record<System, string>>
 }
@@ -96,8 +97,8 @@ export function PeopleTab({ canManage, onSignIn }: { canManage: boolean; onSignI
     const failed = SYSTEMS.filter(([s]) => p.accounts[s] !== true).map(([, label]) => label)
     setDone(
       failed.length
-        ? `${p.name} is ${p.code}, with their PIN. Not yet in ${failed.join(' and ')}: use “Create missing accounts” when it is back.`
-        : `${p.name} is ${p.code}: their PIN works in TalkIMS, and they can sign in to InvenTree and HR as ${p.code.toLowerCase()}.`,
+        ? `${p.name} is ${p.code}, PIN ${p.pin}. Not yet in ${failed.join(' and ')}: use “Create missing accounts” when it is back.`
+        : `${p.name} is ${p.code}, PIN ${p.pin}: it works in TalkIMS, and they can sign in to InvenTree and HR as ${p.code.toLowerCase()}.`,
     )
   }
 
@@ -162,6 +163,7 @@ export function PeopleTab({ canManage, onSignIn }: { canManage: boolean; onSignI
                 <span className={`chip ${p.has_pin ? 'ok' : 'missing'}`}>
                   TalkIMS{p.has_pin ? '' : ' · no PIN'}
                 </span>
+                {p.pin && <span className="chip pin">PIN {p.pin}</span>}
                 {SYSTEMS.map(([s, label]) => (
                   <span key={s} className={`chip ${p.accounts[s] === true ? 'ok' : p.accounts[s] === false ? 'missing' : 'unknown'}`}
                     title={p.accounts[s] === null ? `${label} can't be reached` : undefined}>
@@ -214,9 +216,9 @@ function PinFields({ onChange }: { onChange(pin: string | null): void }) {
   useEffect(() => onChange(pin.length === 6 && pin === again ? pin : null), [pin, again, onChange])
   return (
     <>
-      <input type="password" inputMode="numeric" autoComplete="new-password" placeholder="6-digit PIN"
+      <input type="text" inputMode="numeric" autoComplete="new-password" placeholder="6-digit PIN"
         value={pin} onChange={(e) => setPin(digits(e.target.value))} required />
-      <input type="password" inputMode="numeric" autoComplete="new-password" placeholder="PIN again"
+      <input type="text" inputMode="numeric" autoComplete="new-password" placeholder="PIN again"
         value={again} onChange={(e) => setAgain(digits(e.target.value))} required />
       {again.length === 6 && pin !== again && <p className="hint">The two PINs don't match.</p>}
     </>

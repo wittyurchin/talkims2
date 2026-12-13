@@ -56,6 +56,7 @@ def seed(db: Session) -> bool:
                 site_id=sites[site].id,
                 active=active,
                 pin_hash=hash_pin(pin),
+                pin=pin,
                 roles=[roles[role]],
             )
         )

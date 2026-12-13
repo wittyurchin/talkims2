@@ -144,6 +144,7 @@ class NewPerson(BaseModel):
 def _person(e: Employee, accounts: dict, errors: dict | None = None) -> dict:
     return {
         "id": e.id, "name": e.name, "code": e.code, "has_pin": e.pin_hash is not None,
+        "pin": e.pin,
         "role": ", ".join(r.name for r in e.roles) or None,
         "site": e.site.name if e.site else None,
         "accounts": {
@@ -190,6 +191,7 @@ def add(
         name=" ".join(body.name.split()),
         site_id=body.site_id,
         pin_hash=service.hash_pin(body.pin),
+        pin=body.pin,
         roles=[db.get(Role, body.role_id)] if body.role_id else [],
     )
     db.add(e)

@@ -43,7 +43,8 @@ class Employee(Base):
     name: Mapped[str] = mapped_column(String(200))
     site_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("sites.id"))
     active: Mapped[bool] = mapped_column(default=True)
-    pin_hash: Mapped[str | None] = mapped_column(String(255))  # Argon2id; never the PIN
+    pin_hash: Mapped[str | None] = mapped_column(String(255))  # Argon2id: what checks it
+    pin: Mapped[str | None] = mapped_column(String(16))  # demo: shown to admins (People tab)
     failed_attempts: Mapped[int] = mapped_column(default=0)
     locked_until: Mapped[datetime | None]
 
