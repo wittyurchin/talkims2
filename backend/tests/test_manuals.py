@@ -47,16 +47,55 @@ def test_a_reported_fix_becomes_a_searchable_document(store):
     assert "Fix: Cleaned the glue wheel." in text.decode() and "Imran Khan" in text.decode()
 
 
-def test_only_documents_can_be_uploaded(store, monkeypatch):
+@pytest.fixture
+def api(store, monkeypatch):
+    """The API with the manuals guard answered by a role: api.role = "admin" and so on."""
+    from talkims.identity import service
     from talkims.main import app
+    from talkims.routes import manuals as routes
 
     monkeypatch.setattr(manuals, "documents", lambda: [{"name": n} for n in store])
+    monkeypatch.setattr(manuals, "remove", lambda document_id: None)
+
+    def guard():
+        if api.role is None:
+            raise service.AuthError(401, "not_signed_in", "Sign in.")
+        if "manuals.manage" not in service.PERMISSIONS[api.role]:
+            raise service.AuthError(403, "forbidden", "No.")
+
+    app.dependency_overrides[routes._manager] = guard
     api = TestClient(app)
-    binary = {"Content-Type": "application/octet-stream"}
-    ok = api.post("/api/manuals?name=press-manual.pdf", content=b"%PDF", headers=binary)
+    api.role = "admin"
+    yield api
+    app.dependency_overrides.clear()
+
+
+BINARY = {"Content-Type": "application/octet-stream"}
+
+
+def test_only_documents_can_be_uploaded(api, monkeypatch):
+    ok = api.post("/api/manuals?name=press-manual.pdf", content=b"%PDF", headers=BINARY)
     assert ok.status_code == 200 and ok.json() == [{"name": "press-manual.pdf"}]
-    assert api.post("/api/manuals?name=virus.exe", content=b"x", headers=binary).status_code == 400
-    assert api.post("/api/manuals?name=empty.pdf", content=b"", headers=binary).status_code in (
-        400,
-        422,
-    )  # noqa: E501
+    assert api.post("/api/manuals?name=virus.exe", content=b"x", headers=BINARY).status_code == 400
+    assert api.post("/api/manuals?name=empty.pdf", content=b"", headers=BINARY).status_code == 400
+    monkeypatch.setattr(manuals, "MAX_BYTES", 8)
+    big = api.post("/api/manuals?name=big.pdf", content=b"123456789", headers=BINARY)
+    assert big.status_code == 413 and "big.pdf" not in api.get("/api/manuals").text
+
+
+def test_only_people_who_manage_manuals_reach_them(api):
+    for role, status in [(None, 401), ("site_engineer", 403), ("site_supervisor", 200)]:
+        api.role = role
+        assert api.get("/api/manuals").status_code == status
+        up = api.post("/api/manuals?name=a.pdf", content=b"%PDF", headers=BINARY)
+        assert up.status_code == status
+        assert api.delete("/api/manuals/abc").status_code == (204 if status == 200 else status)
+
+
+def test_a_failed_or_stuck_index_is_an_error_not_a_success(api, monkeypatch):
+    def stuck(name, data, mime):
+        raise manuals.IndexingError("still indexing")
+
+    monkeypatch.setattr(manuals, "_upload", stuck)
+    r = api.post("/api/manuals?name=slow.pdf", content=b"%PDF", headers=BINARY)
+    assert r.status_code == 502 and "still indexing" in r.json()["detail"]

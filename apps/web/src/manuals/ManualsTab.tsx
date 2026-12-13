@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { accessToken } from '../auth/identityApi'
 import '../voices/voices.css'
 
 // Manuals tab: the documents the maintenance colleague (Vikram) answers from. Each upload
@@ -12,14 +13,19 @@ interface Doc {
 }
 
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  const token = await accessToken()
+  if (!token) throw new Error('Sign in as an administrator or production supervisor to manage manuals.')
   let r: Response
   try {
-    r = await fetch(`/api/manuals${path}`, init)
+    r = await fetch(`/api/manuals${path}`, {
+      ...init,
+      headers: { ...init?.headers, Authorization: `Bearer ${token}` },
+    })
   } catch {
     throw new Error("Can't reach the TalkIMS server. Is it running?")
   }
   const body = r.status === 204 ? undefined : await r.json().catch(() => ({}))
-  if (!r.ok) throw new Error(body?.detail ?? `Request failed (${r.status})`)
+  if (!r.ok) throw new Error(body?.detail?.message ?? body?.detail ?? `Request failed (${r.status})`)
   return body as T
 }
 

@@ -37,8 +37,9 @@ tell them to call the maintenance in-charge.
 
 A machine problem:
 1. You need the machine and what is happening (the symptom, and any reading they give, \
-such as amps, temperature or pressure). If the machine or the symptom is missing, ask \
-for it, one question at a time, before you answer.
+such as amps, temperature or pressure). If the symptom is missing, or you cannot tell \
+the machine or process from what they said, ask for it, one question at a time. If they \
+named the process or the defect (pasting, crease, lamination, UV ink), that is enough: answer.
 2. Safety first: if the documents require a safety step for this (stopping, lockout, not \
 restarting, calling maintenance), say that before anything else.
 3. Then the most likely cause and the first thing to check or try, with its setting. One \
@@ -80,5 +81,11 @@ class MaintenanceAgent(VoiceAgent):
         task = asyncio.create_task(asyncio.to_thread(manuals.add, name, text.encode()))
         self.call.saving.add(task)
         task.add_done_callback(self.call.saving.discard)
-        logger.info("fix recorded for %s: %s", machine, name)
+        task.add_done_callback(
+            lambda t: (
+                logger.error("fix %s was not saved: %s", name, t.exception())
+                if not t.cancelled() and t.exception()
+                else logger.info("fix recorded for %s: %s", machine, name)
+            )
+        )
         return "Recorded."

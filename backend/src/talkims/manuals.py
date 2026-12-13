@@ -21,6 +21,7 @@ from google import genai
 from talkims.platform.config import get_manuals_settings as _settings
 
 MAX_BYTES = 20 * 1024 * 1024
+INDEX_TIMEOUT = 120  # seconds
 TYPES = {
     ".pdf": "application/pdf",
     ".txt": "text/plain",
@@ -68,19 +69,24 @@ def add(name: str, data: bytes) -> None:
     _upload(name, data, mime)
 
 
+class IndexingError(RuntimeError):
+    """Google accepted the upload but did not finish indexing it."""
+
+
 def _upload(name: str, data: bytes, mime: str) -> None:
     op = _client().file_search_stores.upload_to_file_search_store(
         file_search_store_name=store(),
         file=io.BytesIO(data),
         config={"display_name": name, "mime_type": mime},
     )
-    for _ in range(60):
-        if op.done:
-            break
+    deadline = time.monotonic() + INDEX_TIMEOUT
+    while not op.done:
+        if time.monotonic() > deadline:
+            raise IndexingError(f"Google is still indexing {name}; check the list in a minute.")
         time.sleep(2)
         op = _client().operations.get(op)
     if op.error:
-        raise ValueError(f"Google could not index the file: {op.error}")
+        raise IndexingError(f"Google could not index {name}: {op.error}")
 
 
 def remove(document_id: str) -> None:

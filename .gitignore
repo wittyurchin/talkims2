@@ -21,3 +21,6 @@ dist/
 
 # Per-worktree runtime files (e.g. the API port the web proxy should use)
 .run/
+
+# Third-party manuals downloaded for the demo: uploaded to the store, not ours to commit
+backend/manuals/public/

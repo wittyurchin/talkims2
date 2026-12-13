@@ -185,7 +185,7 @@ Try: "How many leaves do I have left?" (Ravi: 9 casual, 8 sick, 12 earned, with 
 
 - The documents (manuals, troubleshooting guides, breakdown logs) live in a [Gemini File Search](https://ai.google.dev/gemini-api/docs/file-search) store, `TALKIMS_MANUALS_STORE` (default `talkims-manuals`, created on first use, under `GOOGLE_API_KEY`). Google chunks, embeds and indexes each upload; there is no vector database or retrieval code here (`backend/src/talkims/manuals.py`).
 - The store is a built-in tool of Vikram's Gemini request (`agents/maintenance.py`), so the search happens inside the request that writes the reply. It needs `TALKIMS_LLM_PROVIDER=google`.
-- **Manuals tab**: upload (PDF, Word, text, Markdown; up to 20 MB), list and delete documents (`/api/manuals`).
+- **Manuals tab**: upload (PDF, Word, text, Markdown; up to 20 MB), list and delete documents (`/api/manuals`). Sign in first as an administrator or production supervisor (the `manuals.manage` permission): Priya Nair or Ravi Kumar in the demo.
 - When someone says a problem is fixed, Vikram records the cause and fix as a new document (`record_fix`), so the next person with that problem hears it. It is searchable a few seconds later.
 - Demo documents for the carton plant: `cd backend && uv run python -m talkims.manuals manuals/*.md` (once per store).
 - Try: "Punching machine achanak ruk gayi, zor se awaaz aayi, motor 17 amp le raha hai", "Pasting 1 pe carton glue flap se khul rahe hain", "Lamination pe film ke neeche bubbles aa rahe hain", "Press 1 pe double sheet aa rahi hai", then "theek ho gaya, glue wheel saaf kiya".
