@@ -19,6 +19,8 @@ from talkims.routes import (
     conversations,
     health,
     identity,
+    people,
+    setup,
     voice_session,
     voices,
 )
@@ -59,6 +61,8 @@ def create_app() -> FastAPI:
         voice_session,
         agent_voices,
         identity,
+        people,
+        setup,
         voices,
         conversations,
     ):

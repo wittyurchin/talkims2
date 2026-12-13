@@ -16,7 +16,14 @@ from talkims.platform.database import utcnow
 
 # Permissions per role key. Checked here in backend code, never by the LLM.
 PERMISSIONS: dict[str, set[str]] = {
-    "admin": {"identity.pin.reset", "inventory.access", "hr.access", "accounts.access"},
+    "admin": {
+        "identity.pin.reset",
+        "people.manage",
+        "setup.manage",
+        "inventory.access",
+        "hr.access",
+        "accounts.access",
+    },
     "site_supervisor": {"inventory.access", "hr.access"},
     "site_engineer": {"inventory.access", "hr.access"},
     "accounts_executive": {"accounts.access", "hr.access"},

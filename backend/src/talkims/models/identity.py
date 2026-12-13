@@ -4,6 +4,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import ForeignKey, String, UniqueConstraint
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from talkims.platform.database import Base, utcnow
@@ -13,6 +14,8 @@ class Organisation(Base):
     __tablename__ = "organisations"
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     name: Mapped[str] = mapped_column(String(200))
+    # The AI colleagues' names set on the Setup page: {capability: name}.
+    colleague_names: Mapped[dict[str, str]] = mapped_column(JSONB, default=dict)
 
 
 class Site(Base):

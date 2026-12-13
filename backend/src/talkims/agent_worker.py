@@ -14,6 +14,7 @@ import json
 import logging
 import os
 
+import aiohttp
 from livekit import rtc
 from livekit.agents import (
     NOT_GIVEN,
@@ -34,7 +35,7 @@ from livekit.agents.voice.events import (
 )
 from livekit.plugins import noise_cancellation, silero
 
-from talkims import agent_voices
+from talkims import agent_voices, colleagues
 from talkims.agents.bargein import BargeInProbe, aec_warmup, interruption_options, stop_speech
 from talkims.agents.ending import SILENCE_SECONDS, SilenceWatch
 from talkims.agents.primary import Call, PrimaryAgent
@@ -48,6 +49,19 @@ RPC_INTERRUPT = "talkims.interrupt"
 RPC_AGENT_VOICES = "talkims.agent_voices"
 
 settings = get_worker_settings()
+
+
+async def read_colleague_names() -> None:
+    """The colleagues' names as set on the Setup page, for this call. If the api doesn't
+    answer, the call goes ahead with the names this process already has."""
+    url = f"{settings.talkims_api_url}/api/setup"
+    try:
+        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=3)) as http:
+            async with http.get(url) as r:
+                team = (await r.json())["colleagues"]
+        colleagues.use({c: v["name"] for c, v in team.items()})
+    except (aiohttp.ClientError, TimeoutError, ValueError, KeyError, TypeError) as e:
+        logger.warning("colleague names unavailable (%s): keeping %s", e, colleagues._names)
 
 
 def prewarm(proc: JobProcess) -> None:
@@ -79,6 +93,7 @@ async def entrypoint(ctx: JobContext) -> None:
         return
 
     job_meta = json.loads(ctx.job.metadata or "{}")  # JSON, checked by accepted_session_kind
+    await read_colleague_names()  # before any agent introduces itself
     ctx.log_context_fields = {"room": ctx.room.name, "session_kind": session_kind}
     logger.info("job accepted room=%s providers: %s", ctx.room.name, describe(settings))
 

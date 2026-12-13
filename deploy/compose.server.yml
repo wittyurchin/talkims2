@@ -1,4 +1,4 @@
-# The whole app on one server: Postgres, InvenTree, Horilla HR (+ horilla-mcp), api, agent
+# The whole app on one server: Postgres, InvenTree, Horilla HR (+ horilla-mcp, horilla-accounts), api, agent
 # worker, and Caddy (HTTPS: web app, InvenTree UI at inventree.<SITE_HOST>, Horilla UI at
 # hr.<SITE_HOST>).
 # LiveKit, speech and LLM stay cloud services. Started by deploy/deploy.sh:
@@ -14,6 +14,9 @@ x-api-env: &api-env
     PGPASSWORD: ${POSTGRES_PASSWORD:?set by deploy.sh}
     TALKIMS_DATABASE_NAME: talkims
     INVENTREE_URL: http://inventree:8000
+    HORILLA_ACCOUNTS_URL: http://horilla-accounts:9000
+    INVENTREE_SITE_URL: https://inventree.${SITE_HOST:?set by deploy.sh} # Setup page links
+    HORILLA_SITE_URL: https://hr.${SITE_HOST:?set by deploy.sh}
 
 services:
   postgres:
@@ -50,6 +53,8 @@ services:
     extends: { file: horilla/docker-compose.yml, service: horilla-seed }
   horilla-mcp:
     extends: { file: horilla/docker-compose.yml, service: horilla-mcp }
+  horilla-accounts:
+    extends: { file: horilla/docker-compose.yml, service: horilla-accounts }
 
   migrate:
     build: ../backend

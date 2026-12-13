@@ -119,9 +119,17 @@ This creates this worktree's own database (`TALKIMS_DATABASE_NAME`, default name
 - **Security basics:** PINs hashed with Argon2id; 5 wrong PINs lock the employee for 15 minutes; tokens stored only as SHA-256 hashes; access token 15 min, session 12 h; signing in on a device signs out the previous employee there. Permissions per role live in `identity/service.py` and are checked in backend code.
 - **For the voice worker (next step):** `/api/voice/session` will pass the session's access token in the agent dispatch metadata; the worker calls `GET /api/identity/me` with it to get the employee, organisation, site, roles and permissions.
 
+## People: onboarding an employee everywhere at once
+
+The **People** tab (sign in as an admin, e.g. Priya) adds an employee in one step: name, role, site and their 6-digit PIN. They get the next code (`ACM-006`), and the same code is their login in InvenTree (group "Employees": view only) and Horilla HR (an employee reporting to Priya, with the full year's leave), password `HORILLA_PASSWORD`. Each person shows where they have an account; **Create missing accounts** retries if InvenTree or Horilla was down, and fills in the seeded people's InvenTree logins, which the seed doesn't make. **Remove** deletes them from TalkIMS and switches their InvenTree and Horilla logins off (their records there stay). Then record their voice on the Voices tab.
+
+- API: `/api/people` (`GET`, `POST`, `POST /{id}/accounts`, `DELETE /{id}`), admin only (`people.manage`, checked in backend code).
+- Horilla's REST API can't create employees, so `deploy/horilla/accounts.py` (service `horilla-accounts`, port 9002, bearer `HORILLA_MCP_TOKEN`) does it inside the Horilla image, like its seed. Start it locally with `docker compose -f deploy/horilla/docker-compose.yml up -d horilla-accounts`.
+- Tests: `tests/test_people.py` (admin only; added even when the other systems are down; with InvenTree and Horilla running: her logins work in both, Shruti reads her leave over MCP, removal switches them off).
+
 ## Voices: recognising who is speaking
 
-The **Voices** tab enrols voice samples per employee (record, play back, delete, tag the language) and has a **Who is this?** test that ranks everyone by similarity, with adjustable threshold and gap. During a call the agent compares the caller's voice with the enrolled samples and, on a clear match, greets them by name; the Talk tab shows "Recognised: name (score)". This is familiarity, not sign-in: a match never unlocks anything, and an unclear match means no name.
+The **Voices** tab enrols voice samples per employee (people are added on the People tab) (record, play back, delete, tag the language) and has a **Who is this?** test that ranks everyone by similarity, with adjustable threshold and gap. During a call the agent compares the caller's voice with the enrolled samples and, on a clear match, greets them by name; the Talk tab shows "Recognised: name (score)". This is familiarity, not sign-in: a match never unlocks anything, and an unclear match means no name.
 
 - Model: WeSpeaker ResNet34 via sherpa-onnx, on the CPU. The 26 MB model downloads to `backend/models/` on first use (the Docker image includes it).
 - Samples (audio + voiceprint) live in this worktree's database; the agent asks the api (`/api/voices/identify`) and never touches the database.
@@ -165,12 +173,12 @@ The UI is at http://localhost:8092. Sign in as `acm-001` / `talkims-demo` (Priya
 
 Try: "How many leaves do I have left?" (Ravi: 9 casual, 8 sick, 12 earned, with 5 earned days waiting for approval), then "I need casual leave next Monday and Tuesday for a family function", "yes", your PIN, and "What's the status of my last leave request?".
 
-- Demo data: `deploy/horilla/seed.py` covers the people in `identity/seed.py`. People added later in the Voices tab have no Horilla account, so HR can't answer for them.
+- Demo data: `deploy/horilla/seed.py` covers the people in `identity/seed.py`. People added on the People tab get their Horilla account then.
 - Tests: `tests/test_hr.py` (horilla-mcp answering as two employees at once, plus a real-LLM conversation: balance, apply, wrong then right PIN, status, then an inventory question). It deletes the request it makes and is skipped when Horilla isn't running. Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/hr.yaml`.
 
 ## Colleagues and routing: Maya, Ravi, Shruti
 
-TalkIMS is a team of AI colleagues, one per capability: **Maya** (`general`: greetings, what the team can do, clarifying, and saying honestly what isn't available), **Ravi** (`inventory`) and **Shruti** (`hr`). Each has their own voice (`agent_voices.py`, keyed by capability). Rename them per deployment with `TALKIMS_COLLEAGUES`, e.g. `{"hr": {"name": "Priya"}}`; names are presentation only.
+TalkIMS is a team of AI colleagues, one per capability: **Maya** (`general`: greetings, what the team can do, clarifying, and saying honestly what isn't available), **Ravi** (`inventory`) and **Shruti** (`hr`). Each has their own voice (`agent_voices.py`, keyed by capability). Rename them on the **Setup** tab (admin; saved with the organisation, used from the next call: the worker reads `/api/setup` when a call starts), or per deployment with `TALKIMS_COLLEAGUES`, e.g. `{"hr": {"name": "Priya"}}`; names are presentation only. The Setup tab also links to InvenTree and Horilla HR (`INVENTREE_SITE_URL`, `HORILLA_SITE_URL`; the server sets both from its address).
 
 **Who answers each turn** is decided by the router (`backend/src/talkims/router.py`), not by the colleagues and not by matching names:
 - At the end of every spoken turn, a small LLM (`TALKIMS_ROUTER_MODEL`, default `gemini-3.5-flash-lite`, no thinking, JSON schema output) reads the latest message, the last few lines of the call, who is talking and their task state, and returns `{decision: continue|switch|clarify|unsupported, capability, intent, confidence, reason}`. It runs at the same time as voice recognition.

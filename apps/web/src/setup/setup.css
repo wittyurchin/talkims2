@@ -1,0 +1,12 @@
+/* Setup tab. Shares the .voices layout (voices.css) and .done (people.css). */
+.voices .systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.voices .system {
+  display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid #e1e3e8; color: inherit; text-decoration: none; overflow-wrap: anywhere;
+}
+.voices .system:hover { border-color: #1f5eff; }
+.voices .names { display: flex; flex-direction: column; gap: 10px; }
+.voices .names label { display: flex; flex-direction: column; gap: 4px; }
+.voices .names input { min-height: 40px; border-radius: 8px; border: 1px solid #c9ccd3; padding: 0 8px; font-size: 0.95rem; }
+.voices .names input:disabled { background: #f5f6f8; color: #3a3f4a; }
+.voices .done { background: #e3f6e8; color: #11632b; padding: 10px 12px; border-radius: 10px; }

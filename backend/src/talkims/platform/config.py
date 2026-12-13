@@ -162,6 +162,7 @@ class InvenTreeSettings(BaseSettings):
     inventree_url: str = "http://localhost:8090"
     inventree_user: str = "talkims"
     inventree_password: SecretStr = SecretStr("talkims-demo")
+    inventree_site_url: str = "http://localhost:8090"  # in the browser (Setup page)
 
 
 @lru_cache
@@ -171,7 +172,7 @@ def get_inventree_settings() -> InvenTreeSettings:
 
 class HorillaSettings(BaseSettings):
     """Horilla HR and horilla-mcp (deploy/horilla). Employees log in with their code and
-    the one demo password; the MCP server wants its own bearer token."""
+    the one demo password; the MCP server (and the accounts service) want the bearer token."""
 
     model_config = SettingsConfigDict(env_file=_ENV_FILES, extra="ignore")
 
@@ -179,6 +180,8 @@ class HorillaSettings(BaseSettings):
     horilla_password: SecretStr = SecretStr("talkims-demo")
     horilla_mcp_url: str = "http://localhost:9001/mcp"
     horilla_mcp_token: SecretStr = SecretStr("talkims-demo-mcp-token-0123456789")
+    horilla_accounts_url: str = "http://localhost:9002"  # deploy/horilla/accounts.py
+    horilla_site_url: str = "http://localhost:8092"  # in the browser (Setup page)
 
 
 @lru_cache

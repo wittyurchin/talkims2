@@ -81,6 +81,12 @@ async function fetchCurrent(): Promise<Identity | null> {
   }
 }
 
+/** A current access token (refreshed if it expired), or null if signed out. */
+export async function accessToken(): Promise<string | null> {
+  await current().catch(() => null)
+  return saved()?.access_token ?? null
+}
+
 export async function logout() {
   const t = saved()
   sessionStorage.removeItem(TOKENS)

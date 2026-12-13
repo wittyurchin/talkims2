@@ -9,10 +9,10 @@
 set -euo pipefail
 
 PROJECT=${PROJECT:-procurable-dev}
-ZONE=${ZONE:-asia-south1-a} # Mumbai, next to LiveKit Cloud India South
+ZONE=${ZONE:-asia-south1-b} # Mumbai, next to LiveKit Cloud India South (c3 is in b and c)
 REGION=${ZONE%-*}
 VM=${VM:-talkims}
-MACHINE=${MACHINE:-e2-standard-2} # 2 vCPU, 8 GB
+MACHINE=${MACHINE:-c3-standard-4} # 4 fast vCPU, 16 GB
 GC=(gcloud --project "$PROJECT" --quiet)
 
 cd "$(dirname "$0")/.."
@@ -31,7 +31,7 @@ fi
 if ! "${GC[@]}" compute instances describe "$VM" --zone "$ZONE" >/dev/null 2>&1; then
   "${GC[@]}" compute instances create "$VM" --zone "$ZONE" --machine-type "$MACHINE" \
     --image-family ubuntu-2404-lts-amd64 --image-project ubuntu-os-cloud \
-    --boot-disk-size 30GB --address "$IP" --tags "$VM" \
+    --boot-disk-size 50GB --boot-disk-type pd-balanced --address "$IP" --tags "$VM" \
     --metadata startup-script='#!/bin/sh
 command -v docker >/dev/null || { apt-get update && apt-get install -y docker.io docker-compose-v2; }'
 fi
