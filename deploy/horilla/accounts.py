@@ -9,22 +9,40 @@ does it with Horilla's own models, the same way seed.py does:
     DELETE /employees/ACM-006  -> deactivates the login
 
 Each employee is a login named after their code (acm-006), password $HORILLA_PASSWORD,
-reporting to the first employee (Priya), with the full yearly leave of every leave type.
+reporting to the first employee (Priya), with the full yearly leave of every leave type
+and one of the plant's two shifts: the one with fewer people (at random when even).
 Every request needs "Authorization: Bearer $HORILLA_MCP_TOKEN".
 """
 
 import json
 import os
+import random
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from django.db import close_old_connections, transaction
+from base.models import EmployeeShift, EmployeeShiftDay, EmployeeShiftSchedule
 from employee.models import Employee, EmployeeWorkInformation
 from horilla_auth.models import HorillaUser
 from leave.models import AvailableLeave, LeaveType
 
 PASSWORD = os.environ.get("HORILLA_PASSWORD", "talkims-demo")
 TOKEN = os.environ["HORILLA_MCP_TOKEN"]
+# The plant's shifts, Monday to Friday (Saturday and Sunday are company leave, seed.py).
+SHIFTS = {"Morning Shift": ("06:00", "14:00"), "Afternoon Shift": ("14:00", "22:00")}
+WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday")
+
+
+def shift(name: str) -> EmployeeShift:
+    s, made = EmployeeShift.objects.get_or_create(employee_shift=name)
+    if made:
+        start, end = SHIFTS[name]
+        for d in WEEKDAYS:
+            day, _ = EmployeeShiftDay.objects.get_or_create(day=d)
+            EmployeeShiftSchedule.objects.create(
+                day=day, shift_id=s, start_time=start, end_time=end, minimum_working_hour="08:00"
+            )
+    return s
 
 
 @transaction.atomic
@@ -49,6 +67,9 @@ def ensure(code: str, name: str) -> None:
     work.company_id = manager.employee_work_info.company_id if manager else None
     work.reporting_manager_id = manager if manager != e else None
     work.date_joining = work.date_joining or date.today()
+    if work.shift_id is None:
+        count = lambda n: EmployeeWorkInformation.objects.filter(shift_id__employee_shift=n).count()  # noqa: E731
+        work.shift_id = shift(min(SHIFTS, key=lambda n: (count(n), random.random())))
     work.save()
     for t in LeaveType.objects.all():
         if not AvailableLeave.objects.filter(employee_id=e, leave_type_id=t).exists():
