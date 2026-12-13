@@ -1,6 +1,6 @@
 """Which Sarvam voice each agent speaks in: its default, or a person picked on the Talk page.
 
-bulbul:v4-flash speaker names are person_language_style (e.g. simran_hi_conversation), so
+bulbul:v4-flash speaker names are person_language_style (e.g. aparna_hi_customer), so
 a picked person is one voice per language: theirs in the reply's language if they have
 one, else their English one (Sarvam reads any language with any voice).
 """
@@ -14,9 +14,10 @@ from livekit.plugins.sarvam.models import BULBUL_V4_FLASH_SPEAKERS
 # Each colleague's voice (by capability, see colleagues.py) per reply language; any other
 # language uses the English one.
 DEFAULTS = {
-    "general": {"en-IN": "simran_en_conversation", "hi-IN": "simran_hi_conversation"},
+    "general": {"en-IN": "aparna_en_companion", "hi-IN": "aparna_hi_customer"},
     "inventory": {"en-IN": "shubh_en_numbers", "hi-IN": "shubh_hi_customer"},
-    "hr": {"en-IN": "shalini_en_companion", "hi-IN": "shalini_hi_companion"},
+    # Suchitra has no English voice; her Hindi one reads English too.
+    "hr": {"en-IN": "suchitra_hi_ecomm", "hi-IN": "suchitra_hi_ecomm"},
 }
 # When a person has several voices in a language, the first of these styles wins.
 STYLES = ("conversation", "conversational", "companion", "assistant", "customer")

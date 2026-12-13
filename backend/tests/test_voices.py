@@ -27,7 +27,7 @@ def test_a_picked_person_speaks_each_language_in_their_own_voice():
     assert speak("hr", "hi-IN", "ritu") == "ritu_hi_conversation"
     assert speak("hr", "od-IN", "ritu").startswith("ritu_en_")  # no Odia voice: English
     assert speak("hr", "en-IN", "kabir") == "kabir_hi_conversational"  # Hindi only
-    assert speak("hr", "en-IN", "nobody") == "shalini_en_companion"  # unknown: default
+    assert speak("hr", "en-IN", "nobody") == "suchitra_hi_ecomm"  # unknown: default
     assert agent_voices.valid({"hr": "ritu", "boss": "ritu", "primary": "x"}) == {"hr": "ritu"}
     assert agent_voices.valid("ritu") == {}
 
@@ -54,14 +54,14 @@ def test_voice_follows_the_agent_the_pick_and_the_language(monkeypatch):
 
     call = Call()
     for agent, reply, expected in [
-        (PrimaryAgent, "Hello, this is TalkIMS.", ("en-IN", "simran_en_conversation")),
+        (PrimaryAgent, "Hello, this is TalkIMS.", ("en-IN", "aparna_en_companion")),
         (InventoryAgent, "We have 420 bags at Pune.", ("en-IN", "shubh_en_numbers")),
         (InventoryAgent, "Pune में cement के 420 bags हैं।", ("hi-IN", "shubh_hi_customer")),
-        (HRAgent, "आपके पास 8 casual leave बची हैं।", ("hi-IN", "shalini_hi_companion")),
-        (PrimaryAgent, "Anything else?", ("en-IN", "simran_en_conversation")),
+        (HRAgent, "आपके पास 8 casual leave बची हैं।", ("hi-IN", "suchitra_hi_ecomm")),
+        (PrimaryAgent, "Anything else?", ("en-IN", "aparna_en_companion")),
     ]:
         assert asyncio.run(speak(agent(call), reply)) == expected
 
     call.picks = {"hr": "ritu"}  # saved on the Talk page mid-call
     assert asyncio.run(speak(HRAgent(call), "Done.")) == ("en-IN", "ritu_en_edtech")
-    assert asyncio.run(speak(PrimaryAgent(call), "Hi.")) == ("en-IN", "simran_en_conversation")
+    assert asyncio.run(speak(PrimaryAgent(call), "Hi.")) == ("en-IN", "aparna_en_companion")
