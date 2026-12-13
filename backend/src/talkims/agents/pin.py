@@ -1,6 +1,7 @@
-"""The PIN check before a write: applying for leave (HR) or raising a material request
-(inventory). Voice recognition says who is speaking; a write needs the employee's PIN too,
-said or typed, checked by the api's identity service (never by the LLM). product.md.
+"""The PIN check before a write: applying for leave (HR), or raising a material request
+or reporting production (inventory). Voice recognition says who is speaking; a write
+needs the employee's PIN too, said or typed, checked by the api's identity service (never by
+the LLM). product.md.
 """
 
 from __future__ import annotations
@@ -60,7 +61,8 @@ class PinCheck:
     @function_tool
     async def confirm_pin(self, pin: str, employee_name: str | None = None) -> str:
         """Check the employee's 6-digit PIN. Needed before a write (applying for leave, raising a
-        material request), and to know who they are when their voice was not recognised.
+        material request, reporting production), and to know who they are when their voice
+        was not recognised.
 
         Args:
             pin: The 6 digits they said.

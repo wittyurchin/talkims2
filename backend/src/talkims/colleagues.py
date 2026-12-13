@@ -23,9 +23,12 @@ DEFAULTS: dict[str, dict[str, str]] = {
     },
     "inventory": {
         "name": "Ravi",
-        "role": "the inventory specialist",
+        "role": "the inventory and production specialist",
         "handles": "stock of materials and products in the plant's stores, raising material "
-        "requests, and the status of material requests (references like PO-0007)",
+        "requests, and the status of material requests (references like PO-0007); and "
+        "production: what is to be made today, the status of production (build) orders "
+        "(references like BO-0003), the raw material an order needs, and reporting the "
+        "quantity produced, wastage and material used",
     },
     "hr": {
         "name": "Shruti",

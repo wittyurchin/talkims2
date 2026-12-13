@@ -29,7 +29,7 @@ logger = logging.getLogger("talkims.router")
 # turn can be. Anything else is rejected.
 INTENTS: dict[str, tuple[str, ...]] = {
     "inventory": ("check_stock", "raise_material_request", "check_request_status",
-                  "inventory_question"),
+                  "check_production_orders", "report_production", "inventory_question"),
     "hr": ("check_leave_balance", "apply_for_leave", "check_leave_status", "leave_question"),
     "general": ("help", "general_question"),
     "unknown": (),
