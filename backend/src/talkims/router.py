@@ -31,6 +31,7 @@ INTENTS: dict[str, tuple[str, ...]] = {
     "inventory": ("check_stock", "raise_material_request", "check_request_status",
                   "check_production_orders", "report_production", "inventory_question"),
     "hr": ("check_leave_balance", "apply_for_leave", "check_leave_status", "leave_question"),
+    "maintenance": ("diagnose_machine_problem", "record_fix", "maintenance_question"),
     "general": ("help", "general_question"),
     "unknown": (),
 }  # fmt: skip
@@ -61,7 +62,7 @@ SCHEMA = {"anyOf": [_variant(c) for c in INTENTS]}
 
 class Decision(BaseModel):
     decision: Literal["continue", "switch", "clarify", "unsupported"]
-    capability: Literal["general", "inventory", "hr", "unknown"]
+    capability: Literal["general", "inventory", "hr", "maintenance", "unknown"]
     intent: str
     confidence: float
     reason: str = ""

@@ -22,7 +22,7 @@ What P1 does **not** include: sign-in, voice identification, specialists, busine
 | `backend/src/talkims/routes/` | api | HTTP endpoints, one file per feature (health, voice session, identity, voices, conversations) |
 | `backend/src/talkims/models/` | api | Database tables, one file per feature |
 | `backend/src/talkims/agent_worker.py` | agent-worker | LiveKit Agents worker: explicit dispatch, one `AgentSession` per room |
-| `backend/src/talkims/agents/` | agent-worker | The colleagues (general, inventory, HR), provider factory (STT/TTS/LLM from config) |
+| `backend/src/talkims/agents/` | agent-worker | The colleagues (general, inventory, HR, maintenance), provider factory (STT/TTS/LLM from config) |
 | `backend/src/talkims/colleagues.py`, `router.py` | agent-worker | Colleague names and roles; the router that decides who answers each turn |
 | `backend/src/talkims/identity/` | api | PIN login and sessions (`service.py`), room tokens, seed data ([Identity](#identity-employee-sign-in)) |
 | `backend/src/talkims/voiceid.py` | api | Voice matching |
@@ -179,9 +179,21 @@ Try: "How many leaves do I have left?" (Ravi: 9 casual, 8 sick, 12 earned, with 
 - Demo data: `deploy/horilla/seed.py` covers the people in `identity/seed.py`. People added on the People tab get their Horilla account then.
 - Tests: `tests/test_hr.py` (horilla-mcp answering as two employees at once, plus a real-LLM conversation: balance, apply, wrong then right PIN, status, then an inventory question). It deletes the request it makes and is skipped when Horilla isn't running. Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/hr.yaml`.
 
-## Colleagues and routing: Maya, Ravi, Shruti
+## Maintenance: machine problems answered from the plant's documents (Gemini File Search)
 
-TalkIMS is a team of AI colleagues, one per capability: **Maya** (`general`: greetings, what the team can do, clarifying, and saying honestly what isn't available), **Ravi** (`inventory`) and **Shruti** (`hr`). Each has their own voice (`agent_voices.py`, keyed by capability). Rename them on the **Setup** tab (admin; saved with the organisation, used from the next call: the worker reads `/api/setup` when a call starts), or per deployment with `TALKIMS_COLLEAGUES`, e.g. `{"hr": {"name": "Priya"}}`; names are presentation only. The Setup tab also links to InvenTree and Horilla HR (`INVENTREE_SITE_URL`, `HORILLA_SITE_URL`; the server sets both from its address).
+**Vikram** (`maintenance`) answers "the machine stopped / the cartons are opening / bubbles under the film" from the plant's own documents, and nothing else: safety step first, then the likely cause and first check, then what fixed it last time.
+
+- The documents (manuals, troubleshooting guides, breakdown logs) live in a [Gemini File Search](https://ai.google.dev/gemini-api/docs/file-search) store, `TALKIMS_MANUALS_STORE` (default `talkims-manuals`, created on first use, under `GOOGLE_API_KEY`). Google chunks, embeds and indexes each upload; there is no vector database or retrieval code here (`backend/src/talkims/manuals.py`).
+- The store is a built-in tool of Vikram's Gemini request (`agents/maintenance.py`), so the search happens inside the request that writes the reply. It needs `TALKIMS_LLM_PROVIDER=google`.
+- **Manuals tab**: upload (PDF, Word, text, Markdown; up to 20 MB), list and delete documents (`/api/manuals`).
+- When someone says a problem is fixed, Vikram records the cause and fix as a new document (`record_fix`), so the next person with that problem hears it. It is searchable a few seconds later.
+- Demo documents for the carton plant: `cd backend && uv run python -m talkims.manuals manuals/*.md` (once per store).
+- Try: "Punching machine achanak ruk gayi, zor se awaaz aayi, motor 17 amp le raha hai", "Pasting 1 pe carton glue flap se khul rahe hain", "Lamination pe film ke neeche bubbles aa rahe hain", "Press 1 pe double sheet aa rahi hai", then "theek ho gaya, glue wheel saaf kiya".
+- Tests: `tests/test_manuals.py` (routing, the recorded fix, upload checks; File Search is faked).
+
+## Colleagues and routing: Maya, Ravi, Shruti, Vikram
+
+TalkIMS is a team of AI colleagues, one per capability: **Maya** (`general`: greetings, what the team can do, clarifying, and saying honestly what isn't available), **Ravi** (`inventory`), **Shruti** (`hr`) and **Vikram** (`maintenance`). Each has their own voice (`agent_voices.py`, keyed by capability). Rename them on the **Setup** tab (admin; saved with the organisation, used from the next call: the worker reads `/api/setup` when a call starts), or per deployment with `TALKIMS_COLLEAGUES`, e.g. `{"hr": {"name": "Priya"}}`; names are presentation only. The Setup tab also links to InvenTree and Horilla HR (`INVENTREE_SITE_URL`, `HORILLA_SITE_URL`; the server sets both from its address).
 
 **Who answers each turn** is decided by the router (`backend/src/talkims/router.py`), not by the colleagues and not by matching names:
 - At the end of every spoken turn, a small LLM (`TALKIMS_ROUTER_MODEL`, default `gemini-3.5-flash-lite`, no thinking, JSON schema output) reads the latest message, the last few lines of the call, who is talking and their task state, and returns `{decision: continue|switch|clarify|unsupported, capability, intent, confidence, reason}`. It runs at the same time as voice recognition.
