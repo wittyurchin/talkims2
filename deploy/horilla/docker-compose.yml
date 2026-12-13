@@ -85,6 +85,8 @@ services:
     volumes:
       - ./accounts.py:/accounts.py:ro
       - horilla-media:/app/media
+    healthcheck:
+      disable: true  # the image's check is Horilla's web page, which this service doesn't serve
     depends_on:
       horilla:
         condition: service_healthy
