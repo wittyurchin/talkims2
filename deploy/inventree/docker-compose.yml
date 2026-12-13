@@ -42,7 +42,10 @@ services:
       test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/', timeout=3)"]
       interval: 10s
       timeout: 5s
-      retries: 30 # first start migrates for a minute or two
+      retries: 3
+      # First start migrates: a minute or two on a laptop, over 30 minutes on the 2-vCPU
+      # VM. Failures in this window don't count; it turns healthy as soon as it answers.
+      start_period: 60m
     restart: unless-stopped
 
 volumes:
