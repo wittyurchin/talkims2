@@ -64,6 +64,8 @@ export interface SessionCallbacks {
   /** Who the agent recognised from the caller's voice (familiarity, not sign-in). */
   onSpeaker?(speaker: { name: string; score: number } | null): void // null: voice not recognised
   onMicEnabled(enabled: boolean): void
+  /** The call's room name: the key its stored transcript is filed under. */
+  onRoom?(name: string): void
 }
 
 export type AgentVoicePicks = Record<string, string> // agent -> person (voice picker)
@@ -128,6 +130,7 @@ export class VoiceSession {
     // 2. Room token from the TalkIMS API (same origin; proxied in dev).
     this.cb.onPhase('requesting-token')
     const grant = await requestVoiceSession(accessCode, agentVoices)
+    this.cb.onRoom?.(grant.room_name)
 
     // 3. Connect to LiveKit Cloud.
     this.cb.onPhase('connecting')
