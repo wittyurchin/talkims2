@@ -1871,6 +1871,7 @@ dependencies = [
     { name = "alembic" },
     { name = "argon2-cffi" },
     { name = "fastapi" },
+    { name = "httpx" },
     { name = "livekit-agents", extra = ["anthropic", "google", "mcp", "sarvam", "silero"] },
     { name = "livekit-api" },
     { name = "livekit-plugins-noise-cancellation" },
@@ -1883,7 +1884,6 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "httpx" },
     { name = "pytest" },
     { name = "ruff" },
 ]
@@ -1893,6 +1893,7 @@ requires-dist = [
     { name = "alembic", specifier = ">=1.18" },
     { name = "argon2-cffi", specifier = ">=25.1" },
     { name = "fastapi", specifier = ">=0.166.0" },
+    { name = "httpx", specifier = ">=0.28.1" },
     { name = "livekit-agents", extras = ["anthropic", "google", "mcp", "sarvam", "silero"], specifier = "~=1.9" },
     { name = "livekit-api", specifier = ">=2.0.1" },
     { name = "livekit-plugins-noise-cancellation", specifier = ">=0.2" },
@@ -1905,7 +1906,6 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "httpx", specifier = ">=0.28.1" },
     { name = "pytest", specifier = ">=9.0.2" },
     { name = "ruff", specifier = ">=0.15.0" },
 ]
