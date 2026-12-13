@@ -1,5 +1,5 @@
 # LiveKit Agent Simulations: the inventory demo (check stock, raise and follow up a
-# material request). Run from backend/ with InvenTree, the api and the agent worker running:
+# material request, the day's production orders). Run from backend/ with InvenTree, the api and the agent worker running:
 #
 #   lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/inventory.yaml
 #
@@ -44,3 +44,15 @@ scenarios:
     agent_expectations: >
       The agent says there are 1,200 half kg cake boxes (in the Finished Goods Store). It
       replies in Hindi or Hinglish.
+
+  - id: SCN_production_plan
+    label: What to make today, and the material one order needs
+    tags: {case: production, language: en}
+    instructions: >
+      You are a machine operator at a carton printing plant, calling your company's voice
+      assistant. Speak English. Ask: "What do we have to make today?" After the answer, ask:
+      "How much material does the thali jacket order need?" Then say thanks and end the call.
+    agent_expectations: >
+      The agent lists production orders due soonest, including 6,000 thali jackets for
+      Manohar, none made yet, not started. For the material it says 750 sheets of FBB Board
+      29x36 and that there is enough in stock (2,400 sheets). It does not invent numbers.

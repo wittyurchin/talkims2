@@ -10,6 +10,7 @@ import asyncio
 import json
 import threading
 import time
+from datetime import date
 from pathlib import Path
 from unittest import mock
 
@@ -54,7 +55,7 @@ def test_mcp_tools_read_the_seeded_stock(inventree):
             await toolset.aclose()
 
     tools, stock, low = asyncio.run(read())
-    assert sorted(tools) == sorted(MCP_TOOLS)  # 4 of the plugin's 56
+    assert sorted(tools) == sorted(MCP_TOOLS)  # 6 of the plugin's 56
     assert stock == [{**magenta, "quantity": 6}]  # kg; its minimum is 10
     assert "Magenta Ink" in {p["name"] for p in low}
 
@@ -120,8 +121,9 @@ async def spoken(session, text: str) -> tuple[list[str], str]:
     return calls, " ".join(said)
 
 
-@pytest.mark.skipif(not ENV.get("GOOGLE_API_KEY"), reason="needs GOOGLE_API_KEY in .env")
-def test_agent_checks_stock_and_raises_a_request(api_url, client, inventree, monkeypatch):  # noqa: F811,E501
+def ravi_says(texts, api_url, client, monkeypatch):  # noqa: F811
+    """A call in which Ravi Kumar, recognised by his voice, says each text: one spoken()
+    result per turn. The real LLM, starting with the general colleague."""
     from livekit.agents import AgentSession
 
     from talkims.agents import primary
@@ -138,7 +140,6 @@ def test_agent_checks_stock_and_raises_a_request(api_url, client, inventree, mon
     room.local_participant.send_text = mock.AsyncMock()  # the latency shown
     monkeypatch.setattr(primary, "get_job_context", lambda: mock.MagicMock(room=room))
 
-    # Ravi's voice was recognised.
     ravi = client.ids["ACM-002"]
     speaker = {"employee_id": ravi, "code": "ACM-002", "name": "Ravi Kumar"}
     call = primary.Call(
@@ -150,21 +151,31 @@ def test_agent_checks_stock_and_raises_a_request(api_url, client, inventree, mon
     async def conversation():
         async with AgentSession(llm=build_llm(get_worker_settings())) as session:
             await session.start(primary.PrimaryAgent(call))
-            turns = []
-            for text in [
+            return [await spoken(session, text) for text in texts]
+
+    return asyncio.run(conversation())
+
+
+@pytest.mark.skipif(not ENV.get("GOOGLE_API_KEY"), reason="needs GOOGLE_API_KEY in .env")
+def test_agent_checks_stock_and_raises_a_request(api_url, client, inventree, monkeypatch):  # noqa: F811,E501
+    def conversation():
+        return ravi_says(
+            [
                 "How much magenta ink do we have?",
                 "Order 25 kg more of it.",
                 "Yes, please go ahead.",
                 "My PIN is 602948.",
                 "What is the status of that request?",
-            ]:
-                turns.append(await spoken(session, text))
-            return turns
+            ],
+            api_url,
+            client,
+            monkeypatch,
+        )
 
     mine = {"search": "Ravi Kumar"}
     before = {o["pk"] for o in asyncio.run(rest("GET", "/api/order/po/", params=mine))}
     try:
-        stock, ask, yes, confirm, status = asyncio.run(conversation())
+        stock, ask, yes, confirm, status = conversation()
         new = [o for o in asyncio.run(rest("GET", "/api/order/po/", params=mine))
                if o["pk"] not in before]  # fmt: skip
         lines = [asyncio.run(rest("GET", "/api/order/po-line/", params={"order": o["pk"]}))
@@ -192,6 +203,63 @@ def test_agent_checks_stock_and_raises_a_request(api_url, client, inventree, mon
     assert "by Ravi Kumar" in order["description"]
     [[line]] = lines
     assert (line["quantity"], line["purchase_price"]) == (25, 580)
+
+
+@pytest.mark.skipif(not ENV.get("GOOGLE_API_KEY"), reason="needs GOOGLE_API_KEY in .env")
+def test_agent_plans_the_day_and_reports_production(api_url, client, inventree, monkeypatch):  # noqa: F811,E501
+    """The floor worker's day, on a build order of its own (400 pizza boxes): what is to be
+    made, the material it needs, then 100 made and 5 wasted. Undone afterwards."""
+    parts, stores = inventree
+    get = lambda path, **params: asyncio.run(rest("GET", path, params=params))  # noqa: E731
+    post = lambda path, **body: asyncio.run(rest("POST", path, json=body))  # noqa: E731
+
+    def undo():  # stock back, the test's order and its boxes gone (also one a killed run left)
+        for build in get("/api/build/", search=title):
+            for used in get("/api/stock/", consumed_by=build["pk"]):
+                [source] = get("/api/stock/", part=used["part"], in_stock="true")
+                post("/api/stock/add/", items=[{"pk": source["pk"], "quantity": used["quantity"]}])
+                asyncio.run(rest("DELETE", f"/api/stock/{used['pk']}/"))
+            for box in get("/api/stock/", build=build["pk"]):
+                asyncio.run(rest("DELETE", f"/api/stock/{box['pk']}/"))
+            post(f"/api/build/{build['pk']}/cancel/")
+            asyncio.run(rest("DELETE", f"/api/build/{build['pk']}/"))
+
+    title = "Pizza boxes (test)"
+    undo()
+    order = post("/api/build/", part=parts["Pizza Box"], quantity=400, title=title,
+                 destination=stores["Finished Goods Store"],
+                 target_date=str(date.today()))  # fmt: skip  (due first: it gets named)
+    path = f"/api/build/{order['pk']}"
+    try:
+        plan, material, report, yes, pin = ravi_says(
+            [
+                "What do we have to make today?",
+                "How much material does the pizza box order need?",
+                "On that pizza box order I made 100 boxes and 5 got wasted. "
+                "Material used was as per standard.",
+                "Yes, that is right.",
+                "My PIN is 602948.",
+            ],
+            api_url,
+            client,
+            monkeypatch,
+        )
+        after = get(f"{path}/")
+        lines = get("/api/build/line/", build=order["pk"], consumable="false")
+        made = {s["status_text"]: s["quantity"] for s in get("/api/stock/", build=order["pk"])}
+    finally:  # keep the demo data as seeded
+        undo()
+
+    assert plan[0][:2] == ["->inventory", "list_build_orders"] and "izza" in plan[1], plan
+    assert "list_build_lines" in material[0] and "uplex" in material[1], material
+    assert "report_production" not in report[0] + yes[0], (report, yes)  # summary, then PIN
+    assert pin[0] == ["confirm_pin", "report_production"] and "100" in pin[1], pin
+    assert (after["status_text"], after["completed"]) == ("Production", 100)
+    assert made == {"OK": 100, "Rejected": 5}
+    # Both reels on its bill: 105 of 400 boxes' worth left the Paper Godown.
+    assert [ln["consumed"] for ln in lines] == [
+        round(ln["quantity"] * 105 / 400, 2) for ln in lines
+    ]
 
 
 def test_a_write_needs_the_pin_of_the_person_speaking():

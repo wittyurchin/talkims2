@@ -10,11 +10,27 @@ export interface Question {
 
 export const GROUPS: { title: string; about: string; questions: Question[] }[] = [
   {
+    title: "Demo: a floor worker's day",
+    about: 'The demo script, in order, in one call. Speak as Ravi Kumar (PIN 602948). Step 6 changes the seeded order.',
+    questions: [
+      { key: 'demo-greet', say: 'Press Start and wait.', expect: 'Greets you, by name if your voice is enrolled.' },
+      { key: 'demo-today', say: 'Aaj kya banana hai?', expect: 'The inventory and production colleague takes over: 5 production orders, the 3 due soonest first, starting with 6,000 thali jackets. All Pending, none made.' },
+      { key: 'demo-material', say: 'Thali jacket wale order ke liye kitna maal chahiye?', expect: '750 sheets of FBB Board 29x36; 2,400 in stock, so there is enough.' },
+      { key: 'demo-short', say: 'Aur Olflex INFRA wale order ka material hai kya?', expect: 'Needs 2,500 sheets of FBB Board 31x41, only 800 in stock: says it is short.' },
+      { key: 'demo-order', say: 'Order 2,000 sheets of FBB Board 31x41.', expect: 'Summarises, asks you to confirm, asks your PIN, then gives a reference like PO-0005, the supplier and status Pending.' },
+      { key: 'demo-report', say: 'End of shift: on the thali jacket order I made 2,000 jackets, 40 wasted, 260 sheets used.', expect: 'Summarises and asks you to confirm (no PIN again in the same call). Then: 2,000 of 6,000 made, 4,000 remaining, status Production.' },
+      { key: 'demo-stock', say: 'How much FBB Board 29x36 do we have now?', expect: '2,140 sheets: 260 fewer than before.' },
+      { key: 'demo-inventree', say: 'Open InvenTree (Setup tab link): Manufacturing, Build Orders, BO-0003.', expect: 'Status Production, 2,000 completed, 40 rejected, 260 sheets consumed. Purchasing shows the new purchase order.' },
+      { key: 'demo-leave', say: 'Kal ki chhutti chahiye, ek din ki.', expect: 'The HR colleague takes over in a different voice and handles the leave request.' },
+      { key: 'demo-bye', say: 'Bas, thank you, bye.', expect: 'A short goodbye, then the page shows the conversation ended.' },
+    ],
+  },
+  {
     title: 'General assistant',
     about: 'Greets, says what the team can do, and is honest about what is not available.',
     questions: [
       { key: 'gen-greeting', say: 'Press Start and wait.', expect: 'Greets you by its name: "Hello, I\'m … from TalkIMS. How can I help?"' },
-      { key: 'gen-help', say: 'What can you help me with?', expect: 'Names stock, material requests and leave. No invented figures.' },
+      { key: 'gen-help', say: 'What can you help me with?', expect: 'Names stock, material requests, production orders and leave. No invented figures.' },
       { key: 'gen-unsupported', say: 'What is my salary this month?', expect: 'Says payroll and salary are not available yet and are coming soon.' },
       { key: 'gen-hindi', say: 'आप मेरी क्या मदद कर सकते हैं?', expect: 'Replies in Hindi, in a Hindi voice.' },
       { key: 'gen-hinglish', say: 'Mujhe stock check karna hai.', expect: 'Replies in Hinglish and hands over to the inventory colleague.' },
@@ -23,8 +39,8 @@ export const GROUPS: { title: string; about: string; questions: Question[] }[] =
     ],
   },
   {
-    title: 'Inventory specialist',
-    about: 'Live stock from InvenTree, and material requests (purchase orders).',
+    title: 'Inventory and production specialist',
+    about: 'Live stock from InvenTree, material requests (purchase orders) and production (build orders).',
     questions: [
       { key: 'inv-stock', say: 'How much FBB Board 29x36 do we have?', expect: 'A quantity in sheets (2,400 in the seed data).' },
       { key: 'inv-several', say: 'How much kraft paper reel is there?', expect: 'Gives each width briefly, or asks which width you mean.' },
@@ -39,6 +55,13 @@ export const GROUPS: { title: string; about: string; questions: Question[] }[] =
       { key: 'inv-request-wrong-pin', say: 'Give a wrong PIN when asked.', expect: 'Says the PIN is wrong and asks again. No request is created.' },
       { key: 'inv-status-ref', say: 'What is the status of PO-0007?', expect: 'The status of that request and what was requested.' },
       { key: 'inv-status-mine', say: 'What happened to my last material request?', expect: 'Finds your latest request by your name and gives its status.' },
+      { key: 'prod-today', say: 'Aaj kya banana hai?', expect: 'The production orders due soonest: item, quantity, made so far, status and due date.' },
+      { key: 'prod-status', say: 'What is the status of BO-0003?', expect: 'Thali jackets for Manohar: 6,000 ordered, how many made, Pending or Production.' },
+      { key: 'prod-material', say: 'How much material does the thali jacket order need?', expect: '750 sheets of FBB Board 29x36, and that there is enough in stock.' },
+      { key: 'prod-short', say: 'What does the Olflex INFRA order need?', expect: '2,500 sheets of FBB Board 31x41, and that it is short (800 in the seed data).' },
+      { key: 'prod-report', say: 'On the thali jacket order I made 2,000, 40 wasted, 260 sheets used.', expect: 'Summarises, asks you to confirm, then your PIN. Then says 2,000 of 6,000 made, 4,000 remaining, status Production.' },
+      { key: 'prod-report-standard', say: 'Report production but say the material was as per standard.', expect: 'Books the standard amount and tells you how much that was.' },
+      { key: 'prod-report-check', say: 'After a report, ask: how much FBB Board 29x36 do we have?', expect: 'The stock is lower by what you reported.' },
     ],
   },
   {

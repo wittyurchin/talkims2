@@ -136,9 +136,9 @@ The **Voices** tab enrols voice samples per employee (people are added on the Pe
 - Every call is stored line by line in `conversation_lines` (caller and agent, with the recognised employee); `GET /api/conversations` returns the latest calls.
 - Tested on macOS synthetic voices, including English to Hinglish and Hindi to English (about 0.8 for the right person, at most 0.32 for others). Real voices need testing in the Voices tab.
 
-## Inventory: stock and material requests (InvenTree over MCP)
+## Inventory and production: stock, material requests and build orders (InvenTree over MCP)
 
-The inventory lives in [InvenTree](https://inventree.org), the open-source inventory system. Ask about stock, materials or products and the router hands the turn to Ravi, the inventory colleague (`backend/src/talkims/agents/inventory.py`). It reads through InvenTree's official MCP plugin, exposing 4 of its 56 tools (`list_parts`, `list_locations`, `list_stock_items`, `list_purchase_orders`), each trimmed to the fields a spoken answer needs. It raises material requests with one tool of its own, since the plugin is read-only: a purchase order to the item's supplier through InvenTree's REST API.
+The inventory lives in [InvenTree](https://inventree.org), the open-source inventory system. Ask about stock, materials or products and the router hands the turn to Ravi, the inventory colleague (`backend/src/talkims/agents/inventory.py`). It reads through InvenTree's official MCP plugin, exposing 6 of its 56 tools (`list_parts`, `list_locations`, `list_stock_items`, `list_purchase_orders`, `list_build_orders`, `list_build_lines`), each trimmed to the fields a spoken answer needs. It writes with two tools of its own, since the plugin is read-only, through InvenTree's REST API: a material request (a purchase order to the item's supplier) and a production report on a build order.
 
 Start InvenTree (once; shared by every worktree) and load the demo company:
 
@@ -147,13 +147,16 @@ docker compose -f deploy/inventree/docker-compose.yml up -d --build
 uv run --directory backend python -m talkims.inventree_seed
 ```
 
-(`python -m talkims.identity.seed` loads it too when InvenTree is running; so does the VM's seed job.) The UI is at http://localhost:8090 (`talkims` / `talkims-demo`): **Purchasing → Purchase Orders** shows the requests the agent raised.
+(`python -m talkims.identity.seed` loads it too when InvenTree is running; so does the VM's seed job.) The UI is at http://localhost:8090 (`talkims` / `talkims-demo`): **Purchasing → Purchase Orders** shows the requests the agent raised, **Manufacturing → Build Orders** the production it reported.
 
 Try: "How much magenta ink do we have?" (6 kg, below its 10 kg minimum), "Syahi kitni bachi hai?", "What's running low?", "Half kg cake box kitne ready hain?", then "Order 25 kg of magenta ink", confirm with "yes", say your PIN (Ravi: 602948), and ask "What's the status of that request?".
 
+The floor worker's day: "Aaj kya banana hai?" (the build orders due soonest, with quantity, made so far and status), "How much material does the thali jacket order need?" (750 sheets of FBB Board 29x36; 2,400 in stock), "What does the Olflex INFRA order need?" (2,500 sheets of FBB Board 31x41, only 800 in stock: short). At the end of the shift: "On the thali jacket order I made 2,000 jackets, 40 wasted, 260 sheets used", confirm, say your PIN.
+
 - Demo data (`inventree_seed.py`, built from the company's real customer POs and SKU/BOM sheets, with errors corrected): 27 raw materials (FBB board, kraft and duplex reels, inks, chemicals) with their suppliers and prices, 15 finished cartons with bills of materials, stock in four stores (Paper Godown, Ink & Chemical Store, Finished Goods Store, Dispatch Bay), the customers' POs as sales orders, build orders and restock purchase orders. The docstring lists what was corrected or invented.
 - A request is a purchase order (PO-0005, …) with status Pending, to the item's preferred supplier at its price, delivered to the item's store. Its description names the item, quantity, store and the recognised caller (context only, not verified). The agent uses one InvenTree service account; employees aren't InvenTree users.
-- Tests: `tests/test_inventory.py` (the MCP tools on the demo stock, plus a real-LLM conversation that raises a real purchase order and deletes it). Skipped when InvenTree isn't running. Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/inventory.yaml`.
+- A production report (`report_production`) starts the build order if it was Pending (status Production), takes the raw material used out of the stores (the amount said, or the bill of materials' amount for the pieces made and wasted), puts the good pieces into the Finished Goods Store, records the wastage as rejected stock, and completes the order once its quantity is made. Reports add up over shifts. It changes the seeded build order: there is no undo short of reloading InvenTree's data.
+- Tests: `tests/test_inventory.py` (the MCP tools on the demo stock, plus real-LLM conversations: one raises a real purchase order and deletes it, one reports production on a build order of its own and undoes it). Skipped when InvenTree isn't running. Voice end to end: `lk agent simulate audio --agent-name talkims-agent-<worktree> --scenarios simulations/inventory.yaml`.
 
 ## HR: leave balance and leave requests (Horilla HR over MCP)
 
