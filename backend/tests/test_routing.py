@@ -109,9 +109,9 @@ def test_colleagues_are_configurable(monkeypatch):
 def test_each_colleague_knows_who_they_are_and_has_their_own_voice():
     call = primary.Call()
     for agent, name, voice in [
-        (primary.PrimaryAgent(call), "Maya", "simran"),
+        (primary.PrimaryAgent(call), "Maya", "aparna"),
         (InventoryAgent(call), "Ravi", "shubh"),
-        (HRAgent(call), "Shruti", "shalini"),
+        (HRAgent(call), "Shruti", "suchitra"),
     ]:
         assert f"You are {name}," in agent.instructions
         assert "Maya" in agent.instructions and "Shruti" in agent.instructions  # the team
