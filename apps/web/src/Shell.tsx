@@ -12,14 +12,15 @@ import {
 import { PinKeypad } from './auth/PinKeypad'
 import { PeopleTab } from './people/PeopleTab'
 import { SetupTab } from './setup/SetupTab'
+import { TestsTab } from './tests/TestsTab'
 import { VoicesTab } from './voices/VoicesTab'
 
-type Tab = 'talk' | 'voices' | 'setup' | 'people' | 'sign-in'
-const LABELS = { talk: 'Talk', voices: 'Voices', setup: 'Setup', people: 'People' }
+type Tab = 'talk' | 'voices' | 'setup' | 'people' | 'tests' | 'sign-in'
+const LABELS = { talk: 'Talk', voices: 'Voices', setup: 'Setup', people: 'People', tests: 'Tests' }
 
 // Tabs around the voice app. Talk (the agent) never waits for sign-in; Voices enrols and
 // tests voice samples; Setup links the business systems and names the AI colleagues;
-// People (admins) onboards employees; sign-in is optional. Talk stays mounted while
+// People (admins) onboards employees; Tests lists what to try on a call; sign-in is optional. Talk stays mounted while
 // another tab shows, so switching tabs never cuts off a call.
 export function Shell({ children }: { children: ReactNode }) {
   const [tab, setTab] = useState<Tab>('talk')
@@ -35,7 +36,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="auth-shell">
       <nav className="auth-bar">
         <span className="auth-actions" role="tablist">
-          {(['talk', 'voices', 'setup', 'people'] as const).map((t) => (
+          {(['talk', 'voices', 'setup', 'people', 'tests'] as const).map((t) => (
             <button
               key={t}
               role="tab"
@@ -67,6 +68,7 @@ export function Shell({ children }: { children: ReactNode }) {
       {tab === 'people' && (
         <PeopleTab canManage={!!me?.permissions.includes('people.manage')} onSignIn={signIn} />
       )}
+      {tab === 'tests' && <TestsTab />}
       {tab === 'sign-in' && (
         <LoginScreen
           onSignedIn={(i) => {

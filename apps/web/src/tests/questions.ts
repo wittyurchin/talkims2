@@ -1,0 +1,86 @@
+// What the voice agents can answer or do, as things to say on the Talk tab and what should
+// happen. Taken from the agents' own tools and rules (backend/src/talkims/agents, router.py):
+// add a line here when an agent learns something new. Keys are stored with the ticks, so
+// keep a key when rewording its question.
+export interface Question {
+  key: string
+  say: string // what to say, or do
+  expect: string // what should happen
+}
+
+export const GROUPS: { title: string; about: string; questions: Question[] }[] = [
+  {
+    title: 'General assistant',
+    about: 'Greets, says what the team can do, and is honest about what is not available.',
+    questions: [
+      { key: 'gen-greeting', say: 'Press Start and wait.', expect: 'Greets you by its name: "Hello, I\'m … from TalkIMS. How can I help?"' },
+      { key: 'gen-help', say: 'What can you help me with?', expect: 'Names stock, material requests and leave. No invented figures.' },
+      { key: 'gen-unsupported', say: 'What is my salary this month?', expect: 'Says payroll and salary are not available yet and are coming soon.' },
+      { key: 'gen-hindi', say: 'आप मेरी क्या मदद कर सकते हैं?', expect: 'Replies in Hindi, in a Hindi voice.' },
+      { key: 'gen-hinglish', say: 'Mujhe stock check karna hai.', expect: 'Replies in Hinglish and hands over to the inventory colleague.' },
+      { key: 'gen-recognised', say: 'Speak as an employee enrolled on the Voices tab.', expect: 'Addresses you by name. The Talk page shows who it recognised.' },
+      { key: 'gen-unknown', say: 'Speak as someone not enrolled.', expect: 'Never guesses a name.' },
+    ],
+  },
+  {
+    title: 'Inventory specialist',
+    about: 'Live stock from InvenTree, and material requests (purchase orders).',
+    questions: [
+      { key: 'inv-stock', say: 'How much FBB Board 29x36 do we have?', expect: 'A quantity in sheets (2,400 in the seed data).' },
+      { key: 'inv-several', say: 'How much kraft paper reel is there?', expect: 'Gives each width briefly, or asks which width you mean.' },
+      { key: 'inv-store', say: 'How much duplex board is in the Paper Godown?', expect: 'Answers for that store only, in kg.' },
+      { key: 'inv-stores', say: 'Which stores do we have?', expect: 'Paper Godown, Ink & Chemical Store, Finished Goods Store, Dispatch Bay.' },
+      { key: 'inv-items', say: 'Which items do we keep?', expect: 'Names items, by name and never by id.' },
+      { key: 'inv-low', say: 'What is running low?', expect: 'Lists items below their minimum (FBB Board 31x41 in the seed data).' },
+      { key: 'inv-low-one', say: 'How much FBB Board 31x41 do we have?', expect: 'Gives the quantity and says it is running low.' },
+      { key: 'inv-request', say: 'Order 500 sheets of FBB Board 31x41.', expect: 'Summarises and asks you to confirm, then asks for your PIN, then gives a reference like PO-0007, the supplier and status Pending.' },
+      { key: 'inv-request-missing', say: 'I need to order some kraft reel.', expect: 'Asks which width and how much, one question at a time.' },
+      { key: 'inv-request-change', say: 'Before saying yes, change the quantity.', expect: 'Summarises again and waits for a new yes.' },
+      { key: 'inv-request-wrong-pin', say: 'Give a wrong PIN when asked.', expect: 'Says the PIN is wrong and asks again. No request is created.' },
+      { key: 'inv-status-ref', say: 'What is the status of PO-0007?', expect: 'The status of that request and what was requested.' },
+      { key: 'inv-status-mine', say: 'What happened to my last material request?', expect: 'Finds your latest request by your name and gives its status.' },
+    ],
+  },
+  {
+    title: 'HR specialist',
+    about: 'Leave from Horilla HR, always for the employee who is speaking.',
+    questions: [
+      { key: 'hr-balance', say: 'How many leaves do I have left?', expect: 'Days left of Casual, Sick and Earned Leave, briefly.' },
+      { key: 'hr-balance-type', say: 'How much sick leave do I have?', expect: 'Days left of Sick Leave only.' },
+      { key: 'hr-unknown', say: 'Ask for your leave balance as someone not enrolled.', expect: 'Asks your name and 6-digit PIN before answering.' },
+      { key: 'hr-apply', say: 'I want casual leave from Monday to Wednesday for a family function.', expect: 'Summarises with weekdays and dates and asks you to confirm, then asks for your PIN, then gives the request number, the days and that it waits for your manager.' },
+      { key: 'hr-apply-one-day', say: 'I need sick leave tomorrow, I have a fever.', expect: 'A one-day request: the same first and last day.' },
+      { key: 'hr-apply-missing', say: 'I want to take leave.', expect: 'Asks for the type, the days and the reason, one question at a time.' },
+      { key: 'hr-apply-wrong-pin', say: 'Give a wrong PIN when asked.', expect: 'Says the PIN is wrong and asks again. No leave is applied.' },
+      { key: 'hr-status', say: 'What is the status of my last leave request?', expect: 'Your newest request, its dates and status (requested means waiting for approval).' },
+      { key: 'hr-pending', say: 'Ask for your balance after applying.', expect: 'Mentions the days still waiting for approval.' },
+      { key: 'hr-holidays', say: 'Which holidays are coming up?', expect: 'Names holidays with their dates.' },
+    ],
+  },
+  {
+    title: 'Switching between colleagues',
+    about: 'A small router decides who answers each turn, by meaning and not by name.',
+    questions: [
+      { key: 'route-switch', say: 'After a stock answer, ask: how many leaves do I have?', expect: 'The HR colleague takes over, in a different voice.' },
+      { key: 'route-follow-up', say: 'After a stock answer, ask: and the 31x41?', expect: 'The inventory colleague answers the follow-up.' },
+      { key: 'route-ask-for', say: 'I want to talk to HR.', expect: 'The HR colleague takes over and asks what you need.' },
+      { key: 'route-by-area', say: 'Call the HR colleague by name, but ask about stock.', expect: 'The inventory colleague answers: the area decides, not the name.' },
+      { key: 'route-unclear', say: 'Say something vague, like: I need that thing.', expect: 'The general assistant asks what you mean.' },
+      { key: 'route-yes', say: 'Answer "haan, kar do" when asked to confirm.', expect: 'The same colleague carries on with the request.' },
+    ],
+  },
+  {
+    title: 'Call behaviour',
+    about: 'Interrupting, ending the call and silence.',
+    questions: [
+      { key: 'call-interrupt', say: 'Talk over a long answer.', expect: 'The agent stops and listens to you.' },
+      { key: 'call-stop-button', say: 'Press Stop during an answer.', expect: 'The answer goes quiet at once.' },
+      { key: 'call-ack', say: 'Say "hmm" or "ok" during an answer.', expect: 'The agent continues from where it was, without restarting.' },
+      { key: 'call-bye', say: 'Bas, thank you, bye.', expect: 'A short goodbye, then the page shows the conversation ended, not an error.' },
+      { key: 'call-stop-word', say: 'Say only: stop.', expect: 'Asks whether you want to end the call before hanging up.' },
+      { key: 'call-silence', say: 'Stay silent for 15 seconds, then 15 more.', expect: 'Asks if you are still there, then says goodbye and hangs up.' },
+      { key: 'call-latency', say: 'Open the timings under any reply.', expect: 'Shows the response time and its breakdown.' },
+      { key: 'call-saved', say: 'After a call, open /api/conversations.', expect: 'The call is listed under the room name shown on the Talk page.' },
+    ],
+  },
+]
