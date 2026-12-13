@@ -16,6 +16,7 @@ from talkims.identity.service import AuthError
 from talkims.platform.config import get_api_settings
 from talkims.routes import (
     agent_voices,
+    checklist,
     conversations,
     health,
     identity,
@@ -65,6 +66,7 @@ def create_app() -> FastAPI:
         setup,
         voices,
         conversations,
+        checklist,
     ):
         app.include_router(routes.router)
 

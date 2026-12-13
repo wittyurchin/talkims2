@@ -1,0 +1,7 @@
+/* Tests tab. Shares the .voices layout (voices.css). */
+.tests-count { font-size: 0.85rem; padding: 4px 10px; border-radius: 999px; background: #d7f5df; color: #11632b; }
+.tests-q { display: flex; gap: 10px; align-items: flex-start; border-top: 1px solid #eef0f3; padding-top: 10px; cursor: pointer; }
+.tests-q input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #11632b; }
+.tests-q > span { display: flex; flex-direction: column; gap: 2px; }
+.tests-say { font-weight: 600; }
+.tests-q:has(input:checked) .tests-say { color: #11632b; }
