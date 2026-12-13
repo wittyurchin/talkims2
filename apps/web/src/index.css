@@ -25,6 +25,7 @@ h1 { font-size: 1.3rem; margin: 0; }
 .status-error { background: #fde0e0; color: #9b1c1c; }
 
 .notice { margin: 0; font-size: 0.85rem; color: #5b6070; }
+.room { font-family: ui-monospace, monospace; user-select: all; }
 .error { background: #fde0e0; color: #8a1616; padding: 10px 12px; border-radius: 10px; font-size: 0.95rem; }
 
 .indicators { display: flex; gap: 8px; flex-wrap: wrap; }

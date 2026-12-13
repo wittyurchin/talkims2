@@ -38,6 +38,7 @@ export default function App() {
   const [speaker, setSpeaker] = useState<{ name: string; score: number } | null>(null)
   const [userSpeaking, setUserSpeaking] = useState(false)
   const [micOn, setMicOn] = useState(false)
+  const [room, setRoom] = useState<string | null>(null)
   const [audioBlocked, setAudioBlocked] = useState(false)
   const [items, setItems] = useState<TranscriptItem[]>([])
   const [needsCode, setNeedsCode] = useState(false)
@@ -78,7 +79,9 @@ export default function App() {
     followRef.current = true
     setAtBottom(true)
     setSpeaker(null)
+    setRoom(null)
     const session = new VoiceSession({
+      onRoom: setRoom,
       onPhase: (p, detail) => {
         setPhase(p)
         if (detail) setError(detail)
@@ -139,6 +142,8 @@ export default function App() {
       </header>
 
       <p className="notice">TalkIMS recognises enrolled voices (Voices tab). Business features arrive in later phases.</p>
+
+      {room && <p className="notice room">Room {room}</p>}
 
       <AgentVoices onSave={saveVoices} />
 
