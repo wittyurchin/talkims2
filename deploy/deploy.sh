@@ -72,6 +72,7 @@ git ls-files -z -co --exclude-standard | COPYFILE_DISABLE=1 tar --null -T - -czf
 "${GC[@]}" compute scp "$SERVER_ENV" "$VM:/opt/talkims/.env" --zone "$ZONE"
 ssh_vm 'chmod 600 /opt/talkims/.env && cd /opt/talkims &&
   sudo docker compose -f deploy/compose.server.yml --env-file .env up -d --build --remove-orphans &&
+  sudo docker compose -f deploy/compose.server.yml --env-file .env restart horilla-accounts &&
   sudo docker image prune -f >/dev/null'
 
 echo
