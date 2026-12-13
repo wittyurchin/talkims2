@@ -61,7 +61,7 @@ OVERRIDES='TALKIMS_ACCESS_CODE|POSTGRES_PASSWORD|INVENTREE_PASSWORD|INVENTREE_UR
   echo "TALKIMS_AGENT_NAME=talkims-agent-$VM" # never shares jobs with local dev workers
   echo "TALKIMS_CORS_ORIGINS=[\"https://$SITE_HOST\"]"
   echo "SITE_HOST=$SITE_HOST"
-  echo "HORILLA_HOSTS=hr.$SITE_HOST"
+  echo "HORILLA_HOSTS=hr.$SITE_HOST,localhost" # localhost: its own health check
   echo "HORILLA_SITE_URL=https://hr.$SITE_HOST"
 } > "$SERVER_ENV"
 
