@@ -4,13 +4,12 @@ Capabilities (general, inventory, hr) are what the router routes to and what the
 uses. A colleague is how employees meet a capability: a name, a role and what they
 handle. Each capability also has its own voice (agent_voices.py, keyed by capability).
 
-TALKIMS_COLLEAGUES (JSON) renames colleagues per deployment, e.g.
-{"hr": {"name": "Priya"}}. Names are presentation only: routing never matches them.
+Names are set on the Setup page (saved with the organisation; the worker reads them at the
+start of each call, use()). TALKIMS_COLLEAGUES (JSON) can also set them per deployment,
+e.g. {"hr": {"name": "Priya"}}. Names are presentation only: routing never matches them.
 """
 
 from __future__ import annotations
-
-from functools import cache
 
 from talkims.platform.config import get_colleague_settings
 
@@ -51,9 +50,24 @@ def configure(overrides: dict[str, dict[str, str]]) -> dict[str, dict[str, str]]
     return out
 
 
-@cache
-def colleagues() -> dict[str, dict[str, str]]:
-    return configure(get_colleague_settings().talkims_colleagues)
+_names: dict[str, str] = {}  # the Setup page's names, for the calls this process serves
+
+
+def colleagues(names: dict[str, str] | None = None) -> dict[str, dict[str, str]]:
+    """Everyone, with the Setup page's names (these, or the ones use() was given)."""
+    names = _names if names is None else names
+    env = get_colleague_settings().talkims_colleagues
+    return configure({
+        c: env.get(c, {}) | ({"name": names[c]} if names.get(c) else {})
+        for c in set(env) | set(names)
+    })  # fmt: skip
+
+
+def use(names: dict[str, str]) -> None:
+    """Use these names (from the api) from now on; refuses unknown, blank or shared ones."""
+    global _names
+    colleagues(names)
+    _names = dict(names)
 
 
 def name(capability: str) -> str:

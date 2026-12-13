@@ -4,18 +4,17 @@ The agent worker calls /identify during a call. Familiarity, not authentication.
 """
 
 import io
-import secrets
 import uuid
 import wave
 from datetime import datetime
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, Response
-from pydantic import BaseModel, Field
-from sqlalchemy import delete, func, select
+from pydantic import BaseModel
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from talkims import voiceid
-from talkims.models.identity import AuthSession, Employee, Organisation, Role, Site
+from talkims.models.identity import Employee
 from talkims.models.voices import VoiceSample
 from talkims.platform.database import get_db
 
@@ -39,12 +38,6 @@ class PersonOut(BaseModel):
     samples: list[SampleOut]
 
 
-class NewPerson(BaseModel):
-    name: str = Field(min_length=1, max_length=200)
-    role_id: uuid.UUID | None = None
-    site_id: uuid.UUID | None = None
-
-
 def _person(db: Session, e: Employee) -> PersonOut:
     samples = db.scalars(
         select(VoiceSample).where(VoiceSample.employee_id == e.id).order_by(VoiceSample.created_at)
@@ -61,44 +54,14 @@ def _person(db: Session, e: Employee) -> PersonOut:
 
 @router.get("")
 def overview(db: Session = Depends(get_db)) -> dict:
-    """People with their samples, plus the roles and sites a new person can have."""
+    """People with their samples. People are added and removed on the People tab."""
     people = db.scalars(select(Employee).where(Employee.active).order_by(Employee.name))
     return {
         "people": [_person(db, e) for e in people],
-        "roles": [{"id": r.id, "name": r.name} for r in db.scalars(select(Role))],
-        "sites": [{"id": s.id, "name": s.name} for s in db.scalars(select(Site))],
         "threshold": voiceid.THRESHOLD,
         "gap": voiceid.GAP,
         "max_samples": voiceid.MAX_SAMPLES,
     }
-
-
-@router.post("/people")
-def add_person(body: NewPerson, db: Session = Depends(get_db)) -> PersonOut:
-    org = db.scalar(select(Organisation))
-    if org is None:
-        raise HTTPException(409, "Seed the organisation first.")
-    e = Employee(
-        tenant_id=org.id,
-        code=f"NEW-{secrets.token_hex(2).upper()}",
-        name=" ".join(body.name.split()),
-        site_id=body.site_id,
-        roles=[db.get(Role, body.role_id)] if body.role_id else [],
-    )
-    db.add(e)
-    db.commit()
-    return _person(db, e)
-
-
-@router.delete("/people/{employee_id}", status_code=204)
-def delete_person(employee_id: uuid.UUID, db: Session = Depends(get_db)) -> Response:
-    """Remove a person for good: their voice samples and sign-in sessions go too.
-    Their call transcripts stay, without the name."""
-    if e := db.get(Employee, employee_id):
-        db.execute(delete(AuthSession).where(AuthSession.employee_id == e.id))
-        db.delete(e)  # samples cascade; role assignments are removed with it
-        db.commit()
-    return Response(status_code=204)
 
 
 @router.post("/people/{employee_id}/samples")

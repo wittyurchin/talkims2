@@ -16,14 +16,8 @@ interface Person {
   site: string | null
   samples: Sample[]
 }
-interface Option {
-  id: string
-  name: string
-}
 interface Overview {
   people: Person[]
-  roles: Option[]
-  sites: Option[]
   threshold: number
   gap: number
   max_samples: number
@@ -237,7 +231,7 @@ function EnrolPanel({
 }
 
 /** A delete link that asks once more before acting (deletes can't be undone). */
-function ConfirmButton({ label, confirm, onConfirm }: { label: string; confirm: string; onConfirm(): void }) {
+export function ConfirmButton({ label, confirm, onConfirm }: { label: string; confirm: string; onConfirm(): void }) {
   const [asking, setAsking] = useState(false)
   if (!asking) {
     return (
@@ -314,7 +308,6 @@ export function VoicesTab() {
   // Slider values; null until moved, meaning the agent's own setting.
   const [thresholdSet, setThreshold] = useState<number | null>(null)
   const [gapSet, setGap] = useState<number | null>(null)
-  const [adding, setAdding] = useState(false)
 
   const load = useCallback(async () => {
     try {
@@ -405,6 +398,7 @@ export function VoicesTab() {
         <p className="hint">
           Up to {data?.max_samples ?? 5} samples per person, about a minute each. Samples in
           different languages help TalkIMS recognise people whichever language they speak.
+          Add or remove people on the People tab.
         </p>
         {data?.people.map((p) => {
           const full = p.samples.length >= data.max_samples
@@ -424,14 +418,6 @@ export function VoicesTab() {
                   >
                     Add sample
                   </button>
-                  <ConfirmButton
-                    label="Delete person"
-                    confirm={`Delete ${p.name} and ${p.samples.length} sample${p.samples.length === 1 ? '' : 's'}?`}
-                    onConfirm={guard(async () => {
-                      await api(`/people/${p.id}`, { method: 'DELETE' })
-                      await load()
-                    })}
-                  />
                 </span>
               </div>
               <p className="hint">
@@ -471,79 +457,7 @@ export function VoicesTab() {
             </div>
           )
         })}
-        {adding ? (
-          <AddPerson
-            data={data}
-            onDone={async (added) => {
-              setAdding(false)
-              if (added) await load()
-            }}
-            onError={setError}
-          />
-        ) : (
-          <button className="btn" onClick={() => setAdding(true)}>
-            Add person
-          </button>
-        )}
       </section>
     </div>
-  )
-}
-
-function AddPerson({
-  data,
-  onDone,
-  onError,
-}: {
-  data: Overview | null
-  onDone(added: boolean): Promise<void>
-  onError(message: string): void
-}) {
-  const [name, setName] = useState('')
-  const [roleId, setRoleId] = useState('')
-  const [siteId, setSiteId] = useState('')
-
-  async function submit(e: React.FormEvent) {
-    e.preventDefault()
-    try {
-      await api('/people', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, role_id: roleId || null, site_id: siteId || null }),
-      })
-      await onDone(true)
-    } catch (err) {
-      onError(err instanceof Error ? err.message : String(err))
-    }
-  }
-
-  return (
-    <form className="add-person" onSubmit={submit}>
-      <input placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} required />
-      <select value={roleId} onChange={(e) => setRoleId(e.target.value)}>
-        <option value="">Role (optional)</option>
-        {data?.roles.map((r) => (
-          <option key={r.id} value={r.id}>
-            {r.name}
-          </option>
-        ))}
-      </select>
-      <select value={siteId} onChange={(e) => setSiteId(e.target.value)}>
-        <option value="">Site (optional)</option>
-        {data?.sites.map((s) => (
-          <option key={s.id} value={s.id}>
-            {s.name}
-          </option>
-        ))}
-      </select>
-      <div className="row">
-        <button className="btn primary" type="submit" disabled={!name.trim()}>
-          Add
-        </button>
-        <button className="btn" type="button" onClick={() => void onDone(false)}>
-          Cancel
-        </button>
-      </div>
-    </form>
   )
 }

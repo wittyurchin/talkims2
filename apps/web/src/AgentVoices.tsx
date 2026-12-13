@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { COLLEAGUES_RENAMED } from './setup/SetupTab'
 import { type AgentVoicePicks, AGENT_VOICES_KEY, savedAgentVoices } from './voiceSession'
 
 // Voice picker: which Sarvam voice (a person) each agent speaks in. Saved on this device;
@@ -41,9 +42,13 @@ export function AgentVoices({ onSave }: { onSave(picks: AgentVoicePicks): Promis
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
-    fetch('/api/agent-voices')
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then(setCatalogue, () => setStatus('Could not load the voices. Is the API running?'))
+    const load = () =>
+      fetch('/api/agent-voices')
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .then(setCatalogue, () => setStatus('Could not load the voices. Is the API running?'))
+    load()
+    window.addEventListener(COLLEAGUES_RENAMED, load) // renamed on the Setup tab
+    return () => window.removeEventListener(COLLEAGUES_RENAMED, load)
   }, [])
 
   if (!catalogue) {

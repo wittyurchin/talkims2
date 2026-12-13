@@ -10,15 +10,21 @@ import {
   logout,
 } from './auth/identityApi'
 import { PinKeypad } from './auth/PinKeypad'
+import { PeopleTab } from './people/PeopleTab'
+import { SetupTab } from './setup/SetupTab'
 import { VoicesTab } from './voices/VoicesTab'
 
-type Tab = 'talk' | 'voices' | 'sign-in'
+type Tab = 'talk' | 'voices' | 'setup' | 'people' | 'sign-in'
+const LABELS = { talk: 'Talk', voices: 'Voices', setup: 'Setup', people: 'People' }
 
 // Tabs around the voice app. Talk (the agent) never waits for sign-in; Voices enrols and
-// tests voice samples; sign-in is optional. Talk stays mounted while another tab shows,
-// so switching tabs never cuts off a call.
+// tests voice samples; Setup links the business systems and names the AI colleagues;
+// People (admins) onboards employees; sign-in is optional. Talk stays mounted while
+// another tab shows, so switching tabs never cuts off a call.
 export function Shell({ children }: { children: ReactNode }) {
   const [tab, setTab] = useState<Tab>('talk')
+  const [back, setBack] = useState<Tab>('talk') // where sign-in returns to
+  const signIn = () => (setBack(tab), setTab('sign-in'))
   const [me, setMe] = useState<Identity | null>(null)
 
   useEffect(() => {
@@ -29,7 +35,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="auth-shell">
       <nav className="auth-bar">
         <span className="auth-actions" role="tablist">
-          {(['talk', 'voices'] as const).map((t) => (
+          {(['talk', 'voices', 'setup', 'people'] as const).map((t) => (
             <button
               key={t}
               role="tab"
@@ -37,7 +43,7 @@ export function Shell({ children }: { children: ReactNode }) {
               className={`auth-bar-btn ${tab === t ? 'selected' : ''}`}
               onClick={() => setTab(t)}
             >
-              {t === 'talk' ? 'Talk' : 'Voices'}
+              {LABELS[t]}
             </button>
           ))}
         </span>
@@ -49,19 +55,25 @@ export function Shell({ children }: { children: ReactNode }) {
             </button>
           </span>
         ) : (
-          <button className="auth-link" onClick={() => setTab('sign-in')}>
+          <button className="auth-link" onClick={signIn}>
             Sign in
           </button>
         )}
       </nav>
       {tab === 'voices' && <VoicesTab />}
+      {tab === 'setup' && (
+        <SetupTab canManage={!!me?.permissions.includes('setup.manage')} onSignIn={signIn} />
+      )}
+      {tab === 'people' && (
+        <PeopleTab canManage={!!me?.permissions.includes('people.manage')} onSignIn={signIn} />
+      )}
       {tab === 'sign-in' && (
         <LoginScreen
           onSignedIn={(i) => {
             setMe(i)
-            setTab('talk')
+            setTab(back)
           }}
-          onGuest={() => setTab('talk')}
+          onGuest={() => setTab(back)}
         />
       )}
       <div className="auth-app" hidden={tab !== 'talk'}>

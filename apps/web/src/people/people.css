@@ -1,0 +1,7 @@
+/* People tab. Shares the .voices layout (voices.css). */
+.voices .done { background: #e3f6e8; color: #11632b; padding: 10px 12px; border-radius: 10px; }
+.voices .accounts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.voices .chip { font-size: 0.8rem; padding: 2px 10px; border-radius: 999px; border: 1px solid; }
+.voices .chip.ok { color: #11632b; border-color: #b6e2c2; background: #f0faf3; }
+.voices .chip.missing { color: #a31515; border-color: #f2b8b8; background: #fff0f0; }
+.voices .chip.unknown { color: #6b7080; border-color: #d5d8de; background: #f5f6f8; }

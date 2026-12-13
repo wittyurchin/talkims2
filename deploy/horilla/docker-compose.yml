@@ -67,6 +67,29 @@ services:
         condition: service_healthy
     restart: "no"
 
+  # Creates employee logins for TalkIMS's People tab (accounts.py): Horilla's API can't.
+  horilla-accounts:
+    image: horilla/horilla-hr:2.5.0
+    command: ["python", "manage.py", "shell", "-c", "exec(open('/accounts.py').read())"]
+    environment:
+      HORILLA_SKIP_RELEASE_TASKS: "1"
+      HORILLA_PASSWORD: ${HORILLA_PASSWORD:-talkims-demo}
+      HORILLA_MCP_TOKEN: ${HORILLA_MCP_TOKEN:-talkims-demo-mcp-token-0123456789}
+      SECRET_KEY: ""
+      ALLOWED_HOSTS: localhost
+      DATABASE_URL: postgres://horilla:horilla@horilla-db:5432/horilla
+      DB_HOST: horilla-db
+      DB_INIT_PASSWORD: ${HORILLA_PASSWORD:-talkims-demo}
+    ports:
+      - "${HORILLA_ACCOUNTS_PORT:-9002}:9000"
+    volumes:
+      - ./accounts.py:/accounts.py:ro
+      - horilla-media:/app/media
+    depends_on:
+      horilla:
+        condition: service_healthy
+    restart: unless-stopped
+
   # Delegated mode: no login of its own; each tool call carries the employee's Horilla token.
   horilla-mcp:
     build: https://github.com/ByTusharGarg/horilla-mcp.git#d2ee2a9e519833528b3252885582f35cfd2fc5cd

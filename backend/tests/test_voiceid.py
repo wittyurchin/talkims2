@@ -80,16 +80,6 @@ def test_unclear_match_gives_no_name(client, fake_model):  # noqa: F811
     assert identify(client, tone(300))["match"] is None  # nobody close
 
 
-def test_add_person_then_enrol(client, fake_model):  # noqa: F811
-    overview = client.get("/api/voices").json()
-    role = overview["roles"][0]
-    person = client.post("/api/voices/people", json={"name": "Asha  Verma", "role_id": role["id"]})
-    assert person.json()["name"] == "Asha Verma" and person.json()["role"] == role["name"]
-    enrol(client, person.json()["id"], tone(250))
-    names = [p["name"] for p in client.get("/api/voices").json()["people"]]
-    assert "Asha Verma" in names
-
-
 def test_too_little_speech_is_rejected(client):  # noqa: F811
     silence = bytes(voiceid.RATE * 2 * 3)
     r = enrol(client, client.ids["ACM-002"], silence)
@@ -346,8 +336,12 @@ def test_agent_follows_whoever_is_speaking(monkeypatch):
     ]
 
 
-def test_delete_person_removes_samples_and_sessions(client, fake_model):  # noqa: F811
-    from test_identity import login
+def test_delete_person_removes_samples_and_sessions(client, fake_model, monkeypatch):  # noqa: F811
+    from test_identity import auth, login
+
+    from talkims.routes import people
+
+    monkeypatch.setattr(people, "_deactivate", lambda e: None)  # not the real Ravi's logins
 
     ravi = client.ids["ACM-002"]
     enrol(client, ravi, tone(200))
@@ -362,7 +356,8 @@ def test_delete_person_removes_samples_and_sessions(client, fake_model):  # noqa
             "spoken_at": "2026-12-11T10:00:00Z",
         },
     )
-    assert client.delete(f"/api/voices/people/{ravi}").status_code == 204
+    admin = auth(login(client, "ACM-001").json()["access_token"])
+    assert client.delete(f"/api/people/{ravi}", headers=admin).status_code == 204
     assert "Ravi Kumar" not in [p["name"] for p in client.get("/api/voices").json()["people"]]
     assert identify(client, tone(200))["ranking"] == []
     line = client.get("/api/conversations").json()[0]["lines"][0]
