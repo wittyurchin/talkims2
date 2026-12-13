@@ -163,7 +163,7 @@ def reset_pin(db: Session, admin: Identity, employee_id: uuid.UUID, new_pin: str
     e = db.get(Employee, employee_id)
     if e is None or e.tenant_id != admin.tenant_id:
         raise AuthError(404, "not_found", "No such employee.")
-    e.pin_hash, e.failed_attempts, e.locked_until = hash_pin(new_pin), 0, None
+    e.pin_hash, e.pin, e.failed_attempts, e.locked_until = hash_pin(new_pin), new_pin, 0, None
     db.execute(
         update(AuthSession)
         .where(AuthSession.employee_id == e.id, AuthSession.ended_at.is_(None))
