@@ -207,6 +207,12 @@ async def route(
     return Route(None, time.perf_counter() - started, error=error, raw=raw)
 
 
+async def warm(api_key: str, model: str) -> None:
+    """A throwaway request when the call starts, so the first routed turn finds the
+    connection to Gemini already open (about 0.3-0.5 s less). Never raises."""
+    await route("Hello", "general", Task(), [], api_key=api_key, model=model, timeout=5)
+
+
 @dataclass
 class Action:
     """What the application does with a decision."""

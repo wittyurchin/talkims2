@@ -460,6 +460,10 @@ class PrimaryAgent(VoiceAgent):
         self.session.on("user_state_changed", self.call.mark_speech)
         # A fixed greeting (no LLM call) proves the TTS path immediately on join.
         self.session.say(greeting(), allow_interruptions=True)
+        s = get_worker_settings()
+        assert s.google_api_key is not None  # required by WorkerSettings
+        key = s.google_api_key.get_secret_value()
+        self._warming = asyncio.create_task(router.warm(key, s.talkims_router_model))
 
 
 def colleague(capability: str, call: Call, chat_ctx: llm.ChatContext, note: str) -> VoiceAgent:
