@@ -41,6 +41,18 @@ async def sign_in(code: str) -> tuple[str, dict]:
     return body["access"], body["employee"]
 
 
+async def rest(code: str, method: str, path: str) -> Any:
+    """Horilla's REST API as this employee (for what horilla-mcp has no tool for)."""
+    token, _ = await sign_in(code)
+    url = f"{get_horilla_settings().horilla_url}{path}"
+    timeout = aiohttp.ClientTimeout(total=10)
+    async with aiohttp.ClientSession(timeout=timeout) as http:
+        async with http.request(method, url, headers={"Authorization": f"Bearer {token}"}) as r:
+            if r.status != 200:
+                raise ToolError("The HR system could not answer right now.")
+            return await r.json()
+
+
 class HorillaMCP(mcp.MCPServerHTTP):
     """horilla-mcp, each tool call made as the employee whose code `who()` gives now."""
 

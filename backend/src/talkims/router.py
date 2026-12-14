@@ -30,7 +30,8 @@ logger = logging.getLogger("talkims.router")
 INTENTS: dict[str, tuple[str, ...]] = {
     "inventory": ("check_stock", "raise_material_request", "check_request_status",
                   "inventory_question"),
-    "hr": ("check_leave_balance", "apply_for_leave", "check_leave_status", "leave_question"),
+    "hr": ("check_shift", "attendance", "check_leave_balance", "apply_for_leave",
+           "check_leave_status", "leave_question"),
     "general": ("help", "general_question"),
     "unknown": (),
 }  # fmt: skip

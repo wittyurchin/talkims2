@@ -30,8 +30,10 @@ DEFAULTS: dict[str, dict[str, str]] = {
     "hr": {
         "name": "Shruti",
         "role": "the HR specialist",
-        "handles": "the employee's leave balance, applying for leave, and the status of "
-        "leave requests, and the PIN the employee gives to confirm a leave application",
+        "handles": "the employee's shift and the machine they are assigned to, their "
+        "attendance (clocking in and out, attendance records), company holidays, their leave "
+        "balance, applying for leave, the status of leave requests, and the PIN the employee "
+        "gives to confirm a leave application",
     },
 }
 

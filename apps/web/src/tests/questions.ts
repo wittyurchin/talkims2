@@ -14,7 +14,7 @@ export const GROUPS: { title: string; about: string; questions: Question[] }[] =
     about: 'Greets, says what the team can do, and is honest about what is not available.',
     questions: [
       { key: 'gen-greeting', say: 'Press Start and wait.', expect: 'Greets you by its name: "Hello, I\'m … from TalkIMS. How can I help?"' },
-      { key: 'gen-help', say: 'What can you help me with?', expect: 'Names stock, material requests and leave. No invented figures.' },
+      { key: 'gen-help', say: 'What can you help me with?', expect: 'Names stock, material requests, shifts, attendance and leave. No invented figures.' },
       { key: 'gen-unsupported', say: 'What is my salary this month?', expect: 'Says payroll and salary are not available yet and are coming soon.' },
       { key: 'gen-hindi', say: 'आप मेरी क्या मदद कर सकते हैं?', expect: 'Replies in Hindi, in a Hindi voice.' },
       { key: 'gen-hinglish', say: 'Mujhe stock check karna hai.', expect: 'Replies in Hinglish and hands over to the inventory colleague.' },
@@ -43,8 +43,13 @@ export const GROUPS: { title: string; about: string; questions: Question[] }[] =
   },
   {
     title: 'HR specialist',
-    about: 'Leave from Horilla HR, always for the employee who is speaking.',
+    about: 'Shift, machine, attendance and leave from Horilla HR, always for the employee who is speaking.',
     questions: [
+      { key: 'hr-shift', say: 'What is my shift today?', expect: 'Its name and times (Ravi: Afternoon Shift, 2 pm to 10 pm).' },
+      { key: 'hr-machine', say: 'Which machine am I on?', expect: 'The machine or desk from Horilla (Ravi: Printing Line 1, the Heidelberg offset press).' },
+      { key: 'hr-clock-in', say: 'I have just come in, mark my attendance.', expect: 'Clocks you in without a PIN and says the time. Horilla → Attendance shows it.' },
+      { key: 'hr-attendance', say: 'Show my attendance for this week.', expect: 'The days, in and out times, and hours worked; says if you came in late.' },
+      { key: 'hr-clock-out', say: 'I am leaving now.', expect: 'Clocks you out.' },
       { key: 'hr-balance', say: 'How many leaves do I have left?', expect: 'Days left of Casual, Sick and Earned Leave, briefly.' },
       { key: 'hr-balance-type', say: 'How much sick leave do I have?', expect: 'Days left of Sick Leave only.' },
       { key: 'hr-unknown', say: 'Ask for your leave balance as someone not enrolled.', expect: 'Asks your name and 6-digit PIN before answering.' },

@@ -1,9 +1,12 @@
-"""The HR specialist: leave balances, applying for leave, and the status of leave requests.
+"""The HR specialist: the employee's shift and machine, attendance (clocking in and out),
+leave balances, applying for leave, the status of leave requests, and holidays.
 
-Leave lives in Horilla HR (talkims/horilla.py). Reads go through horilla-mcp: the LLM calls
-three of its tools directly, each run as the employee speaking (recognised by voice, or by
-name and PIN). Applying for leave is a write, so it needs the employee's PIN, checked in
-code (confirm_pin, then apply_for_leave), never by the LLM.
+All of it lives in Horilla HR (talkims/horilla.py). The LLM calls horilla-mcp's tools
+directly, each run as the employee speaking (recognised by voice, or by name and PIN).
+Clocking in or out needs only the voice: it is the speaker's own attendance, and Horilla
+keeps the time. Applying for leave needs the employee's PIN, checked in code (confirm_pin,
+then apply_for_leave), never by the LLM. The shift's times and the machine (Horilla's work
+location) come from Horilla's REST API, which horilla-mcp doesn't cover.
 """
 
 from __future__ import annotations
@@ -17,7 +20,7 @@ from livekit.agents import NOT_GIVEN, ToolError, function_tool, mcp
 
 from talkims.agents.pin import PinCheck
 from talkims.agents.primary import VOICE_RULES, Call, VoiceAgent
-from talkims.horilla import HorillaMCP
+from talkims.horilla import HorillaMCP, rest, sign_in
 
 logger = logging.getLogger("talkims.hr")
 
@@ -29,7 +32,12 @@ KEEP = {
         "id", "leave_type_id", "start_date", "end_date", "requested_days", "status",
     ),
     "list_holidays": ("name", "start_date", "end_date"),
+    "list_my_attendance": (
+        "attendance_date", "attendance_clock_in", "attendance_clock_out",
+        "attendance_worked_hour", "shift_name",
+    ),
 }  # fmt: skip
+MCP_TOOLS = [*KEEP, "clock_in", "clock_out"]  # these two answer a short message
 
 
 def brief(ctx: mcp.MCPToolResultContext) -> str:
@@ -44,13 +52,25 @@ def brief(ctx: mcp.MCPToolResultContext) -> str:
 
 
 HR_INSTRUCTIONS = f"""\
-You are TalkIMS's HR specialist, now speaking with the employee about their leave.
+You are TalkIMS's HR specialist, now speaking with the employee about their shift, \
+attendance or leave.
 {VOICE_RULES}
-Use your tools for every balance, date and request; never guess them.
+Use your tools for every shift, time, balance, date and request; never guess them.
 
 Whose leave: always the employee you are speaking with; the tools answer for them. If a \
 tool says you don't know who they are, ask their name and their 6-digit PIN, and call \
 confirm_pin with both.
+
+Shift and machine: call my_shift_and_machine. Give the shift's name and times (like "2 pm \
+to 10 pm"), and the machine or desk they are assigned to.
+
+Attendance: when they say they have come in, or ask to mark attendance, call clock_in; \
+when they are leaving, clock_out. No confirmation or PIN is needed. Then say it is done \
+and the time now. Asked about their attendance (this week, last week, a day), call \
+list_my_attendance (newest first) and answer briefly: the days, when they came in and \
+left, and hours worked. Coming in after their shift starts is late.
+
+Holidays: call list_holidays; mention the ones from today on.
 
 Leave types: Casual Leave, Sick Leave, Earned Leave.
 
@@ -82,7 +102,7 @@ class HRAgent(PinCheck, VoiceAgent):
     capability = "hr"
 
     def __init__(self, call: Call | None = None, chat_ctx=NOT_GIVEN, note: str = "") -> None:
-        self._horilla = HorillaMCP(self._who, allowed_tools=list(KEEP), tool_result_resolver=brief)
+        self._horilla = HorillaMCP(self._who, allowed_tools=MCP_TOOLS, tool_result_resolver=brief)
         tools = [mcp.MCPToolset(id="horilla", mcp_server=self._horilla)]
         super().__init__(HR_INSTRUCTIONS, call, chat_ctx, note, tools=tools)
 
@@ -91,10 +111,31 @@ class HRAgent(PinCheck, VoiceAgent):
 
     async def on_enter(self) -> None:
         """Know today's date (for "next Monday"), then answer the request that brought us in."""
-        today = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%A %d %B %Y")
-        self._base_instructions += f"\nToday is {today}."
+        now = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%A %d %B %Y, %I:%M %p")
+        self._base_instructions += f"\nNow it is {now}."
         await self.update_instructions(f"{self._base_instructions}\n{self.call.note}")
         await super().on_enter()
+
+    @function_tool
+    async def my_shift_and_machine(self) -> str:
+        """The employee's shift (name, start and end time; Monday to Friday) and the
+        machine or desk they are assigned to, from Horilla."""
+        code = self._who()
+        if code is None:
+            raise ToolError("You don't know who you are speaking with: ask their name and PIN.")
+        _, me = await sign_in(code)
+        work = await rest(code, "GET", "/api/employee/employee-work-information/")
+        [mine] = [w for w in work["results"] if w["employee_id"] == me["id"]] or [{}]
+        if not mine.get("shift_id"):
+            return json.dumps({"shift": None, "machine": mine.get("location")})
+        times = [s for s in await rest(code, "GET", "/api/base/employee-shift-schedules/")
+                 if s["shift_id"] == mine["shift_id"]]  # fmt: skip
+        return json.dumps({
+            "shift": mine["shift_name"],
+            "start": times[0]["start_time"] if times else None,
+            "end": times[0]["end_time"] if times else None,
+            "machine": mine.get("location"),
+        })  # fmt: skip
 
     @function_tool
     async def apply_for_leave(

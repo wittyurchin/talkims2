@@ -20,6 +20,7 @@ import random
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from django.contrib.auth.models import Permission
 from django.db import close_old_connections, transaction
 from base.models import EmployeeShift, EmployeeShiftDay, EmployeeShiftSchedule
 from employee.models import Employee, EmployeeWorkInformation
@@ -55,6 +56,10 @@ def ensure(code: str, name: str) -> None:
         )
     user.is_active = True
     user.save()
+    # What every employee may read: company holidays, their shift's times (as seed.py).
+    user.user_permissions.add(
+        *Permission.objects.filter(codename__in=("view_holidays", "view_employeeshiftschedule"))
+    )
     e = Employee.objects.filter(employee_user_id=user).first()
     if e is None:
         e = Employee.objects.create(
