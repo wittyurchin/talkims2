@@ -69,7 +69,7 @@ deploy/deploy.sh
 - **Every run:**
   - copies the working tree to the VM (ignored files such as `.env` are never copied; the server gets its own env file);
   - writes the server's env;
-  - runs `docker compose -f deploy/compose.server.yml up -d --build`.
+  - runs `docker compose -f deploy/compose.server.yml build`, then `up -d`: only services whose image changed restart.
 - **The app is served at `https://<ip>.sslip.io`.** Caddy gets a Let's Encrypt certificate for that name, so no domain is needed. Phones need HTTPS for the microphone.
 - **Horilla HR runs on the VM too, at `https://hr.<ip>.sslip.io`.** Sign in as `acm-001` (Priya) with `HORILLA_PASSWORD` from `.env.deploy`.
 - **InvenTree runs on the VM too, at `https://inventree.<ip>.sslip.io`.** Sign in as `talkims` with `INVENTREE_PASSWORD` from `.env.deploy`; the seed job fills it on first start.

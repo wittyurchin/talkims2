@@ -70,9 +70,11 @@ ssh_vm 'sudo mkdir -p /opt/talkims && sudo chown "$USER" /opt/talkims'
 git ls-files -z -co --exclude-standard | COPYFILE_DISABLE=1 tar --null -T - -czf - |
   "${GC[@]}" compute ssh "$VM" --zone "$ZONE" --command 'tar -xzf - -C /opt/talkims'
 "${GC[@]}" compute scp "$SERVER_ENV" "$VM:/opt/talkims/.env" --zone "$ZONE"
+# Build first, then up without --build: up --build recreates every built service, even
+# unchanged ones (InvenTree then restarts, ~20 s+). Plain up recreates only changed images.
 ssh_vm 'chmod 600 /opt/talkims/.env && cd /opt/talkims &&
-  sudo docker compose -f deploy/compose.server.yml --env-file .env up -d --build --remove-orphans &&
-  sudo docker compose -f deploy/compose.server.yml --env-file .env restart horilla-accounts &&
+  C="sudo docker compose -f deploy/compose.server.yml --env-file .env" &&
+  $C build && $C up -d --remove-orphans && $C restart horilla-accounts &&
   sudo docker image prune -f >/dev/null'
 
 echo
