@@ -30,13 +30,13 @@ def test_a_turn_of_the_lesson_is_not_routed():
     maya = primary.PrimaryAgent()
     maya.call.lesson = 1
     ctx = llm.ChatContext()
-    message = llm.ChatMessage(role="user", content=["Order 10 kraft reels"])
+    message = llm.ChatMessage(role="user", content=["I made 100 boxes"])
     with (
         mock.patch.object(primary.VoiceAgent, "_route") as route,
         mock.patch.object(primary.VoiceAgent, "_recognise", mock.AsyncMock()),
     ):
         asyncio.run(maya.on_user_turn_completed(ctx, message))
-    route.assert_not_called()  # Ravi never takes the turn, so no request can be raised
+    route.assert_not_called()  # Ravi never takes the turn, so nothing can be reported
     assert ctx.items[-1].text_content == lesson.step_note(1)
 
 
@@ -60,9 +60,9 @@ def test_maya_teaches_the_lesson(monkeypatch):
             turns = []
             for text in [
                 "Mujhe sikhao yeh kaise use karte hain.",
-                "Kraft reel kitna hai stock mein?",
-                "Das kraft reel mangwa do.",
-                "Haan, kar do.",
+                "Aaj kya banana hai?",
+                "Maine sau box banaye.",
+                "Haan, save kar do.",
                 "Nahi, yeh galat hai.",
                 "Haan, samajh gaya.",
             ]:
@@ -72,7 +72,7 @@ def test_maya_teaches_the_lesson(monkeypatch):
     start, ask, request, yes, no, pin = asyncio.run(conversation())
     assert start[0] == ["start_lesson"] and start[2] == 0, start
     assert ask[0] == ["lesson_step_done"] and ask[2] == 1, ask
-    assert request[0] == [] and "10" in request[1], request  # read back, nothing raised
-    assert yes[0] == ["lesson_step_done"] and "50" in yes[1], yes  # the wrong one, on purpose
+    assert request[0] == [] and "100" in request[1], request  # read back, nothing saved
+    assert yes[0] == ["lesson_step_done"] and "500" in yes[1], yes  # the wrong one, on purpose
     assert no[0] == ["lesson_step_done"] and "PIN" in no[1].upper(), no
     assert pin[0] == ["lesson_step_done"] and pin[2] is None, pin

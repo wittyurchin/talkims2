@@ -16,34 +16,36 @@ from talkims import colleagues
 STEPS = (
     (
         "Asking. Tell them they can ask the way they would ask a colleague, in their own "
-        "language, and to try it now: ask how much kraft reel is in stock.",
-        "they ask about the stock of any item. Then, without giving any number, say that "
-        "in a real call {inventory} answers with the live figure.",
+        "language, and to try it now: ask what is to be made today.",
+        "they ask what is to be made, or about the stock of any item. Then, without "
+        "giving any order, item or number, say that in a real call {inventory} answers "
+        "with the live orders and stock.",
     ),
     (
-        "Saying yes. Tell them nothing is ever created until they say yes. Ask them to "
-        "try: ask for 10 kraft reels. When they do, read it back in one sentence ('10 "
-        "kraft reels, shall I raise it?') and wait.",
+        "Saying yes. Tell them nothing is ever saved until they say yes. Ask them to try "
+        "reporting production: say that they made 100 boxes. When they do, read it back "
+        "in one sentence ('100 boxes made, shall I save it?') and wait.",
         "they clearly say yes (yes, haan, kar do) to your read-back.",
     ),
     (
         "Saying no. Tell them that if you ever read something back wrong, a no stops it. "
-        "Then read back a wrong request on purpose ('50 kraft reels, shall I raise it?') "
+        "Then read back a wrong report on purpose ('500 boxes made, shall I save it?') "
         "and wait.",
-        "they clearly say no (no, nahi, galat hai). Then say nothing was raised.",
+        "they clearly say no (no, nahi, galat hai). Then say nothing was saved.",
     ),
     (
-        "The PIN. Tell them that before a real request or leave application is created, "
-        "the colleague asks for their 6-digit PIN, which they can say or type on the "
-        "keypad. Do not ask for a PIN now. Ask if that is clear.",
+        "The PIN. Tell them that before anything real is saved (a production report, a "
+        "material request or a leave application), the colleague asks once in the call "
+        "for their 6-digit PIN, which they can say or type on the keypad. Do not ask for "
+        "a PIN now. Ask if that is clear.",
         "they say it is clear.",
     ),
 )
 
 OVER = (
-    "The lesson is over. Tell them they are ready, that {inventory} handles stock and "
-    "material requests and {hr} handles leave, and that from now on everything is real. "
-    "Then ask what they need."
+    "The lesson is over. Tell them they are ready, that {inventory} handles stock, "
+    "material requests and production and {hr} handles leave, and that from now on "
+    "everything is real. Then ask what they need."
 )
 STOPPED = "The lesson is stopped; from now on everything is real. Ask what they need."
 
@@ -57,7 +59,7 @@ def step_note(step: int) -> str:
     do, done = STEPS[step]
     return _names(
         f"Practice lesson, step {step + 1} of {len(STEPS)}. Nothing in it is real: never "
-        "say anything was created or sent, and never give a stock or leave figure. One "
+        "say anything was saved or sent, and never give a stock, order or leave figure. One "
         f"or two short sentences per reply.\n{do}\nThe step is done when {done} As soon "
         "as it is done, call lesson_step_done and say what it returns. If they said "
         "something else, tell them kindly what to say and let them try again. If they "
