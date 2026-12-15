@@ -59,13 +59,13 @@ Open https://localhost:5173 and accept the self-signed certificate. From a phone
 
 ## Deploy to a server
 
-`deploy/deploy.sh` puts the whole app on one Google Compute Engine VM in the `procurable-dev` project. The VM is an e2-standard-2 (2 vCPU, 8 GB) in Mumbai, running Docker Compose. Run it from the repo root with the same `.env`; re-run it to ship new code:
+`deploy/deploy.sh` puts the whole app on one Google Compute Engine VM in the `procurable-dev` project. The VM is an e2-medium (2 shared vCPU, 4 GB, plus a 4 GB swap file) in Mumbai, running Docker Compose. Run it from the repo root with the same `.env`; re-run it to ship new code:
 
 ```bash
 deploy/deploy.sh
 ```
 
-- **First run:** creates a static IP, a firewall rule for ports 80 and 443, and the VM, then installs Docker on the VM.
+- **First run:** creates a static IP, a firewall rule for ports 80 and 443, and the VM, then installs Docker and adds the swap file on the VM.
 - **Every run:**
   - copies the working tree to the VM (ignored files such as `.env` are never copied; the server gets its own env file);
   - writes the server's env;
@@ -73,11 +73,11 @@ deploy/deploy.sh
 - **The app is served at `https://<ip>.sslip.io`.** Caddy gets a Let's Encrypt certificate for that name, so no domain is needed. Phones need HTTPS for the microphone.
 - **Horilla HR runs on the VM too, at `https://hr.<ip>.sslip.io`.** Sign in as `acm-001` (Priya) with `HORILLA_PASSWORD` from `.env.deploy`.
 - **InvenTree runs on the VM too, at `https://inventree.<ip>.sslip.io`.** Sign in as `talkims` with `INVENTREE_PASSWORD` from `.env.deploy`; the seed job fills it on first start.
-- **Access code, database password, InvenTree and Horilla passwords, MCP token:** generated into `.env.deploy` (gitignored) on the first run. Share the access code with demo users.
+- **Access code, database password, InvenTree and Horilla passwords, MCP token:** generated on the first run into `.env.deploy` (gitignored) in the main checkout, which every worktree uses. Share the access code with demo users. If that file is missing while the VM exists, `deploy.sh` stops instead of making new secrets.
 - **Agent name:** the server worker uses its own, `talkims-agent-talkims`, so local dev workers never take its calls.
-- **Overrides:** `PROJECT`, `ZONE`, `VM` and `MACHINE`. For example, `MACHINE=e2-medium` gives 4 GB at about half the cost, but its shared CPU can make voice stutter.
+- **Overrides:** `PROJECT`, `ZONE`, `VM` and `MACHINE`. The e2-medium idles at about 3 GB, and its shared CPU can make voice stutter. InvenTree comes back in under a minute after a restart, but takes 6+ minutes after a deploy that changes its image. For a live demo, resize to `c3-standard-4` (stop the VM, `gcloud compute instances set-machine-type`, start it).
 
-Logs: `gcloud compute ssh talkims --zone asia-south1-a --project procurable-dev --command "cd /opt/talkims && sudo docker compose -f deploy/compose.server.yml logs -f"`.
+Logs: `gcloud compute ssh talkims --zone asia-south1-b --project procurable-dev --command "cd /opt/talkims && sudo docker compose -f deploy/compose.server.yml logs -f"`.
 
 ## Run without Docker (three terminals)
 
