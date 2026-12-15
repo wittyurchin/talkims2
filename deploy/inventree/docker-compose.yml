@@ -10,13 +10,15 @@ name: talkims-inventree
 services:
   inventree:
     build: .
-    # The image's own start command, after collecting the web UI's files (~20 s): without
-    # them /web shows only "INVE-E1". The server reads them once, at start.
+    # The image's own start command, after collecting the web UI's files: without them /web
+    # shows only "INVE-E1". They live on the data volume, so they are collected only when
+    # the image changed (6+ minutes on the e2-medium VM); a plain restart skips it.
     command:
       - sh
       - -c
       - >-
-        invoke static &&
+        { cmp -s /home/inventree/static.stamp $${INVENTREE_STATIC_ROOT}/.stamp ||
+        { invoke static && cp /home/inventree/static.stamp $${INVENTREE_STATIC_ROOT}/.stamp; }; } &&
         exec gunicorn -c ./gunicorn.conf.py InvenTree.wsgi
         -b $${INVENTREE_WEB_ADDR}:$${INVENTREE_WEB_PORT}
         --chdir $${INVENTREE_BACKEND_DIR}/InvenTree
