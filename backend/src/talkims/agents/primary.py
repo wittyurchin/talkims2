@@ -10,6 +10,8 @@ things happen at once:
   the turn is handed straight to them (LiveKit's update_agent): no colleague decides
   handoffs, and none goes through the general colleague.
 All colleagues share the call's state (Call).
+A recognised employee's memory of earlier calls (agents.memory) is part of the
+speaker note, so every colleague has it.
 """
 
 from __future__ import annotations
@@ -23,11 +25,21 @@ from datetime import UTC, datetime
 
 import aiohttp
 from livekit import rtc
-from livekit.agents import NOT_GIVEN, Agent, StopResponse, get_job_context, llm, stt
+from livekit.agents import (
+    NOT_GIVEN,
+    Agent,
+    StopResponse,
+    ToolError,
+    function_tool,
+    get_job_context,
+    llm,
+    stt,
+)
 from livekit.agents.voice.events import FunctionToolsExecutedEvent, UserStateChangedEvent
 
 from talkims import agent_voices, colleagues, router
 from talkims.agents.ending import end_call_tool
+from talkims.agents.memory import earlier_calls_text, memory_note
 from talkims.platform.config import get_worker_settings
 
 logger = logging.getLogger("talkims.voice")
@@ -80,6 +92,13 @@ address them by name naturally, like a colleague who recognises a familiar voice
 such a note you don't know who they are: never guess a name. Recognition is not \
 verification, so it never unlocks anything.
 """
+
+# After a change of speaker. Without the earlier person's name: it would invite the LLM
+# to use it for the new one.
+OTHER_PERSON = (
+    "Someone else spoke earlier in this call: never tell this person anything of theirs, "
+    "no requests, references or details, not even as an example."
+)
 
 GENERAL_INSTRUCTIONS = f"""\
 You are the general assistant of TalkIMS, a voice assistant for employees of an \
@@ -305,14 +324,23 @@ class VoiceAgent(Agent):
         if (now or {}).get("employee_id") == current:
             return
         if now:
+            last_call = await self._get(
+                "/api/conversations/memory",
+                params={"employee_id": now["employee_id"], "room": self.call.room or ""},
+            )
+            remembered = memory_note(last_call, now["name"])
             self.call.note = (
                 f"Voice recognition: the person speaking sounds like {now['name']}"
                 + (f", {now['role']}" if now["role"] else "")
                 + f", {now['organisation']}."
                 + (f" Their site is {now['site']}." if now["site"] else "")
+                + (f"\n{remembered}" if remembered else "")
             )
+            if before:  # the call so far holds another person's requests and details
+                self.call.note += f"\n{OTHER_PERSON}"
             say = (
-                " Greet them by name in this reply."
+                " Greet them by name in this reply"
+                + (", welcoming them back." if last_call else ".")
                 if before is None
                 else f" This is a different person from {before['name']}: from now on, call "
                 f"them {now['name']}, never {before['name']}."
@@ -321,6 +349,8 @@ class VoiceAgent(Agent):
             self.call.note = (
                 "Voice recognition: you don't know who is speaking now. Don't use a name."
             )
+            if before:
+                self.call.note += f" {OTHER_PERSON}"
             say = f" The voice no longer sounds like {before['name']}: don't call them that."
         logger.info("voice: speaker %s -> %s", (before or {}).get("name"), (now or {}).get("name"))
         turn_ctx.add_message(role="system", content=self.call.note + say)  # stays in the history
@@ -431,6 +461,39 @@ class VoiceAgent(Agent):
         except (aiohttp.ClientError, TimeoutError):
             logger.warning("api unreachable at %s", url)
         return None
+
+    async def _get(self, path: str, params: dict) -> dict | list | None:
+        url = f"{get_worker_settings().talkims_api_url}{path}"
+        try:
+            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=3)) as http:
+                async with http.get(url, params=params) as r:
+                    if r.status == 200:
+                        return await r.json()
+                    logger.warning("api %s answered %s", path, r.status)
+        except (aiohttp.ClientError, TimeoutError):
+            logger.warning("api unreachable at %s", url)
+        return None
+
+    @function_tool
+    async def earlier_calls(self, topic: str | None = None) -> str:
+        """What was said in earlier calls with the employee you are speaking with: about a
+        topic, or (no topic) in the last call. Never for whether a request is pending or
+        approved: the inventory and HR colleagues check that live.
+
+        Args:
+            topic: A few key words, e.g. "cement shortage". Omit for the last call.
+        """
+        employee_id = (self.call.speaker or {}).get("employee_id")
+        if not employee_id:  # never by a name the caller says
+            return (
+                "You don't know who is speaking, so you can't look at earlier calls. "
+                "Say so briefly; don't ask for their name for this."
+            )
+        params = {"employee_id": employee_id, "topic": topic or "", "room": self.call.room or ""}
+        found = await self._get("/api/conversations/search", params=params)
+        if found is None:
+            raise ToolError("The TalkIMS server is not reachable right now.")
+        return earlier_calls_text(found)
 
     async def _identify(self, pcm: bytes, current: str | None) -> dict | None:
         """The api's answer ({ranking, match}), or None if it had none."""
