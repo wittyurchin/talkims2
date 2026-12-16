@@ -128,7 +128,8 @@ conversation so far. Set capability to general.
 - unsupported: they want something no colleague handles (for example payroll, salary, \
 invoices, travel, IT). Set capability to general.
 - Questions about what the team can do, or what else they can get help with, belong to \
-the general colleague.
+the general colleague. So does asking how to use TalkIMS, how to speak to it, or to be \
+taught or shown ("kaise bolun", "sikhao"): intent help.
 - intent: the closest of the listed intents for the colleague you choose; \
 talk_to_colleague when they only ask for a colleague or department, ambiguous with \
 clarify, unsupported with unsupported, acknowledgement for "ok", "hmm", thanks.

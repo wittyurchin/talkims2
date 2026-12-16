@@ -27,6 +27,7 @@ from livekit.agents import NOT_GIVEN, Agent, StopResponse, get_job_context, llm,
 from livekit.agents.voice.events import FunctionToolsExecutedEvent, UserStateChangedEvent
 
 from talkims import agent_voices, colleagues, router
+from talkims.agents import lesson
 from talkims.agents.ending import end_call_tool
 from talkims.platform.config import get_worker_settings
 
@@ -94,6 +95,11 @@ payroll, salary, attendance, invoices or other business data. Say these are comi
 
 If you did not understand the person, ask them to repeat.
 
+Teaching: if the employee asks how to use TalkIMS, how to speak to you, or to be taught \
+or shown ("how do I use this", "kaise bolun", "sikhao", "samajh nahi aaya"), call \
+start_lesson and say what it returns. During the lesson a note tells you the current \
+step: do only that step.
+
 If you were cut off and the person only said an acknowledgement such as "hmm", "haan", \
 "ok" or "achha", they are listening, not asking anything: continue your previous answer \
 from where it stopped, without apologising, restarting or repeating what you already said. \
@@ -129,6 +135,7 @@ class Call:
     pin_ok: dict | None = None
     task: router.Task = field(default_factory=router.Task)  # for the router
     tool_ran: bool = False  # a business tool answered since the employee last spoke
+    lesson: int | None = None  # the step of the practice lesson being taught (lesson.py)
     # The conversation for the router: (role, text), role "user" or the colleague's capability.
     lines: list[tuple[str, str]] = field(default_factory=list)
 
@@ -191,6 +198,10 @@ class VoiceAgent(Agent):
         """Recognise the voice and route the turn, at the same time. If another colleague
         should answer, hand the turn to them; else this colleague answers."""
         text = (new_message.text_content or "").strip()
+        if self.call.lesson is not None:  # practice: no routing, so no specialist, no tools
+            await self._recognise(turn_ctx)
+            turn_ctx.add_message(role="system", content=lesson.step_note(self.call.lesson))
+            return
         _, route = await asyncio.gather(self._recognise(turn_ctx), self._route(text))
         action = router.policy(route, self.capability)
         d = route.decision
@@ -443,8 +454,8 @@ class VoiceAgent(Agent):
         return result
 
 
-class PrimaryAgent(VoiceAgent):
-    """The general colleague, who also starts every call."""
+class PrimaryAgent(lesson.Teaches, VoiceAgent):
+    """The general colleague, who also starts every call and teaches the lesson."""
 
     capability = "general"
 
