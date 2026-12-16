@@ -312,20 +312,20 @@ def test_agent_follows_whoever_is_speaking(monkeypatch):
     notes, shown = turn(meera)
     assert "Meera Iyer" in notes and "never Ravi Kumar" in notes
     assert json.loads(shown)["name"] == "Meera Iyer"
-    instructions = agent.update_instructions.await_args.args[0]
-    assert "Meera Iyer" in instructions and "Ravi Kumar" not in instructions
-    assert "Chennai Site" in instructions
+    assert "Chennai Site" in notes
+    # The note stays in the history; the instructions never change (prompt caching).
+    agent.update_instructions.assert_not_awaited()
+    assert "Meera" not in agent.instructions
     # 5. The specialists share the same call, so they see Meera after a handoff...
     inventory, hr = InventoryAgent(agent.call), HRAgent(agent.call)
     assert inventory.call.speaker == hr.call.speaker == meera
-    assert "Meera Iyer" in inventory.instructions
     # 4. ...and when an unknown voice speaks to the HR specialist, nobody is named any more.
     monkeypatch.setattr(hr, "_identify", identify)
     monkeypatch.setattr(hr, "_post", fake_post)
     notes, shown = turn(None, on=hr, said="who am I?")
     assert "don't know who is speaking" in notes and "Meera" in notes
     assert shown == "" and agent.call.speaker is None
-    assert "Meera" not in hr.update_instructions.await_args.args[0]
+    hr.update_instructions.assert_not_awaited()
     # 6. Each line is saved under whoever was speaking when it was said.
     assert [(p["text"], p["employee_id"]) for p in posted] == [
         ("hello", "e-ravi"),

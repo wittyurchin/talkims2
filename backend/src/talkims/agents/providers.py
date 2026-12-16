@@ -7,6 +7,8 @@ current models (e.g. Sarvam realtime STT defaults to saaras:v3-realtime).
 
 from __future__ import annotations
 
+import uuid
+
 from livekit.agents import llm, stt, tts
 from livekit.plugins import anthropic, google, sarvam
 
@@ -58,6 +60,15 @@ def build_llm(settings: WorkerSettings) -> llm.LLM:
         return anthropic.LLM(
             model=settings.talkims_llm_model,
             api_key=settings.anthropic_api_key.get_secret_value(),
+        )
+    if settings.talkims_llm_provider == "sarvam":
+        assert settings.sarvam_api_key is not None
+        return sarvam.LLM(
+            model=settings.talkims_llm_model,
+            api_key=settings.sarvam_api_key.get_secret_value(),
+            # One id per call (build_llm runs once per session): Sarvam routes the call's
+            # requests together, so each reuses the cached prefix of the last.
+            extra_headers={"x-session-affinity": str(uuid.uuid4())},
         )
     raise ValueError(f"unsupported LLM provider: {settings.talkims_llm_provider}")
 

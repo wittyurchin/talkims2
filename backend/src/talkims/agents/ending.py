@@ -58,7 +58,9 @@ def end_call_tool() -> EndCallTool:
         extra_description=END_CALL_RULES,
         end_instructions="Say a short, warm goodbye in the language the caller is using.",
         delete_room=False,  # the session already deletes the room when it closes
-        ignore_on_enter=True,  # never hang up while greeting
+        # Listed on every request, on_enter too: a tool list that changes between requests
+        # misses the prompt cache. (The greeting is session.say, not the LLM.)
+        ignore_on_enter=False,
         on_tool_called=_on_end_call,
     )
 
