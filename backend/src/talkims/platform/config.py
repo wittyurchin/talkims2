@@ -86,7 +86,7 @@ class ColleagueSettings(BaseSettings):
         return {} if isinstance(v, str) and not v.strip() else v
 
 
-ReasoningProvider = Literal["google", "anthropic"]
+ReasoningProvider = Literal["google", "anthropic", "sarvam"]
 SpeechProvider = Literal["sarvam"]
 
 
@@ -147,6 +147,8 @@ class WorkerSettings(LiveKitSettings):
             missing.append(
                 "GOOGLE_API_KEY (required by the router, and by TALKIMS_LLM_PROVIDER=google)"
             )
+        if self.talkims_llm_provider == "sarvam" and not self.sarvam_api_key:
+            missing.append("SARVAM_API_KEY (required by TALKIMS_LLM_PROVIDER=sarvam)")
         if self.talkims_llm_provider == "anthropic" and not self.anthropic_api_key:
             missing.append("ANTHROPIC_API_KEY (required by TALKIMS_LLM_PROVIDER=anthropic)")
         if missing:

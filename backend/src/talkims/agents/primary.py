@@ -168,11 +168,14 @@ class VoiceAgent(Agent):
         tools=(),
     ) -> None:
         self.call = call or Call()
+        # Instructions stay fixed once a colleague starts answering, so each request starts
+        # the same as the last and hits the provider's prompt cache. Who is speaking goes
+        # in the history as a system message instead (_recognise, and the handoff).
         instructions = f"{instructions}\n{colleagues.introduction(self.capability)}"
         self._base_instructions = instructions
         self._note = note  # the router's instruction for the turn this colleague takes over
         super().__init__(
-            instructions=f"{instructions}\n{self.call.note}".strip(),
+            instructions=instructions,
             chat_ctx=chat_ctx,
             # any colleague can hang up on goodbye (ending.py); plus e.g. an MCP toolset
             tools=[end_call_tool(), *tools],
@@ -206,6 +209,8 @@ class VoiceAgent(Agent):
             exclude_instructions=True, exclude_function_call=True, exclude_handoff=True
         )
         chat_ctx.insert(new_message)
+        if self.call.note:  # the copy drops system messages: keep who is speaking
+            chat_ctx.add_message(role="system", content=self.call.note)
         self.session.update_agent(colleague(action.capability, self.call, chat_ctx, action.note))
         # The session drops a stopped turn's message: record it here (transcript, latency).
         self._record(new_message)
@@ -318,8 +323,7 @@ class VoiceAgent(Agent):
             )
             say = f" The voice no longer sounds like {before['name']}: don't call them that."
         logger.info("voice: speaker %s -> %s", (before or {}).get("name"), (now or {}).get("name"))
-        turn_ctx.add_message(role="system", content=self.call.note + say)
-        await self.update_instructions(f"{self._base_instructions}\n{self.call.note}")
+        turn_ctx.add_message(role="system", content=self.call.note + say)  # stays in the history
         shown = json.dumps({"name": now["name"], "score": now["score"]}) if now else ""
         room = get_job_context().room
         await room.local_participant.set_attributes({"talkims.speaker": shown})

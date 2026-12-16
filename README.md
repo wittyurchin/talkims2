@@ -194,6 +194,12 @@ Every turn logs one `route <from>: '<text>' -> <to> (<decision>/<intent> <confid
 - Tests: `tests/test_routing.py` (schema, policy, failures, handoffs; plus a real-LLM Hinglish/Hindi conversation). Voice: `simulations/colleagues.yaml`.
 - Benchmark: `backend/benchmarks/routing/` — `test.jsonl` (173 turns, written and labelled without seeing the router), `speech.py` (speaks them with Sarvam TTS and transcribes them with the worker's STT settings into `stt.jsonl`), `run.py` (router vs the old handoff design, `results.json`). Files named `@heldout` are the first, untouched run; after it, the colleagues' descriptions gained the reference formats (a miss seen in that run), so the later run is no longer held out. The benchmark turns were written for the earlier demo data (cement at Pune Site, MR-/LR- references), before inventory and HR moved to InvenTree and Horilla.
 
+## LLM: prompt caching
+
+Every request resends the colleague's instructions, tool definitions and the whole call so far, so input tokens are most of the LLM cost. Both providers bill a request's unchanged start (prefix) at a cached rate, so a colleague's **instructions and tool list never change mid-call**. Anything that changes goes in the history as a system message: who is speaking (`primary.py`, `_recognise`, and on a handoff) and the router's notes. `end_call` is listed on every request, `on_enter` too (`ending.py`).
+- **Gemini** (`TALKIMS_LLM_PROVIDER=google`): implicit caching, automatic, no setting. Cached input costs 5% of the normal rate on Gemini 4 and 10% on 3.5 Flash-Lite. Gemini 4 needs at least 4,096 input tokens, always bills the last ~2,050 tokens at the full rate, and only moves its cached point forward once a call has grown by 2,050+ tokens. Explicit caching (`cachedContents`) isn't available on Gemini 4, and isn't needed. The usage field is `cached_content_token_count`.
+- **Sarvam** (`TALKIMS_LLM_PROVIDER=sarvam`, e.g. `sarvam-105b`): automatic prefix caching. Each call sends one `x-session-affinity` id (`providers.py`), so its requests reach the server that holds its cache. Cached input costs ₹0.25/M vs ₹10/M. The usage field is `prompt_tokens_details.cached_tokens`.
+
 ## Barge-in testing
 
 Interruption is tested with LiveKit's own tooling. The only custom code is the timing

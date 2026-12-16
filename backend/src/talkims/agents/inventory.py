@@ -177,7 +177,7 @@ class InventoryAgent(PinCheck, VoiceAgent):
         )
         stores = "; ".join(f"{name}: location id {pk}" for pk, name in self._stores.items())
         self._base_instructions += f"\nItems: {items}.\nStores: {stores}."
-        await self.update_instructions(f"{self._base_instructions}\n{self.call.note}")
+        await self.update_instructions(self._base_instructions)
         await super().on_enter()
 
     @function_tool
