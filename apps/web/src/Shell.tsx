@@ -10,16 +10,17 @@ import {
   logout,
 } from './auth/identityApi'
 import { PinKeypad } from './auth/PinKeypad'
+import { ManualsTab } from './manuals/ManualsTab'
 import { PeopleTab } from './people/PeopleTab'
 import { SetupTab } from './setup/SetupTab'
 import { TestsTab } from './tests/TestsTab'
 import { VoicesTab } from './voices/VoicesTab'
 
-type Tab = 'talk' | 'voices' | 'setup' | 'people' | 'tests' | 'sign-in'
-const LABELS = { talk: 'Talk', voices: 'Voices', setup: 'Setup', people: 'People', tests: 'Tests' }
+type Tab = 'talk' | 'voices' | 'manuals' | 'setup' | 'people' | 'tests' | 'sign-in'
+const LABELS = { talk: 'Talk', voices: 'Voices', manuals: 'Manuals', setup: 'Setup', people: 'People', tests: 'Tests' }
 
 // Tabs around the voice app. Talk (the agent) never waits for sign-in; Voices enrols and
-// tests voice samples; Setup links the business systems and names the AI colleagues;
+// tests voice samples; Manuals holds the documents the maintenance colleague answers from; Setup links the business systems and names the AI colleagues;
 // People (admins) onboards employees; Tests lists what to try on a call; sign-in is optional. Talk stays mounted while
 // another tab shows, so switching tabs never cuts off a call.
 export function Shell({ children }: { children: ReactNode }) {
@@ -36,7 +37,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="auth-shell">
       <nav className="auth-bar">
         <span className="auth-actions" role="tablist">
-          {(['talk', 'voices', 'setup', 'people', 'tests'] as const).map((t) => (
+          {(['talk', 'voices', 'manuals', 'setup', 'people', 'tests'] as const).map((t) => (
             <button
               key={t}
               role="tab"
@@ -62,6 +63,7 @@ export function Shell({ children }: { children: ReactNode }) {
         )}
       </nav>
       {tab === 'voices' && <VoicesTab />}
+      {tab === 'manuals' && <ManualsTab />}
       {tab === 'setup' && (
         <SetupTab canManage={!!me?.permissions.includes('setup.manage')} onSignIn={signIn} />
       )}

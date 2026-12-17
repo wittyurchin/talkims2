@@ -6,13 +6,13 @@ import './setup.css'
 /** Fired after the colleagues are renamed, so the Talk page's voice picker reloads. */
 export const COLLEAGUES_RENAMED = 'talkims:colleagues-renamed'
 
-type Capability = 'general' | 'inventory' | 'hr'
+type Capability = 'general' | 'inventory' | 'hr' | 'maintenance'
 interface Setup {
   links: { inventree: string; hr: string }
   colleagues: Record<Capability, { name: string; role: string }>
 }
 
-const ORDER: Capability[] = ['general', 'inventory', 'hr']
+const ORDER: Capability[] = ['general', 'inventory', 'hr', 'maintenance']
 // "the HR specialist" -> "HR specialist"
 const role = (r: string) => r.replace(/^the /, '').replace(/^./, (c) => c.toUpperCase())
 
@@ -48,7 +48,12 @@ export function SetupTab({ canManage, onSignIn }: { canManage: boolean; onSignIn
 
   function show(s: Setup) {
     setSetup(s)
-    setNames({ general: s.colleagues.general.name, inventory: s.colleagues.inventory.name, hr: s.colleagues.hr.name })
+    setNames({
+      general: s.colleagues.general.name,
+      inventory: s.colleagues.inventory.name,
+      hr: s.colleagues.hr.name,
+      maintenance: s.colleagues.maintenance.name,
+    })
   }
 
   useEffect(() => {

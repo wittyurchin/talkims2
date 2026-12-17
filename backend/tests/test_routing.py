@@ -98,7 +98,12 @@ def test_router_sees_the_task_and_conversation_never_identity():
 
 
 def test_colleagues_are_configurable(monkeypatch):
-    assert [colleagues.name(c) for c in colleagues.CAPABILITIES] == ["Maya", "Ravi", "Shruti"]
+    assert [colleagues.name(c) for c in colleagues.CAPABILITIES] == [
+        "Maya",
+        "Ravi",
+        "Shruti",
+        "Vikram",
+    ]
     renamed = colleagues.configure({"hr": {"name": "Priya"}})
     assert renamed["hr"]["name"] == "Priya" and renamed["hr"]["role"] == "the HR specialist"
     for bad in [{"payroll": {"name": "Anil"}}, {"hr": {"name": "Ravi"}}, {"hr": {"name": " "}}]:

@@ -7,7 +7,7 @@ import { type AgentVoicePicks, AGENT_VOICES_KEY, savedAgentVoices } from './voic
 
 interface Catalogue {
   agents: Record<string, string> // agent -> default person
-  names: Record<string, string> // agent -> colleague name (Maya, Ravi, Shruti)
+  names: Record<string, string> // agent -> colleague name (Maya, Ravi, Shruti, Vikram)
   people: Record<string, string[]> // person -> languages they have a voice in
 }
 
@@ -15,6 +15,7 @@ const AGENTS: [string, string][] = [
   ['general', 'General'],
   ['inventory', 'Inventory'],
   ['hr', 'HR'],
+  ['maintenance', 'Maintenance'],
 ]
 const LANGUAGES: Record<string, string> = {
   en: 'English',

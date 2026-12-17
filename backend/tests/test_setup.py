@@ -13,11 +13,12 @@ def test_links_and_names(client):  # noqa: F811
         "general": "Maya",
         "inventory": "Ravi",
         "hr": "Shruti",
+        "maintenance": "Vikram",
     }
 
 
 def test_only_an_admin_renames_and_every_call_uses_the_new_names(client):  # noqa: F811
-    new = {"general": "Asha", "inventory": " Vikram ", "hr": "Neha"}
+    new = {"general": "Asha", "inventory": " Vikram ", "hr": "Neha", "maintenance": "Kabir"}
     assert client.put("/api/setup/colleagues", json=new).status_code == 401
     ravi = auth(login(client, "ACM-002").json()["access_token"])
     assert client.put("/api/setup/colleagues", json=new, headers=ravi).status_code == 403

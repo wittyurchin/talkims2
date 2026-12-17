@@ -191,6 +191,21 @@ def get_horilla_settings() -> HorillaSettings:
     return HorillaSettings()
 
 
+class ManualsSettings(BaseSettings):
+    """The plant's troubleshooting documents (talkims.manuals): a Gemini File Search store.
+    Both processes: the api uploads documents, the worker's LLM searches them."""
+
+    model_config = SettingsConfigDict(env_file=_ENV_FILES, extra="ignore")
+
+    google_api_key: SecretStr
+    talkims_manuals_store: str = "talkims-manuals"  # the store's display name
+
+
+@lru_cache
+def get_manuals_settings() -> ManualsSettings:
+    return ManualsSettings()  # type: ignore[call-arg]
+
+
 @lru_cache
 def get_api_settings() -> ApiSettings:
     return ApiSettings()  # type: ignore[call-arg]

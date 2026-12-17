@@ -18,6 +18,7 @@ DEFAULTS = {
     "inventory": {"en-IN": "shubh_en_numbers", "hi-IN": "shubh_hi_customer"},
     # Suchitra has no English voice; her Hindi one reads English too.
     "hr": {"en-IN": "suchitra_hi_ecomm", "hi-IN": "suchitra_hi_ecomm"},
+    "maintenance": {"en-IN": "sunny_en_social", "hi-IN": "sunny_enhi_customer"},
 }
 # When a person has several voices in a language, the first of these styles wins.
 STYLES = ("conversation", "conversational", "companion", "assistant", "customer")

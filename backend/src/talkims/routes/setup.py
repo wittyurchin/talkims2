@@ -24,6 +24,7 @@ class Names(BaseModel):
     general: str = Name
     inventory: str = Name
     hr: str = Name
+    maintenance: str = Name
 
 
 def names(db: Session) -> dict[str, str]:

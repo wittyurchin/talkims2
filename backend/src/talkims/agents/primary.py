@@ -157,7 +157,7 @@ class VoiceAgent(Agent):
     """What every TalkIMS colleague does: recognise the voice, route each turn, reply in the
     caller's language in its own voice, and save the transcript."""
 
-    capability: str  # general, inventory or hr: its name (colleagues.py) and voice
+    capability: str  # general, inventory, hr or maintenance: its name (colleagues.py) and voice
 
     def __init__(
         self,
@@ -474,6 +474,8 @@ def colleague(capability: str, call: Call, chat_ctx: llm.ChatContext, note: str)
     """A new colleague for a capability, taking over the call."""
     from talkims.agents.hr import HRAgent
     from talkims.agents.inventory import InventoryAgent
+    from talkims.agents.maintenance import MaintenanceAgent
 
-    kinds = {"general": PrimaryAgent, "inventory": InventoryAgent, "hr": HRAgent}
+    kinds = {"general": PrimaryAgent, "inventory": InventoryAgent, "hr": HRAgent,
+             "maintenance": MaintenanceAgent}  # fmt: skip
     return kinds[capability](call, chat_ctx, note)
