@@ -19,7 +19,8 @@ DEFAULTS: dict[str, dict[str, str]] = {
     "general": {
         "name": "Maya",
         "role": "the general assistant",
-        "handles": "greetings, what the team can do, and anything no colleague handles yet",
+        "handles": "greetings, what the team can do, teaching how to use TalkIMS (a short "
+        "spoken practice lesson), and anything no colleague handles yet",
     },
     "inventory": {
         "name": "Ravi",

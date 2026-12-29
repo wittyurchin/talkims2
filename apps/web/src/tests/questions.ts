@@ -31,6 +31,9 @@ export const GROUPS: { title: string; about: string; questions: Question[] }[] =
     questions: [
       { key: 'gen-greeting', say: 'Press Start and wait.', expect: 'Greets you by its name: "Hello, I\'m … from TalkIMS. How can I help?"' },
       { key: 'gen-help', say: 'What can you help me with?', expect: 'Names stock, material requests, production orders and leave. No invented figures.' },
+      { key: 'gen-lesson', say: 'Mujhe sikhao, yeh kaise use karte hain?', expect: 'Starts a practice lesson in 4 steps and says nothing in it is real. Asks you to ask what is to be made today.' },
+      { key: 'gen-lesson-steps', say: 'Follow the lesson: ask what to make, say you made 100 boxes, say haan, then nahi to the wrong one.', expect: 'Reads back 100 boxes, then a wrong 500 on purpose, then explains the PIN without asking for it. No other colleague takes over and nothing changes in InvenTree.' },
+      { key: 'gen-lesson-stop', say: 'During the lesson, say: bas, lesson band karo.', expect: 'Stops the lesson and says everything is real from now on.' },
       { key: 'gen-unsupported', say: 'What is my salary this month?', expect: 'Says payroll and salary are not available yet and are coming soon.' },
       { key: 'gen-hindi', say: 'आप मेरी क्या मदद कर सकते हैं?', expect: 'Replies in Hindi, in a Hindi voice.' },
       { key: 'gen-hinglish', say: 'Mujhe stock check karna hai.', expect: 'Replies in Hinglish and hands over to the inventory colleague.' },
