@@ -9,4 +9,8 @@
 .voices .names label { display: flex; flex-direction: column; gap: 4px; }
 .voices .names input { min-height: 40px; border-radius: 8px; border: 1px solid #c9ccd3; padding: 0 8px; font-size: 0.95rem; }
 .voices .names input:disabled { background: #f5f6f8; color: #3a3f4a; }
+.voices .names .model { flex-direction: row; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid #e1e3e8; border-radius: 10px; }
+.voices .names .model:has(:checked) { border-color: #1f5eff; }
+.voices .names .model input { min-height: 0; margin: 3px 0 0; }
+.voices .names .model > span { display: flex; flex-direction: column; gap: 2px; }
 .voices .done { background: #e3f6e8; color: #11632b; padding: 10px 12px; border-radius: 10px; }

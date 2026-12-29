@@ -51,17 +51,18 @@ RPC_AGENT_VOICES = "talkims.agent_voices"
 settings = get_worker_settings()
 
 
-async def read_colleague_names() -> None:
-    """The colleagues' names as set on the Setup page, for this call. If the api doesn't
-    answer, the call goes ahead with the names this process already has."""
+async def read_setup() -> None:
+    """The colleagues' names and the language model as set on the Setup page, for this call.
+    If the api doesn't answer, the call goes ahead with what this process already has."""
     url = f"{settings.talkims_api_url}/api/setup"
     try:
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=3)) as http:
             async with http.get(url) as r:
-                team = (await r.json())["colleagues"]
-        colleagues.use({c: v["name"] for c, v in team.items()})
+                setup = await r.json()
+        colleagues.use({c: v["name"] for c, v in setup["colleagues"].items()})
+        settings.use_model(setup["llm"]["model"])
     except (aiohttp.ClientError, TimeoutError, ValueError, KeyError, TypeError) as e:
-        logger.warning("colleague names unavailable (%s): keeping %s", e, colleagues._names)
+        logger.warning("setup not applied (%s): using %s", e, describe(settings))
 
 
 def prewarm(proc: JobProcess) -> None:
@@ -93,7 +94,7 @@ async def entrypoint(ctx: JobContext) -> None:
         return
 
     job_meta = json.loads(ctx.job.metadata or "{}")  # JSON, checked by accepted_session_kind
-    await read_colleague_names()  # before any agent introduces itself
+    await read_setup()  # before any agent introduces itself
     ctx.log_context_fields = {"room": ctx.room.name, "session_kind": session_kind}
     logger.info("job accepted room=%s providers: %s", ctx.room.name, describe(settings))
 

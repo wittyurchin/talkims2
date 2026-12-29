@@ -1,4 +1,4 @@
-"""Speech and reasoning providers, built from configuration.
+"""Speech and reasoning providers, built from configuration (and the Setup page's model).
 
 Providers are LiveKit plugin instances, so swapping them never touches agent code.
 Model IDs are always passed explicitly: the LiveKit plugin defaults lag the vendors'

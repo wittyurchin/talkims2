@@ -15,11 +15,30 @@ def test_api_settings_do_not_require_provider_keys():
     assert s.talkims_agent_name == "talkims-agent-test"
 
 
-def test_worker_requires_keys_for_selected_providers():
+def test_worker_requires_keys_for_selected_providers(monkeypatch):
     with pytest.raises(ValidationError) as e:
         WorkerSettings()
-    msg = str(e.value)
-    assert "SARVAM_API_KEY" in msg and "GOOGLE_API_KEY" in msg
+    assert "SARVAM_API_KEY" in str(e.value) and "GOOGLE_API_KEY" not in str(e.value)
+    monkeypatch.setenv("TALKIMS_LLM_PROVIDER", "google")
+    with pytest.raises(ValidationError, match="GOOGLE_API_KEY"):
+        WorkerSettings()
+
+
+def test_setup_page_model_replaces_the_llm_and_router(monkeypatch):
+    monkeypatch.setenv("SARVAM_API_KEY", "s")
+    s = WorkerSettings()  # no Google key: Sarvam does everything
+    assert (s.talkims_llm_provider, s.talkims_llm_model) == ("sarvam", "gemma4")
+    s.use_model("sarvam-105b")
+    assert s.talkims_llm_model == "sarvam-105b"
+    assert s.router() == {"model": "gemma4", "api_key": "s"}
+    for bad in ("gemini-4-hydrogen", "gpt-1"):  # no key for it, or not on the list
+        with pytest.raises(ValueError):
+            s.use_model(bad)
+    assert s.talkims_llm_model == "sarvam-105b"  # refused: the call keeps what it had
+    monkeypatch.setenv("GOOGLE_API_KEY", "g")
+    s = WorkerSettings()
+    s.use_model("gemini-4-hydrogen")
+    assert s.router() == {"model": "gemini-3.5-flash-lite", "api_key": "g"}
 
 
 def test_worker_anthropic_provider_needs_anthropic_key(monkeypatch):
@@ -29,9 +48,6 @@ def test_worker_anthropic_provider_needs_anthropic_key(monkeypatch):
     with pytest.raises(ValidationError, match="ANTHROPIC_API_KEY"):
         WorkerSettings()
     monkeypatch.setenv("ANTHROPIC_API_KEY", "y")
-    with pytest.raises(ValidationError, match="GOOGLE_API_KEY"):  # the router is Gemini
-        WorkerSettings()
-    monkeypatch.setenv("GOOGLE_API_KEY", "z")
     assert WorkerSettings().talkims_llm_model == "claude-opus-5-5"
 
 

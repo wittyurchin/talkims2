@@ -72,7 +72,7 @@ def test_router_failures_are_returned_not_raised(monkeypatch):
         gemini.aio.models.generate_content = generate_content
         monkeypatch.setattr(router, "_client", lambda key: gemini)
         return await router.route(
-            "hi", "general", router.Task(), [], api_key="k", model="m", timeout=0.3
+            "hi", "general", router.Task(), [], api_key="k", model="gemini-x", timeout=0.3
         )
 
     slow = asyncio.run(call(delay=1.0))
@@ -81,6 +81,21 @@ def test_router_failures_are_returned_not_raised(monkeypatch):
     assert garbled.decision is None and garbled.error.startswith("invalid")
     wrong = asyncio.run(call(mock.MagicMock(text='{"decision": "switch", "capability": "hr"}')))
     assert wrong.decision is None and wrong.error.startswith("invalid")
+
+
+def test_router_on_a_model_sarvam_hosts(monkeypatch):
+    raw = '{"decision": "switch", "capability": "hr", "intent": "check_leave_balance", '
+    raw += '"confidence": 1, "reason": "leave"}'
+    create = mock.AsyncMock()
+    create.return_value.choices = [mock.MagicMock(message=mock.MagicMock(content=raw))]
+    sarvam = mock.MagicMock()
+    sarvam.chat.completions.create = create
+    monkeypatch.setattr(router, "_sarvam", lambda key: sarvam)
+    r = asyncio.run(
+        router.route("chhutti?", "general", router.Task(), [], api_key="k", model="gemma4")
+    )
+    assert r.decision.capability == "hr" and r.error is None
+    assert create.call_args.kwargs["response_format"]["json_schema"]["schema"] == router.SCHEMA
 
 
 def test_router_sees_the_task_and_conversation_never_identity():
