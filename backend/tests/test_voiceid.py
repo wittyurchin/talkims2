@@ -275,6 +275,7 @@ def test_agent_follows_whoever_is_speaking(monkeypatch):
         posted.append(kwargs["json"])
 
     monkeypatch.setattr(agent, "_post", fake_post)
+    monkeypatch.setattr(primary.VoiceAgent, "_get", mock.AsyncMock(return_value=None))  # memory
 
     def turn(who, seconds=2.0, said="hello", on=agent):
         """The caller speaks for `seconds`; voice recognition answers `who`."""
