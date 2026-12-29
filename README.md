@@ -40,7 +40,7 @@ What P1 does **not** include: sign-in, voice identification, specialists, busine
 ## Setup
 
 1. Create a LiveKit Cloud project and an API key/secret pair.
-2. Get a Sarvam API key, and a Google Gemini API key (or an Anthropic key).
+2. Get a Sarvam API key (speech, and the default language model). A Google Gemini API key is only needed to choose Gemini on the Setup tab.
 3. Copy the env template and fill it in:
 
 ```bash
@@ -184,7 +184,7 @@ Try: "How many leaves do I have left?" (Ravi: 9 casual, 8 sick, 12 earned, with 
 TalkIMS is a team of AI colleagues, one per capability: **Maya** (`general`: greetings, what the team can do, clarifying, and saying honestly what isn't available), **Ravi** (`inventory`) and **Shruti** (`hr`). Each has their own voice (`agent_voices.py`, keyed by capability). Rename them on the **Setup** tab (admin; saved with the organisation, used from the next call: the worker reads `/api/setup` when a call starts), or per deployment with `TALKIMS_COLLEAGUES`, e.g. `{"hr": {"name": "Priya"}}`; names are presentation only. The Setup tab also links to InvenTree and Horilla HR (`INVENTREE_SITE_URL`, `HORILLA_SITE_URL`; the server sets both from its address).
 
 **Who answers each turn** is decided by the router (`backend/src/talkims/router.py`), not by the colleagues and not by matching names:
-- At the end of every spoken turn, a small LLM (`TALKIMS_ROUTER_MODEL`, default `gemini-3.5-flash-lite`, no thinking, JSON schema output) reads the latest message, the last few lines of the call, who is talking and their task state, and returns `{decision: continue|switch|clarify|unsupported, capability, intent, confidence, reason}`. It runs at the same time as voice recognition.
+- At the end of every spoken turn, a small LLM (`TALKIMS_ROUTER_MODEL`; by default Gemma 4 on Sarvam, or `gemini-3.5-flash-lite` when the chosen model is Gemini; no thinking, JSON schema output) reads the latest message, the last few lines of the call, who is talking and their task state, and returns `{decision: continue|switch|clarify|unsupported, capability, intent, confidence, reason}`. It runs at the same time as voice recognition.
 - Plain code (`router.policy`) acts on it: continue stays; a switch hands the turn straight to that colleague (LiveKit `update_agent`, no hop through Maya); clarify, unsupported and switches below 0.6 confidence go to Maya with an instruction. An invalid, failed or slow (`TALKIMS_ROUTER_TIMEOUT_SECONDS`, 1.5 s) decision means: stay.
 - Task state (`idle`, `in_progress`, `awaiting_reply`, `completed`) comes from the conversation: a colleague's reply ending in a question means the next turn is likely its answer, so "yes, submit it" stays with Shruti.
 - The router never runs tools and never sees identity: it only picks who answers.
@@ -193,6 +193,10 @@ Every turn logs one `route <from>: '<text>' -> <to> (<decision>/<intent> <confid
 
 - Tests: `tests/test_routing.py` (schema, policy, failures, handoffs; plus a real-LLM Hinglish/Hindi conversation). Voice: `simulations/colleagues.yaml`.
 - Benchmark: `backend/benchmarks/routing/` — `test.jsonl` (173 turns, written and labelled without seeing the router), `speech.py` (speaks them with Sarvam TTS and transcribes them with the worker's STT settings into `stt.jsonl`), `run.py` (router vs the old handoff design, `results.json`). Files named `@heldout` are the first, untouched run; after it, the colleagues' descriptions gained the reference formats (a miss seen in that run), so the later run is no longer held out. The benchmark turns were written for the earlier demo data (cement at Pune Site, MR-/LR- references), before inventory and HR moved to InvenTree and Horilla.
+
+## LLM: choosing the model
+
+An admin picks the language model on the **Setup** tab: Gemma 4 (the default) or Sarvam 105B, both hosted by Sarvam, or Gemini 4 Hydrogen. The worker reads the choice from `/api/setup` when a call starts, so it applies from the next call. The list is `backend/src/talkims/llm_models.py`. The router uses the same provider, so a call on a Sarvam-hosted model needs no Google key.
 
 ## LLM: prompt caching
 

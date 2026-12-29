@@ -16,6 +16,8 @@ class Organisation(Base):
     name: Mapped[str] = mapped_column(String(200))
     # The AI colleagues' names set on the Setup page: {capability: name}.
     colleague_names: Mapped[dict[str, str]] = mapped_column(JSONB, default=dict)
+    # The language model chosen there (talkims.llm_models); None: its default.
+    llm_model: Mapped[str | None] = mapped_column(String(64))
 
 
 class Site(Base):

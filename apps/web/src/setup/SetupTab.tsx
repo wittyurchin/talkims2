@@ -10,6 +10,7 @@ type Capability = 'general' | 'inventory' | 'hr'
 interface Setup {
   links: { inventree: string; hr: string }
   colleagues: Record<Capability, { name: string; role: string }>
+  llm: { model: string; models: Record<string, { name: string; hint: string }> }
 }
 
 const ORDER: Capability[] = ['general', 'inventory', 'hr']
@@ -38,21 +39,28 @@ async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   return body as T
 }
 
-/** Links to the business systems, and the AI colleagues' names. */
+/** Links to the business systems, the AI colleagues' names, and the model they run on. */
 export function SetupTab({ canManage, onSignIn }: { canManage: boolean; onSignIn(): void }) {
   const [setup, setSetup] = useState<Setup | null>(null)
   const [names, setNames] = useState<Record<Capability, string> | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState<string | null>(null)
+  const [model, setModel] = useState('')
+  const [modelDone, setModelDone] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
-  function show(s: Setup) {
+  function showNames(s: Setup) {
     setSetup(s)
     setNames({ general: s.colleagues.general.name, inventory: s.colleagues.inventory.name, hr: s.colleagues.hr.name })
   }
 
+  function showModel(s: Setup) {
+    setSetup(s)
+    setModel(s.llm.model)
+  }
+
   useEffect(() => {
-    api<Setup>('').then(show, (e) => setError(e.message))
+    api<Setup>('').then((s) => (showNames(s), showModel(s)), (e) => setError(e.message))
   }, [])
 
   const changed = !!setup && !!names && ORDER.some((c) => names[c].trim() !== setup.colleagues[c].name)
@@ -64,9 +72,25 @@ export function SetupTab({ canManage, onSignIn }: { canManage: boolean; onSignIn
     setError(null)
     setDone(null)
     try {
-      show(await api<Setup>('/colleagues', { method: 'PUT', body: JSON.stringify(names) }))
+      showNames(await api<Setup>('/colleagues', { method: 'PUT', body: JSON.stringify(names) }))
       window.dispatchEvent(new Event(COLLEAGUES_RENAMED))
       setDone('Saved. The next call uses the new names.')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function saveModel(e: React.FormEvent) {
+    e.preventDefault()
+    setBusy(true)
+    setError(null)
+    setModelDone(null)
+    try {
+      const s = await api<Setup>('/model', { method: 'PUT', body: JSON.stringify({ model }) })
+      showModel(s)
+      setModelDone(`Saved. The next call uses ${s.llm.models[s.llm.model].name}.`)
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
     } finally {
@@ -127,6 +151,41 @@ export function SetupTab({ canManage, onSignIn }: { canManage: boolean; onSignIn
             ) : (
               <button className="btn" type="button" onClick={onSignIn}>
                 Sign in as an admin to rename
+              </button>
+            )}
+          </form>
+        )}
+      </section>
+
+      <section className="card">
+        <h2>AI model</h2>
+        <p className="hint">
+          The language model the colleagues think with. A new choice applies from the next call.
+        </p>
+        {modelDone && (
+          <div className="done" role="status">
+            {modelDone}
+          </div>
+        )}
+        {setup && (
+          <form className="names" onSubmit={saveModel}>
+            {Object.entries(setup.llm.models).map(([id, m]) => (
+              <label key={id} className="model">
+                <input type="radio" name="model" checked={model === id} disabled={!canManage || busy}
+                  onChange={() => (setModel(id), setModelDone(null))} />
+                <span>
+                  <strong>{m.name}</strong>
+                  <span className="hint">{m.hint}</span>
+                </span>
+              </label>
+            ))}
+            {canManage ? (
+              <button className="btn primary" type="submit" disabled={model === setup.llm.model || busy}>
+                {busy ? 'Saving…' : 'Save model'}
+              </button>
+            ) : (
+              <button className="btn" type="button" onClick={onSignIn}>
+                Sign in as an admin to change
               </button>
             )}
           </form>

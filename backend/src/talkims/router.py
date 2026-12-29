@@ -1,7 +1,8 @@
 """The router: which colleague answers the employee's latest turn.
 
-One small Gemini request per turn returns a structured decision (Decision). It reads the
-conversation; it never runs tools, never sees identity and never authorises anything.
+One small LLM request per turn (Gemini, or a model Sarvam hosts) returns a structured
+decision (Decision). It reads the conversation; it never runs tools, never sees identity
+and never authorises anything.
 Application code then validates it and acts on it (policy()): stay with the colleague
 who is talking, hand the turn to another one, or let the general colleague clarify or
 say what isn't available. A failed, slow or invalid decision means: stay.
@@ -19,6 +20,7 @@ from typing import Literal
 
 from google import genai
 from google.genai import types
+from openai import AsyncOpenAI
 from pydantic import BaseModel, ValidationError, model_validator
 
 from talkims import colleagues
@@ -173,6 +175,39 @@ def _config(model: str) -> types.GenerateContentConfig:
     )
 
 
+@cache
+def _sarvam(api_key: str) -> AsyncOpenAI:
+    return AsyncOpenAI(api_key=api_key, base_url="https://api.sarvam.ai/v2", max_retries=0)
+
+
+async def _ask(model: str, api_key: str, prompt: str) -> tuple[str, dict]:
+    """The model's raw answer and its token counts."""
+    if model.startswith("gemini"):
+        response = await _client(api_key).aio.models.generate_content(
+            model=model, contents=prompt, config=_config(model)
+        )
+        g = response.usage_metadata
+        usage = {"input": g.prompt_token_count, "output": g.candidates_token_count} if g else {}
+        return response.text or "", usage
+    answer = await _sarvam(api_key).chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system", "content": INSTRUCTIONS.format(team=colleagues.team())},
+            {"role": "user", "content": prompt},
+        ],
+        response_format={
+            "type": "json_schema",
+            "json_schema": {"name": "decision", "strict": True, "schema": SCHEMA},
+        },
+        temperature=0.0,
+        max_tokens=200,
+        reasoning_effort="none",  # the decision is small, and reasoning is the slow part
+    )
+    u = answer.usage
+    usage = {"input": u.prompt_tokens, "output": u.completion_tokens} if u else {}
+    return answer.choices[0].message.content or "", usage
+
+
 async def route(
     text: str,
     active: str,
@@ -189,13 +224,8 @@ async def route(
     raw = ""
     try:
         async with asyncio.timeout(timeout):
-            response = await _client(api_key).aio.models.generate_content(
-                model=model, contents=_prompt(text, active, task, history), config=_config(model)
-            )
-        raw = response.text or ""
+            raw, usage = await _ask(model, api_key, _prompt(text, active, task, history))
         decision = Decision.model_validate(json.loads(raw))
-        u = response.usage_metadata
-        usage = {"input": u.prompt_token_count, "output": u.candidates_token_count} if u else {}
         return Route(decision, time.perf_counter() - started, raw=raw, usage=usage)
     except TimeoutError:
         error = f"timeout after {timeout} s"
@@ -209,7 +239,7 @@ async def route(
 
 async def warm(api_key: str, model: str) -> None:
     """A throwaway request when the call starts, so the first routed turn finds the
-    connection to Gemini already open (about 0.3-0.5 s less). Never raises."""
+    connection to the provider already open (about 0.3-0.5 s less). Never raises."""
     await route("Hello", "general", Task(), [], api_key=api_key, model=model, timeout=5)
 
 

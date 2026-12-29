@@ -13,6 +13,8 @@ from typing import Literal
 from pydantic import Field, SecretStr, ValidationInfo, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from talkims import llm_models
+
 _ENV_FILES = (".env", "../.env")
 
 
@@ -112,14 +114,16 @@ class WorkerSettings(LiveKitSettings):
     # incl. LLM input/output) and logs. On for development; set false for real users.
     talkims_session_recording: bool = True
 
-    # Reasoning LLM, behind the LiveKit LLM plugin interface.
-    talkims_llm_provider: ReasoningProvider = "google"
-    talkims_llm_model: str = "gemini-4-hydrogen"
+    # Reasoning LLM, behind the LiveKit LLM plugin interface. The Setup page's choice
+    # replaces both at the start of each call (use_model); these are for tests and for
+    # when the api can't be reached.
+    talkims_llm_provider: ReasoningProvider = "sarvam"
+    talkims_llm_model: str = llm_models.DEFAULT
     google_api_key: SecretStr | None = None
     anthropic_api_key: SecretStr | None = None
-    # The router (talkims.router): a small Gemini model that decides, every turn, which
-    # colleague answers. Always Google (GOOGLE_API_KEY), whatever the reasoning provider.
-    talkims_router_model: str = "gemini-3.5-flash-lite"
+    # The router (talkims.router): a small model that decides, every turn, which colleague
+    # answers. Unset: the reasoning provider's (llm_models.ROUTERS).
+    talkims_router_model: str | None = None
     talkims_router_timeout_seconds: float = Field(default=1.5, ge=0.3, le=5.0)
 
     # Barge-in tuning. Seconds of user speech before the agent stops talking
@@ -143,10 +147,8 @@ class WorkerSettings(LiveKitSettings):
         missing: list[str] = []
         if self.talkims_speech_provider == "sarvam" and not self.sarvam_api_key:
             missing.append("SARVAM_API_KEY (required by TALKIMS_SPEECH_PROVIDER=sarvam)")
-        if not self.google_api_key:
-            missing.append(
-                "GOOGLE_API_KEY (required by the router, and by TALKIMS_LLM_PROVIDER=google)"
-            )
+        if self.talkims_llm_provider == "google" and not self.google_api_key:
+            missing.append("GOOGLE_API_KEY (required by TALKIMS_LLM_PROVIDER=google)")
         if self.talkims_llm_provider == "sarvam" and not self.sarvam_api_key:
             missing.append("SARVAM_API_KEY (required by TALKIMS_LLM_PROVIDER=sarvam)")
         if self.talkims_llm_provider == "anthropic" and not self.anthropic_api_key:
@@ -154,6 +156,22 @@ class WorkerSettings(LiveKitSettings):
         if missing:
             raise ValueError("missing provider credentials: " + "; ".join(missing))
         return self
+
+    def use_model(self, model: str) -> None:
+        """Answer this call with a model from the Setup page. Raises ValueError if it isn't
+        a known one or its key is missing."""
+        if model not in llm_models.MODELS:
+            raise ValueError(f"unknown model {model!r}")
+        provider = llm_models.MODELS[model]["provider"]
+        if not getattr(self, f"{provider}_api_key"):
+            raise ValueError(f"{model} needs {provider.upper()}_API_KEY")
+        self.talkims_llm_provider, self.talkims_llm_model = provider, model
+
+    def router(self) -> dict[str, str]:
+        """The router's model and its provider's key (router.route's arguments)."""
+        model = self.talkims_router_model or llm_models.ROUTERS[self.talkims_llm_provider]
+        key = self.google_api_key if model.startswith("gemini") else self.sarvam_api_key
+        return {"model": model, "api_key": key.get_secret_value() if key else ""}
 
 
 class InvenTreeSettings(BaseSettings):

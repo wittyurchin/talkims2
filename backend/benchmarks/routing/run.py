@@ -59,9 +59,11 @@ async def run_router(models: list[str]) -> None:
     from talkims import router
     from talkims.platform.config import get_worker_settings
 
-    key = get_worker_settings().google_api_key.get_secret_value()
+    settings = get_worker_settings()
     items = load()
     for model in models:
+        settings.talkims_router_model = model
+        key = settings.router()["api_key"]
         await router.route("hi", "general", router.Task(), [], api_key=key, model=model)  # warm
         rows = []
         for n, i in enumerate(items):
