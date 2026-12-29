@@ -73,7 +73,7 @@ def test_login_returns_authenticated_context(client):
     assert ident["name"] == "Ravi Kumar"
     assert ident["site"] == "Govindpura Plant"
     assert ident["roles"] == ["Production supervisor"]
-    assert ident["permissions"] == ["hr.access", "inventory.access"]
+    assert ident["permissions"] == ["hr.access", "inventory.access", "manuals.manage"]
     me = client.get("/api/identity/me", headers=auth(r.json()["access_token"]))
     assert me.json() == ident
     assert client.get("/api/identity/me").status_code == 401

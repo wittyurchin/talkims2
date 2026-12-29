@@ -1,6 +1,6 @@
 """Named AI colleagues: who answers for each capability.
 
-Capabilities (general, inventory, hr) are what the router routes to and what the code
+Capabilities (general, inventory, hr, maintenance) are what the router routes to and what the code
 uses. A colleague is how employees meet a capability: a name, a role and what they
 handle. Each capability also has its own voice (agent_voices.py, keyed by capability).
 
@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from talkims.platform.config import get_colleague_settings
 
-CAPABILITIES = ("general", "inventory", "hr")
+CAPABILITIES = ("general", "inventory", "hr", "maintenance")
 
 DEFAULTS: dict[str, dict[str, str]] = {
     "general": {
@@ -35,6 +35,14 @@ DEFAULTS: dict[str, dict[str, str]] = {
         "role": "the HR specialist",
         "handles": "the employee's leave balance, applying for leave, and the status of "
         "leave requests, and the PIN the employee gives to confirm a leave application",
+    },
+    "maintenance": {
+        "name": "Vikram",
+        "role": "the maintenance specialist",
+        "handles": "a machine that stopped, broke down, makes a noise or gives bad output "
+        "(printing, lamination, die-cutting, pasting or cutting problems and defects), what "
+        "to check and how to fix it from the plant's manuals and past breakdowns, and "
+        "recording what fixed a problem",
     },
 }
 

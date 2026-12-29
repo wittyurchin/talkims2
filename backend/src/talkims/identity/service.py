@@ -23,8 +23,9 @@ PERMISSIONS: dict[str, set[str]] = {
         "inventory.access",
         "hr.access",
         "accounts.access",
+        "manuals.manage",
     },
-    "site_supervisor": {"inventory.access", "hr.access"},
+    "site_supervisor": {"inventory.access", "hr.access", "manuals.manage"},
     "site_engineer": {"inventory.access", "hr.access"},
     "accounts_executive": {"accounts.access", "hr.access"},
 }

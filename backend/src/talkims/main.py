@@ -20,6 +20,7 @@ from talkims.routes import (
     conversations,
     health,
     identity,
+    manuals,
     people,
     setup,
     voice_session,
@@ -49,7 +50,7 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.talkims_cors_origins,
         allow_credentials=False,
-        allow_methods=["GET", "POST"],
+        allow_methods=["GET", "POST", "DELETE"],
         allow_headers=[
             "Content-Type",
             "X-TalkIMS-Access-Code",
@@ -67,6 +68,7 @@ def create_app() -> FastAPI:
         voices,
         conversations,
         checklist,
+        manuals,
     ):
         app.include_router(routes.router)
 
